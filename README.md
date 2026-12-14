@@ -4,7 +4,7 @@ kaarne is a self-hosted memory and context engine for AI coding agents. It reads
 symbols, keeps the decisions and lessons your team writes down next to that code, and hands both to any agent that
 speaks the Model Context Protocol (MCP), such as Claude Code or Codex. kaarne keeps its data in a SQLite database on
 your own machine or server, and it only talks to other services (for example an embedding server) when you configure
-it to.
+it to. It also tracks the work itself as plans, tasks and questions that a person answers, and it can launch and supervise agent sessions that carry that work out.
 
 **Status (December 2026).** This repository currently holds this README, the licence, the notice file and the trademark policy. The source code is planned to be added on 2026-12-19; if the final checks are not clean that day, it follows within days. The build steps below apply once the source is here.
 
@@ -27,6 +27,12 @@ for small teams that want one shared, self-hosted place for that knowledge.
 - **Remembers what you decide.** Facts, decisions, lessons and preferences are saved with a title and body, scoped to
   one repository, to a workspace or to everything. A newer memory can supersede an older one, which stays readable
   by id. Memories can be exported to JSON and imported again.
+- **Tracks the work.** Plans, tasks and questions live in the same database as the code index and the memories. An
+  agent asks a question with options; a person answers it, and the answer is kept as a decision.
+- **Orchestrates agent sessions.** kaarne launches coding-agent sessions in defined roles (a lead that plans, workers
+  that implement, a verifier that checks), each in its own git worktree, and shows them on a web dashboard. A change
+  reaches the main branch only after a verifier has run the build and the tests on that exact commit. It drives
+  Claude Code today; Codex support is optional.
 - **Works for one person or a small team.** Run it as a stdio server that an agent starts itself, or as an HTTP
   daemon with bearer tokens, workspaces and three roles (viewer, contributor, maintainer). Tokens are created on the
   command line of the machine that runs the server, not through an agent tool.
