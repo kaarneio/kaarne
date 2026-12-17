@@ -1,0 +1,269 @@
+{
+  "plan": {
+    "plan_id": "p-27b",
+    "workspace_id": "tooling",
+    "repo_id": 2,
+    "title": "Work surface UI (dashboard)",
+    "summary": "The dashboard half of doc 27's split: /api/work/* fixtures and routes, the Work sidebar group, plans board, plan detail with link chips into the rest of the dashboard, tasks view, ledger page.",
+    "status": "active",
+    "superseded_by": null,
+    "doc_path": "kaarne/Plans/Active/27b - Work Surface UI.md",
+    "author_id": "claude",
+    "created_at": "2026-08-12T10:06:00Z",
+    "updated_at": "2026-08-12T12:15:00Z",
+    "task_counts": {
+      "total": 6,
+      "done": 1,
+      "cancelled": 0
+    },
+    "links": [
+      {
+        "owner_kind": "plan",
+        "owner_id": "p-27b",
+        "target_kind": "memory",
+        "target_id": "457bc4e5",
+        "relation": "motivated_by",
+        "target_label": "Ruling: no work ships without UI",
+        "target_memory": {
+          "body": "Every backend slice in doc 27 ships its dashboard surface in the same pass — no C++-only merge that leaves the UI as a follow-up someone forgets.",
+          "importance": 2,
+          "scope": "decision",
+          "author": "claude",
+          "visibility": "workspace",
+          "createdAt": "2026-08-12T10:05:00Z",
+          "supersededBy": null
+        }
+      }
+    ],
+    "goal_id": "g-v1",
+    "stage_id": "s-v1-polish",
+    "importance": 2,
+    "doc": {
+      "repo_id": 3,
+      "path": "Plans/Active/27b - Work Surface UI.md",
+      "file_id": 4210
+    }
+  },
+  "tasks": [
+    {
+      "task_id": "t-211",
+      "plan_id": "p-27b",
+      "workspace_id": "tooling",
+      "repo_id": 2,
+      "title": "Mock fixtures for the five /api/work routes",
+      "body": "The response-shape contract the C++ routes implement (doc 28's pairing rule). Field names and enums verbatim from doc 27 Part 3.",
+      "status": "done",
+      "priority": 2,
+      "ordinal": 1,
+      "author_id": "claude",
+      "created_at": "2026-08-12T10:15:00Z",
+      "updated_at": "2026-08-12T12:15:00Z",
+      "closed_at": "2026-08-12T12:15:00Z",
+      "close_note": "mock/work_*.json committed; mock layer serves all five routes.",
+      "links": [
+        {
+          "owner_kind": "task",
+          "owner_id": "t-211",
+          "target_kind": "file",
+          "target_id": "web/mock/work_plans.json",
+          "relation": "touches",
+          "target_label": "web/mock/work_plans.json"
+        }
+      ]
+    },
+    {
+      "task_id": "t-212",
+      "plan_id": "p-27b",
+      "workspace_id": "tooling",
+      "repo_id": 2,
+      "title": "Sidebar Work group + group overview (Code/Work/Knowledge/Team)",
+      "body": "Work second — the \"what am I doing\" group. Formally amends doc 23's ruling per doc 28 Part 4; ruling accepted in doc 28 Part 5 Q1.",
+      "status": "in_progress",
+      "priority": 2,
+      "ordinal": 2,
+      "author_id": "claude",
+      "created_at": "2026-08-12T10:15:00Z",
+      "updated_at": "2026-08-12T12:20:00Z",
+      "closed_at": null,
+      "close_note": null,
+      "links": [
+        {
+          "owner_kind": "task",
+          "owner_id": "t-212",
+          "target_kind": "file",
+          "target_id": "web/app.js",
+          "relation": "touches",
+          "target_label": "web/app.js"
+        }
+      ]
+    },
+    {
+      "task_id": "t-213",
+      "plan_id": "p-27b",
+      "workspace_id": "tooling",
+      "repo_id": 2,
+      "title": "Plans board: status filter, progress bars, not-decomposed tag",
+      "body": "Default filter hides superseded/abandoned; progress bar only when task count > 0 (the anti-0/0 rule, in pixels); supersession renders as a link to the successor.",
+      "status": "pending",
+      "priority": 2,
+      "ordinal": 3,
+      "author_id": "claude",
+      "created_at": "2026-08-12T10:15:00Z",
+      "updated_at": "2026-08-12T10:15:00Z",
+      "closed_at": null,
+      "close_note": null,
+      "links": [
+        {
+          "owner_kind": "task",
+          "owner_id": "t-213",
+          "target_kind": "file",
+          "target_id": "web/views/workPlans.js",
+          "relation": "touches",
+          "target_label": "web/views/workPlans.js"
+        }
+      ]
+    },
+    {
+      "task_id": "t-214",
+      "plan_id": "p-27b",
+      "workspace_id": "tooling",
+      "repo_id": 2,
+      "title": "Plan detail: ordered tasks, link chips into browse/memories/sessions",
+      "body": "Symbol chips degrade to file-level search links until doc 28 Phase A's symbol drill-in; commit shas are copyable text; blocks edges shown on both tasks.",
+      "status": "pending",
+      "priority": 2,
+      "ordinal": 4,
+      "author_id": "claude",
+      "created_at": "2026-08-12T10:15:00Z",
+      "updated_at": "2026-08-12T10:15:00Z",
+      "closed_at": null,
+      "close_note": null,
+      "links": [
+        {
+          "owner_kind": "task",
+          "owner_id": "t-214",
+          "target_kind": "memory",
+          "target_id": "457bc4e5",
+          "relation": "motivated_by",
+          "target_label": "Ruling: no work ships without UI"
+        }
+      ]
+    },
+    {
+      "task_id": "t-215",
+      "plan_id": "p-27b",
+      "workspace_id": "tooling",
+      "repo_id": 2,
+      "title": "Tasks view: flat cross-plan list, open-first, blocked edges inline",
+      "body": "Covers ContextStream's Tasks and Todos boards in one screen; parentless tasks are rows with no plan chip.",
+      "status": "pending",
+      "priority": 1,
+      "ordinal": 5,
+      "author_id": "claude",
+      "created_at": "2026-08-12T10:15:00Z",
+      "updated_at": "2026-08-12T10:15:00Z",
+      "closed_at": null,
+      "close_note": null,
+      "links": [
+        {
+          "owner_kind": "task",
+          "owner_id": "t-215",
+          "target_kind": "file",
+          "target_id": "web/views/workTasks.js",
+          "relation": "touches",
+          "target_label": "web/views/workTasks.js"
+        }
+      ]
+    },
+    {
+      "task_id": "t-216",
+      "plan_id": "p-27b",
+      "workspace_id": "tooling",
+      "repo_id": 2,
+      "title": "Ledger page over GET /api/work/ledger",
+      "body": "Same aggregation the optional generated vault file consumes (doc 27 Part 5 Q5) — one implementation, two outputs.",
+      "status": "pending",
+      "priority": 1,
+      "ordinal": 6,
+      "author_id": "claude",
+      "created_at": "2026-08-12T10:15:00Z",
+      "updated_at": "2026-08-12T10:15:00Z",
+      "closed_at": null,
+      "close_note": null,
+      "links": [
+        {
+          "owner_kind": "task",
+          "owner_id": "t-216",
+          "target_kind": "file",
+          "target_id": "web/views/workLedger.js",
+          "relation": "touches",
+          "target_label": "web/views/workLedger.js"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "question_id": "q-501",
+      "plan_id": "p-27b",
+      "workspace_id": "tooling",
+      "repo_id": 2,
+      "title": "Render plan reasoning docs inline, or link out to the vault?",
+      "body": "If rendered inline, syntax highlighting is a hard requirement for readability. If linked, the dashboard stays thinner but the vault ritual survives.",
+      "options": [
+        {
+          "label": "Render inline",
+          "body": "Hand-rolled markdown renderer over el(), lazy-loaded.",
+          "recommended": true
+        },
+        {
+          "label": "Link to the vault",
+          "body": "A doc chip that opens the file view.",
+          "recommended": false
+        }
+      ],
+      "anchor": null,
+      "status": "open",
+      "priority": 2,
+      "answer": null,
+      "chosen_option": null,
+      "answered_by": null,
+      "answered_at": null,
+      "ordinal": 1,
+      "author_id": "claude",
+      "created_at": "2026-08-14T09:10:00Z",
+      "updated_at": "2026-08-14T09:10:00Z",
+      "links": []
+    },
+    {
+      "question_id": "q-502",
+      "plan_id": "p-27b",
+      "workspace_id": "tooling",
+      "repo_id": 2,
+      "title": "Who may close a question?",
+      "body": null,
+      "options": [],
+      "anchor": null,
+      "status": "answered",
+      "priority": 1,
+      "answer": "Any Maintainer — answering is the Maintainer gate; withdrawing follows the same rule.",
+      "chosen_option": null,
+      "answered_by": "devuser",
+      "answered_at": "2026-08-14T09:30:00Z",
+      "ordinal": 2,
+      "author_id": "claude",
+      "created_at": "2026-08-14T09:11:00Z",
+      "updated_at": "2026-08-14T09:30:00Z",
+      "links": [
+        {
+          "owner_kind": "question",
+          "owner_id": "q-502",
+          "target_kind": "memory",
+          "target_id": "9a1b2c3d",
+          "relation": "produced",
+          "target_label": "Ruled: Who may close a question?"
+        }
+      ]
+    }
+  ]
+}

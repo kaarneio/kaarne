@@ -1,0 +1,4577 @@
+[
+  {
+    "task_id": "00a7c3e900b4d1f0825c6e93a0d7",
+    "plan_id": "ppr-p1",
+    "workspace_id": "ppr-demo",
+    "repo_id": 2,
+    "title": "ROWS — build the rows part of the plan page covering every call site in the dashboard, the daemon routes and the tests that pin them, so that a reader who opens the row sees the whole sentence in the card while the one-line row stays cut with an ellipsis and carries the same text in its tooltip, and nothing at all pushes the right-hand cells out of the row",
+    "body": "KIND: implementer, web-only. SCOPE: ROWS — the part of the page this task builds, in one paragraph that is long enough to read as prose in the opened card. MAY TOUCH: web/views/workTaskRows.js (new), web/style.css (the named block). MUST NOT TOUCH: web/ui/**, src/**. ACCEPTANCE: hermetic tests for the grouping and the ordering; a browser scenario with 0 wrapped slots. EVIDENCE: screenshots x3.",
+    "status": "in_progress",
+    "priority": 0,
+    "ordinal": 1,
+    "author_id": "claude",
+    "created_at": "2026-11-01T08:00:00Z",
+    "updated_at": "2026-11-05T09:00:00Z",
+    "closed_at": null,
+    "close_note": null,
+    "last_attestation": null,
+    "closed_by_session_id": null,
+    "self_closed": false,
+    "links": [
+      {
+        "owner_kind": "task",
+        "owner_id": "00a7c3e900b4d1f0825c6e93a0d7",
+        "target_kind": "session",
+        "target_id": "s-agent-0",
+        "relation": "worked_in",
+        "target_label": "agent s-agent-0",
+        "target_session": {
+          "agent": true,
+          "named": false
+        }
+      },
+      {
+        "owner_kind": "task",
+        "owner_id": "00a7c3e900b4d1f0825c6e93a0d7",
+        "target_kind": "file",
+        "target_id": "web/views/workTaskRows.js",
+        "relation": "touches",
+        "target_label": "web/views/workTaskRows.js"
+      }
+    ],
+    "goal_id": null,
+    "resolved_goal_id": null,
+    "stage_id": null,
+    "resolved_stage_id": null,
+    "edit_history": [
+      {
+        "kind": "note",
+        "field": "note",
+        "old_value": "",
+        "edited_by": "operator",
+        "edited_at": "2026-11-02T09:00:00Z",
+        "preview": "Implementer 12:00Z: note 1 on ROWS: the first clause is the headline; the rest i…",
+        "reason": null
+      }
+    ],
+    "preferredVariant": "codex"
+  },
+  {
+    "task_id": "01a7c3e907b4d1f0825c6e93a0d7",
+    "plan_id": "ppr-p1",
+    "workspace_id": "ppr-demo",
+    "repo_id": 2,
+    "title": "CARDS — build the cards part of the plan page covering every call site in the dashboard, the daemon routes and the tests that pin them, so that a reader who opens the row sees the whole sentence in the card while the one-line row stays cut with an ellipsis and carries the same text in its tooltip, and nothing at all pushes the right-hand cells out of the row",
+    "body": "KIND: implementer, web-only. SCOPE: CARDS — the part of the page this task builds, in one paragraph that is long enough to read as prose in the opened card. MAY TOUCH: web/views/workTaskRows.js (new), web/style.css (the named block). MUST NOT TOUCH: web/ui/**, src/**. ACCEPTANCE: hermetic tests for the grouping and the ordering; a browser scenario with 0 wrapped slots. EVIDENCE: screenshots x3.",
+    "status": "in_progress",
+    "priority": 1,
+    "ordinal": 2,
+    "author_id": "claude",
+    "created_at": "2026-11-02T09:07:00Z",
+    "updated_at": "2026-11-06T10:11:00Z",
+    "closed_at": null,
+    "close_note": null,
+    "last_attestation": {
+      "line": "[build bj_01c0ffee00] test green",
+      "edited_at": "2026-11-03T14:01:00Z"
+    },
+    "closed_by_session_id": null,
+    "self_closed": false,
+    "links": [
+      {
+        "owner_kind": "task",
+        "owner_id": "01a7c3e907b4d1f0825c6e93a0d7",
+        "target_kind": "file",
+        "target_id": "web/views/workTaskRows.js",
+        "relation": "touches",
+        "target_label": "web/views/workTaskRows.js"
+      }
+    ],
+    "goal_id": null,
+    "resolved_goal_id": null,
+    "stage_id": null,
+    "resolved_stage_id": null,
+    "edit_history": [
+      {
+        "kind": "note",
+        "field": "note",
+        "old_value": "",
+        "edited_by": "operator",
+        "edited_at": "2026-11-02T10:03:00Z",
+        "preview": "status note 1",
+        "reason": null
+      },
+      {
+        "kind": "note",
+        "field": "note",
+        "old_value": "",
+        "edited_by": "operator",
+        "edited_at": "2026-11-03T10:04:00Z",
+        "preview": "Implementer 12:01Z: note 2 on CARDS: the first clause is the headline; the rest …",
+        "reason": null
+      },
+      {
+        "field": "attestation",
+        "old_value": "",
+        "edited_by": "operator",
+        "edited_at": "2026-11-03T14:01:00Z",
+        "reason": "[build bj_01c0ffee00] test green"
+      }
+    ],
+    "preferredVariant": ""
+  },
+  {
+    "task_id": "02a7c3e914b4d1f0825c6e93a0d7",
+    "plan_id": "ppr-p1",
+    "workspace_id": "ppr-demo",
+    "repo_id": 2,
+    "title": "GROUPS — short follow-up for groups",
+    "body": "KIND: implementer, web-only. SCOPE: GROUPS — the part of the page this task builds, in one paragraph that is long enough to read as prose in the opened card. MAY TOUCH: web/views/workTaskRows.js (new), web/style.css (the named block). MUST NOT TOUCH: web/ui/**, src/**. ACCEPTANCE: hermetic tests for the grouping and the ordering; a browser scenario with 0 wrapped slots. EVIDENCE: screenshots x3.",
+    "status": "in_progress",
+    "priority": 2,
+    "ordinal": 3,
+    "author_id": "claude",
+    "created_at": "2026-11-03T10:14:00Z",
+    "updated_at": "2026-11-07T11:22:00Z",
+    "closed_at": null,
+    "close_note": null,
+    "last_attestation": {
+      "line": "[build bj_02c0ffee01] test green",
+      "edited_at": "2026-11-04T14:03:00Z"
+    },
+    "closed_by_session_id": null,
+    "self_closed": false,
+    "links": [
+      {
+        "owner_kind": "task",
+        "owner_id": "02a7c3e914b4d1f0825c6e93a0d7",
+        "target_kind": "session",
+        "target_id": "s-agent-2",
+        "relation": "worked_in",
+        "target_label": "agent s-agent-2",
+        "target_session": {
+          "agent": true,
+          "named": false
+        }
+      },
+      {
+        "owner_kind": "task",
+        "owner_id": "02a7c3e914b4d1f0825c6e93a0d7",
+        "target_kind": "file",
+        "target_id": "web/views/workTaskRows.js",
+        "relation": "touches",
+        "target_label": "web/views/workTaskRows.js"
+      }
+    ],
+    "goal_id": null,
+    "resolved_goal_id": null,
+    "stage_id": null,
+    "resolved_stage_id": null,
+    "edit_history": [
+      {
+        "kind": "note",
+        "field": "note",
+        "old_value": "",
+        "edited_by": "operator",
+        "edited_at": "2026-11-02T11:06:00Z",
+        "preview": "status note 1",
+        "reason": null
+      },
+      {
+        "kind": "note",
+        "field": "note",
+        "old_value": "",
+        "edited_by": "operator",
+        "edited_at": "2026-11-03T11:07:00Z",
+        "preview": "status note 2",
+        "reason": null
+      },
+      {
+        "kind": "note",
+        "field": "note",
+        "old_value": "",
+        "edited_by": "operator",
+        "edited_at": "2026-11-04T11:08:00Z",
+        "preview": "Implementer 12:02Z: note 3 on GROUPS: the first clause is the headline; the rest…",
+        "reason": null
+      },
+      {
+        "field": "attestation",
+        "old_value": "",
+        "edited_by": "operator",
+        "edited_at": "2026-11-03T14:02:00Z",
+        "reason": "[build bj_02c0ffee00] test green"
+      },
+      {
+        "field": "attestation",
+        "old_value": "",
+        "edited_by": "operator",
+        "edited_at": "2026-11-04T14:03:00Z",
+        "reason": "[build bj_02c0ffee01] test green"
+      }
+    ],
+    "preferredVariant": ""
+  },
+  {
+    "task_id": "03a7c3e921b4d1f0825c6e93a0d7",
+    "plan_id": "ppr-p1",
+    "workspace_id": "ppr-demo",
+    "repo_id": 2,
+    "title": "SHOW-MORE — build the show-more part of the plan page covering every call site in the dashboard, the daemon routes and the tests that pin them, so that a reader who opens the row sees the whole sentence in the card while the one-line row stays cut with an ellipsis and carries the same text in its tooltip, and nothing at all pushes the right-hand cells out of the row",
+    "body": "KIND: implementer, web-only. SCOPE: SHOW-MORE — the part of the page this task builds, in one paragraph that is long enough to read as prose in the opened card. MAY TOUCH: web/views/workTaskRows.js (new), web/style.css (the named block). MUST NOT TOUCH: web/ui/**, src/**. ACCEPTANCE: hermetic tests for the grouping and the ordering; a browser scenario with 0 wrapped slots. EVIDENCE: screenshots x3.",
+    "status": "blocked",
+    "priority": 3,
+    "ordinal": 4,
+    "author_id": "claude",
+    "created_at": "2026-11-04T11:21:00Z",
+    "updated_at": "2026-11-08T12:33:00Z",
+    "closed_at": null,
+    "close_note": "Implementer 12:40Z: BLOCKED on Q1 until the owner rules — full gate green after rerun, ga_03beef0011 on bj_03c0ffee00, test cases: 3401 | 3401 passed | 0 failed. The rest of the note is here, long enough to be folded in the card.",
+    "last_attestation": {
+      "line": "[build bj_03c0ffee02] test green",
+      "edited_at": "2026-11-05T14:05:00Z"
+    },
+    "closed_by_session_id": null,
+    "self_closed": false,
+    "links": [
+      {
+        "owner_kind": "task",
+        "owner_id": "03a7c3e921b4d1f0825c6e93a0d7",
+        "target_kind": "file",
+        "target_id": "web/views/workTaskRows.js",
+        "relation": "touches",
+        "target_label": "web/views/workTaskRows.js"
+      }
+    ],
+    "goal_id": null,
+    "resolved_goal_id": null,
+    "stage_id": null,
+    "resolved_stage_id": null,
+    "edit_history": [
+      {
+        "kind": "note",
+        "field": "note",
+        "old_value": "",
+        "edited_by": "operator",
+        "edited_at": "2026-11-02T12:09:00Z",
+        "preview": "status note 1",
+        "reason": null
+      },
+      {
+        "kind": "note",
+        "field": "note",
+        "old_value": "",
+        "edited_by": "operator",
+        "edited_at": "2026-11-03T12:10:00Z",
+        "preview": "status note 2",
+        "reason": null
+      },
+      {
+        "kind": "note",
+        "field": "note",
+        "old_value": "",
+        "edited_by": "operator",
+        "edited_at": "2026-11-04T12:11:00Z",
+        "preview": "status note 3",
+        "reason": null
+      },
+      {
+        "kind": "note",
+        "field": "note",
+        "old_value": "",
+        "edited_by": "operator",
+        "edited_at": "2026-11-05T12:12:00Z",
+        "preview": "Implementer 12:03Z: note 4 on SHOW-MORE: the first clause is the headline; the r…",
+        "reason": null
+      },
+      {
+        "field": "attestation",
+        "old_value": "",
+        "edited_by": "operator",
+        "edited_at": "2026-11-03T14:03:00Z",
+        "reason": "[build bj_03c0ffee00] test green"
+      },
+      {
+        "field": "attestation",
+        "old_value": "",
+        "edited_by": "operator",
+        "edited_at": "2026-11-04T14:04:00Z",
+        "reason": "[build bj_03c0ffee01] test green"
+      },
+      {
+        "field": "attestation",
+        "old_value": "",
+        "edited_by": "operator",
+        "edited_at": "2026-11-05T14:05:00Z",
+        "reason": "[build bj_03c0ffee02] test green"
+      }
+    ],
+    "preferredVariant": ""
+  },
+  {
+    "task_id": "04a7c3e928b4d1f0825c6e93a0d7",
+    "plan_id": "ppr-p1",
+    "workspace_id": "ppr-demo",
+    "repo_id": 2,
+    "title": "WORKED-IN — build the worked-in part of the plan page covering every call site in the dashboard, the daemon routes and the tests that pin them, so that a reader who opens the row sees the whole sentence in the card while the one-line row stays cut with an ellipsis and carries the same text in its tooltip, and nothing at all pushes the right-hand cells out of the row",
+    "body": "KIND: implementer, web-only. SCOPE: WORKED-IN — the part of the page this task builds, in one paragraph that is long enough to read as prose in the opened card. MAY TOUCH: web/views/workTaskRows.js (new), web/style.css (the named block). MUST NOT TOUCH: web/ui/**, src/**. ACCEPTANCE: hermetic tests for the grouping and the ordering; a browser scenario with 0 wrapped slots. EVIDENCE: screenshots x3.",
+    "status": "blocked",
+    "priority": 0,
+    "ordinal": 5,
+    "author_id": "claude",
+    "created_at": "2026-11-05T12:28:00Z",
+    "updated_at": "2026-11-05T13:44:00Z",
+    "closed_at": null,
+    "close_note": "Implementer 12:40Z: BLOCKED on Q1 until the owner rules — full gate green after rerun, ga_04beef0011 on bj_04c0ffee00, test cases: 3401 | 3401 passed | 0 failed. The rest of the note is here, long enough to be folded in the card.",
+    "last_attestation": null,
+    "closed_by_session_id": null,
+    "self_closed": false,
+    "links": [
+      {
+        "owner_kind": "task",
+        "owner_id": "04a7c3e928b4d1f0825c6e93a0d7",
+        "target_kind": "session",
+        "target_id": "s-agent-4",
+        "relation": "worked_in",
+        "target_label": "agent s-agent-4",
+        "target_session": {
+          "agent": true,
+          "named": false
+        }
+      },
+      {
+        "owner_kind": "task",
+        "owner_id": "04a7c3e928b4d1f0825c6e93a0d7",
+        "target_kind": "file",
+        "target_id": "web/views/workTaskRows.js",
+        "relation": "touches",
+        "target_label": "web/views/workTaskRows.js"
+      }
+    ],
+    "goal_id": null,
+    "resolved_goal_id": null,
+    "stage_id": null,
+    "resolved_stage_id": null,
+    "edit_history": [
+      {
+        "kind": "note",
+        "field": "note",
+        "old_value": "",
+        "edited_by": "operator",
+        "edited_at": "2026-11-02T13:12:00Z",
+        "preview": "status note 1",
+        "reason": null
+      },
+      {
+        "kind": "note",
+        "field": "note",
+        "old_value": "",
+        "edited_by": "operator",
+        "edited_at": "2026-11-03T13:13:00Z",
+        "preview": "status note 2",
+        "reason": null
+      },
+      {
+        "kind": "note",
+        "field": "note",
+        "old_value": "",
+        "edited_by": "operator",
+        "edited_at": "2026-11-04T13:14:00Z",
+        "preview": "status note 3",
+        "reason": null
+      },
+      {
+        "kind": "note",
+        "field": "note",
+        "old_value": "",
+        "edited_by": "operator",
+        "edited_at": "2026-11-05T13:15:00Z",
+        "preview": "status note 4",
+        "reason": null
+      },
+      {
+        "kind": "note",
+        "field": "note",
+        "old_value": "",
+        "edited_by": "operator",
+        "edited_at": "2026-11-06T13:16:00Z",
+        "preview": "Implementer 12:04Z: note 5 on WORKED-IN: the first clause is the headline; the r…",
+        "reason": null
+      }
+    ],
+    "preferredVariant": ""
+  },
+  {
+    "task_id": "05a7c3e935b4d1f0825c6e93a0d7",
+    "plan_id": "ppr-p1",
+    "workspace_id": "ppr-demo",
+    "repo_id": 2,
+    "title": "TOOLTIPS covering every call site in the dashboard, the daemon routes and the tests that pin them, so that a reader who opens the row sees the whole sentence in the card while the one-line row stays cut with an ellipsis and carries the same text in its tooltip, and nothing at all pushes the right-hand cells out of the row covering every call site in the dashboard, the daemon routes and the tests that pin them, so that a reader who opens the row sees the whole sentence in the card while the one-line row stays cut with an ellipsis and carries the same text in its tooltip, and nothing at all pushes the right-hand cells out of the row",
+    "body": "KIND: implementer, web-only. SCOPE: TOOLTIPS — the part of the page this task builds, in one paragraph that is long enough to read as prose in the opened card. MAY TOUCH: web/views/workTaskRows.js (new), web/style.css (the named block). MUST NOT TOUCH: web/ui/**, src/**. ACCEPTANCE: hermetic tests for the grouping and the ordering; a browser scenario with 0 wrapped slots. EVIDENCE: screenshots x3.",
+    "status": "blocked",
+    "priority": 1,
+    "ordinal": 6,
+    "author_id": "claude",
+    "created_at": "2026-11-06T13:35:00Z",
+    "updated_at": "2026-11-06T14:55:00Z",
+    "closed_at": null,
+    "close_note": "Implementer 12:40Z: BLOCKED on Q1 until the owner rules — full gate green after rerun, ga_05beef0011 on bj_05c0ffee00, test cases: 3401 | 3401 passed | 0 failed. The rest of the note is here, long enough to be folded in the card.",
+    "last_attestation": {
+      "line": "[build bj_05c0ffee00] test red",
+      "edited_at": "2026-11-03T14:05:00Z"
+    },
+    "closed_by_session_id": null,
+    "self_closed": false,
+    "links": [
+      {
+        "owner_kind": "task",
+        "owner_id": "05a7c3e935b4d1f0825c6e93a0d7",
+        "target_kind": "file",
+        "target_id": "web/views/workTaskRows.js",
+        "relation": "touches",
+        "target_label": "web/views/workTaskRows.js"
+      }
+    ],
+    "goal_id": null,
+    "resolved_goal_id": null,
+    "stage_id": null,
+    "resolved_stage_id": null,
+    "edit_history": [
+      {
+        "kind": "note",
+        "field": "note",
+        "old_value": "",
+        "edited_by": "operator",
+        "edited_at": "2026-11-02T14:15:00Z",
+        "preview": "Implementer 12:00Z: note 1 on TOOLTIPS: the first clause is the headline; the re…",
+        "reason": null
+      },
+      {
+        "field": "attestation",
+        "old_value": "",
+        "edited_by": "operator",
+        "edited_at": "2026-11-03T14:05:00Z",
+        "reason": "[build bj_05c0ffee00] test red"
+      }
+    ],
+    "preferredVariant": "codex"
+  },
+  {
+    "task_id": "06a7c3e942b4d1f0825c6e93a0d7",
+    "plan_id": "ppr-p1",
+    "workspace_id": "ppr-demo",
+    "repo_id": 2,
+    "title": "FACTS — build the facts part of the plan page covering every call site in the dashboard, the daemon routes and the tests that pin them, so that a reader who opens the row sees the whole sentence in the card while the one-line row stays cut with an ellipsis and carries the same text in its tooltip, and nothing at all pushes the right-hand cells out of the row",
+    "body": "KIND: implementer, web-only. SCOPE: FACTS — the part of the page this task builds, in one paragraph that is long enough to read as prose in the opened card. MAY TOUCH: web/views/workTaskRows.js (new), web/style.css (the named block). MUST NOT TOUCH: web/ui/**, src/**. ACCEPTANCE: hermetic tests for the grouping and the ordering; a browser scenario with 0 wrapped slots. EVIDENCE: screenshots x3.",
+    "status": "in_progress",
+    "priority": 2,
+    "ordinal": 7,
+    "author_id": "claude",
+    "created_at": "2026-11-07T14:42:00Z",
+    "updated_at": "2026-11-07T15:06:00Z",
+    "closed_at": null,
+    "close_note": "Implementer 12:40Z: waiting for a Verifier — full gate green after rerun, ga_06beef0011 on bj_06c0ffee00, test cases: 3401 | 3401 passed | 0 failed. The rest of the note is here, long enough to be folded in the card.",
+    "last_attestation": {
+      "line": "[build bj_06c0ffee01] test green",
+      "edited_at": "2026-11-04T14:07:00Z"
+    },
+    "closed_by_session_id": null,
+    "self_closed": false,
+    "links": [
+      {
+        "owner_kind": "task",
+        "owner_id": "06a7c3e942b4d1f0825c6e93a0d7",
+        "target_kind": "session",
+        "target_id": "s-agent-6",
+        "relation": "worked_in",
+        "target_label": "agent s-agent-6",
+        "target_session": {
+          "agent": true,
+          "named": false
+        }
+      },
+      {
+        "owner_kind": "task",
+        "owner_id": "06a7c3e942b4d1f0825c6e93a0d7",
+        "target_kind": "file",
+        "target_id": "web/views/workTaskRows.js",
+        "relation": "touches",
+        "target_label": "web/views/workTaskRows.js"
+      }
+    ],
+    "goal_id": null,
+    "resolved_goal_id": null,
+    "stage_id": null,
+    "resolved_stage_id": null,
+    "edit_history": [
+      {
+        "kind": "note",
+        "field": "note",
+        "old_value": "",
+        "edited_by": "operator",
+        "edited_at": "2026-11-02T09:18:00Z",
+        "preview": "status note 1",
+        "reason": null
+      },
+      {
+        "kind": "note",
+        "field": "note",
+        "old_value": "",
+        "edited_by": "operator",
+        "edited_at": "2026-11-03T09:19:00Z",
+        "preview": "Implementer 12:01Z: note 2 on FACTS: the first clause is the headline; the rest …",
+        "reason": null
+      },
+      {
+        "field": "attestation",
+        "old_value": "",
+        "edited_by": "operator",
+        "edited_at": "2026-11-03T14:06:00Z",
+        "reason": "[build bj_06c0ffee00] test green"
+      },
+      {
+        "field": "attestation",
+        "old_value": "",
+        "edited_by": "operator",
+        "edited_at": "2026-11-04T14:07:00Z",
+        "reason": "[build bj_06c0ffee01] test green"
+      }
+    ],
+    "preferredVariant": ""
+  },
+  {
+    "task_id": "07a7c3e949b4d1f0825c6e93a0d7",
+    "plan_id": "ppr-p1",
+    "workspace_id": "ppr-demo",
+    "repo_id": 2,
+    "title": "MARKETING — TRAY  covering every call site in the dashboard, the daemon routes and the tests that pin them, so that a reader who opens the row sees the whole sentence in the card while the one-line row stays cut with an ellipsis and carries the same text in its tooltip, and nothing at all pushes the right-hand cells out of the row",
+    "body": "KIND: implementer, web-only. SCOPE: TRAY — the part of the page this task builds, in one paragraph that is long enough to read as prose in the opened card. MAY TOUCH: web/views/workTaskRows.js (new), web/style.css (the named block). MUST NOT TOUCH: web/ui/**, src/**. ACCEPTANCE: hermetic tests for the grouping and the ordering; a browser scenario with 0 wrapped slots. EVIDENCE: screenshots x3.",
+    "status": "in_progress",
+    "priority": 3,
+    "ordinal": 8,
+    "author_id": "claude",
+    "created_at": "2026-11-08T15:49:00Z",
+    "updated_at": "2026-11-08T16:17:00Z",
+    "closed_at": null,
+    "close_note": "Implementer 12:40Z: waiting for a Verifier — full gate green after rerun, ga_07beef0011 on bj_07c0ffee00, test cases: 3401 | 3401 passed | 0 failed. The rest of the note is here, long enough to be folded in the card.",
+    "last_attestation": {
+      "line": "[build bj_07c0ffee02] test green",
+      "edited_at": "2026-11-05T14:09:00Z"
+    },
+    "closed_by_session_id": null,
+    "self_closed": false,
+    "links": [
+      {
+        "owner_kind": "task",
+        "owner_id": "07a7c3e949b4d1f0825c6e93a0d7",
+        "target_kind": "file",
+        "target_id": "web/views/workTaskRows.js",
+        "relation": "touches",
+        "target_label": "web/views/workTaskRows.js"
+      }
+    ],
+    "goal_id": null,
+    "resolved_goal_id": null,
+    "stage_id": null,
+    "resolved_stage_id": null,
+    "edit_history": [
+      {
+        "kind": "note",
+        "field": "note",
+        "old_value": "",
+        "edited_by": "operator",
+        "edited_at": "2026-11-02T10:21:00Z",
+        "preview": "status note 1",
+        "reason": null
+      },
+      {
+        "kind": "note",
+        "field": "note",
+        "old_value": "",
+        "edited_by": "operator",
+        "edited_at": "2026-11-03T10:22:00Z",
+        "preview": "status note 2",
+        "reason": null
+      },
+      {
+        "kind": "note",
+        "field": "note",
+        "old_value": "",
+        "edited_by": "operator",
+        "edited_at": "2026-11-04T10:23:00Z",
+        "preview": "Implementer 12:02Z: note 3 on TRAY: the first clause is the headline; the rest i…",
+        "reason": null
+      },
+      {
+        "field": "attestation",
+        "old_value": "",
+        "edited_by": "operator",
+        "edited_at": "2026-11-03T14:07:00Z",
+        "reason": "[build bj_07c0ffee00] test green"
+      },
+      {
+        "field": "attestation",
+        "old_value": "",
+        "edited_by": "operator",
+        "edited_at": "2026-11-04T14:08:00Z",
+        "reason": "[build bj_07c0ffee01] test green"
+      },
+      {
+        "field": "attestation",
+        "old_value": "",
+        "edited_by": "operator",
+        "edited_at": "2026-11-05T14:09:00Z",
+        "reason": "[build bj_07c0ffee02] test green"
+      }
+    ],
+    "preferredVariant": ""
+  },
+  {
+    "task_id": "08a7c3e956b4d1f0825c6e93a0d7",
+    "plan_id": "ppr-p1",
+    "workspace_id": "ppr-demo",
+    "repo_id": 2,
+    "title": "BRIEF — short follow-up for brief",
+    "body": "KIND: implementer, web-only. SCOPE: BRIEF — the part of the page this task builds, in one paragraph that is long enough to read as prose in the opened card. MAY TOUCH: web/views/workTaskRows.js (new), web/style.css (the named block). MUST NOT TOUCH: web/ui/**, src/**. ACCEPTANCE: hermetic tests for the grouping and the ordering; a browser scenario with 0 wrapped slots. EVIDENCE: screenshots x3.",
+    "status": "in_progress",
+    "priority": 0,
+    "ordinal": 9,
+    "author_id": "claude",
+    "created_at": "2026-11-01T16:56:00Z",
+    "updated_at": "2026-11-05T17:28:00Z",
+    "closed_at": null,
+    "close_note": "Implementer 12:40Z: waiting for a Verifier — full gate green after rerun, ga_08beef0011 on bj_08c0ffee00, test cases: 3401 | 3401 passed | 0 failed. The rest of the note is here, long enough to be folded in the card.",
+    "last_attestation": null,
+    "closed_by_session_id": null,
+    "self_closed": false,
+    "links": [
+      {
+        "owner_kind": "task",
+        "owner_id": "08a7c3e956b4d1f0825c6e93a0d7",
+        "target_kind": "session",
+        "target_id": "s-agent-8",
+        "relation": "worked_in",
+        "target_label": "agent s-agent-8",
+        "target_session": {
+          "agent": true,
+          "named": false
+        }
+      },
+      {
+        "owner_kind": "task",
+        "owner_id": "08a7c3e956b4d1f0825c6e93a0d7",
+        "target_kind": "file",
+        "target_id": "web/views/workTaskRows.js",
+        "relation": "touches",
+        "target_label": "web/views/workTaskRows.js"
+      }
+    ],
+    "goal_id": null,
+    "resolved_goal_id": null,
+    "stage_id": null,
+    "resolved_stage_id": null,
+    "edit_history": [
+      {
+        "kind": "note",
+        "field": "note",
+        "old_value": "",
+        "edited_by": "operator",
+        "edited_at": "2026-11-02T11:24:00Z",
+        "preview": "status note 1",
+        "reason": null
+      },
+      {
+        "kind": "note",
+        "field": "note",
+        "old_value": "",
+        "edited_by": "operator",
+        "edited_at": "2026-11-03T11:25:00Z",
+        "preview": "status note 2",
+        "reason": null
+      },
+      {
+        "kind": "note",
+        "field": "note",
+        "old_value": "",
+        "edited_by": "operator",
+        "edited_at": "2026-11-04T11:26:00Z",
+        "preview": "status note 3",
+        "reason": null
+      },
+      {
+        "kind": "note",
+        "field": "note",
+        "old_value": "",
+        "edited_by": "operator",
+        "edited_at": "2026-11-05T11:27:00Z",
+        "preview": "Implementer 12:03Z: note 4 on BRIEF: the first clause is the headline; the rest …",
+        "reason": null
+      }
+    ],
+    "preferredVariant": ""
+  },
+  {
+    "task_id": "09a7c3e963b4d1f0825c6e93a0d7",
+    "plan_id": "ppr-p1",
+    "workspace_id": "ppr-demo",
+    "repo_id": 2,
+    "title": "NOTES — build the notes part of the plan page covering every call site in the dashboard, the daemon routes and the tests that pin them, so that a reader who opens the row sees the whole sentence in the card while the one-line row stays cut with an ellipsis and carries the same text in its tooltip, and nothing at all pushes the right-hand cells out of the row",
+    "body": "A brief with no labels at all, one plain paragraph that the card shows as it is.",
+    "status": "in_progress",
+    "priority": 1,
+    "ordinal": 10,
+    "author_id": "claude",
+    "created_at": "2026-11-02T08:03:00Z",
+    "updated_at": "2026-11-06T18:39:00Z",
+    "closed_at": null,
+    "close_note": "Implementer 12:40Z: waiting for a Verifier — full gate green after rerun, ga_09beef0011 on bj_09c0ffee00, test cases: 3401 | 3401 passed | 0 failed. The rest of the note is here, long enough to be folded in the card.",
+    "last_attestation": {
+      "line": "[build bj_09c0ffee00] test green",
+      "edited_at": "2026-11-03T14:09:00Z"
+    },
+    "closed_by_session_id": null,
+    "self_closed": false,
+    "links": [
+      {
+        "owner_kind": "task",
+        "owner_id": "09a7c3e963b4d1f0825c6e93a0d7",
+        "target_kind": "file",
+        "target_id": "web/views/workTaskRows.js",
+        "relation": "touches",
+        "target_label": "web/views/workTaskRows.js"
+      }
+    ],
+    "goal_id": null,
+    "resolved_goal_id": null,
+    "stage_id": null,
+    "resolved_stage_id": null,
+    "edit_history": [
+      {
+        "kind": "note",
+        "field": "note",
+        "old_value": "",
+        "edited_by": "operator",
+        "edited_at": "2026-11-02T12:27:00Z",
+        "preview": "status note 1",
+        "reason": null
+      },
+      {
+        "kind": "note",
+        "field": "note",
+        "old_value": "",
+        "edited_by": "operator",
+        "edited_at": "2026-11-03T12:28:00Z",
+        "preview": "status note 2",
+        "reason": null
+      },
+      {
+        "kind": "note",
+        "field": "note",
+        "old_value": "",
+        "edited_by": "operator",
+        "edited_at": "2026-11-04T12:29:00Z",
+        "preview": "status note 3",
+        "reason": null
+      },
+      {
+        "kind": "note",
+        "field": "note",
+        "old_value": "",
+        "edited_by": "operator",
+        "edited_at": "2026-11-05T12:30:00Z",
+        "preview": "status note 4",
+        "reason": null
+      },
+      {
+        "kind": "note",
+        "field": "note",
+        "old_value": "",
+        "edited_by": "operator",
+        "edited_at": "2026-11-06T12:31:00Z",
+        "preview": "Implementer 12:04Z: note 5 on NOTES: the first clause is the headline; the rest …",
+        "reason": null
+      },
+      {
+        "field": "attestation",
+        "old_value": "",
+        "edited_by": "operator",
+        "edited_at": "2026-11-03T14:09:00Z",
+        "reason": "[build bj_09c0ffee00] test green"
+      }
+    ],
+    "preferredVariant": ""
+  },
+  {
+    "task_id": "10a7c3e970b4d1f0825c6e93a0d7",
+    "plan_id": "ppr-p1",
+    "workspace_id": "ppr-demo",
+    "repo_id": 2,
+    "title": "FIT — build the fit part of the plan page covering every call site in the dashboard, the daemon routes and the tests that pin them, so that a reader who opens the row sees the whole sentence in the card while the one-line row stays cut with an ellipsis and carries the same text in its tooltip, and nothing at all pushes the right-hand cells out of the row",
+    "body": "KIND: implementer, web-only. SCOPE: FIT — the part of the page this task builds, in one paragraph that is long enough to read as prose in the opened card. MAY TOUCH: web/views/workTaskRows.js (new), web/style.css (the named block). MUST NOT TOUCH: web/ui/**, src/**. ACCEPTANCE: hermetic tests for the grouping and the ordering; a browser scenario with 0 wrapped slots. EVIDENCE: screenshots x3.",
+    "status": "in_progress",
+    "priority": 2,
+    "ordinal": 11,
+    "author_id": "claude",
+    "created_at": "2026-11-03T09:10:00Z",
+    "updated_at": "2026-11-07T09:50:00Z",
+    "closed_at": null,
+    "close_note": null,
+    "last_attestation": {
+      "line": "[build bj_10c0ffee01] test green",
+      "edited_at": "2026-11-04T14:11:00Z"
+    },
+    "closed_by_session_id": null,
+    "self_closed": false,
+    "links": [
+      {
+        "owner_kind": "task",
+        "owner_id": "10a7c3e970b4d1f0825c6e93a0d7",
+        "target_kind": "session",
+        "target_id": "s-agent-10",
+        "relation": "worked_in",
+        "target_label": "agent s-agent-10",
+        "target_session": {
+          "agent": true,
+          "named": false
+        }
+      },
+      {
+        "owner_kind": "task",
+        "owner_id": "10a7c3e970b4d1f0825c6e93a0d7",
+        "target_kind": "file",
+        "target_id": "web/views/workTaskRows.js",
+        "relation": "touches",
+        "target_label": "web/views/workTaskRows.js"
+      }
+    ],
+    "goal_id": null,
+    "resolved_goal_id": null,
+    "stage_id": null,
+    "resolved_stage_id": null,
+    "edit_history": [
+      {
+        "kind": "note",
+        "field": "note",
+        "old_value": "",
+        "edited_by": "operator",
+        "edited_at": "2026-11-02T13:30:00Z",
+        "preview": "Implementer 12:00Z: note 1 on FIT: the first clause is the headline; the rest is…",
+        "reason": null
+      },
+      {
+        "field": "attestation",
+        "old_value": "",
+        "edited_by": "operator",
+        "edited_at": "2026-11-03T14:10:00Z",
+        "reason": "[build bj_10c0ffee00] test red"
+      },
+      {
+        "field": "attestation",
+        "old_value": "",
+        "edited_by": "operator",
+        "edited_at": "2026-11-04T14:11:00Z",
+        "reason": "[build bj_10c0ffee01] test green"
+      }
+    ],
+    "preferredVariant": "codex"
+  },
+  {
+    "task_id": "11a7c3e977b4d1f0825c6e93a0d7",
+    "plan_id": "ppr-p1",
+    "workspace_id": "ppr-demo",
+    "repo_id": 2,
+    "title": "DARK — short follow-up for dark",
+    "body": "KIND: implementer, web-only. SCOPE: DARK — the part of the page this task builds, in one paragraph that is long enough to read as prose in the opened card. MAY TOUCH: web/views/workTaskRows.js (new), web/style.css (the named block). MUST NOT TOUCH: web/ui/**, src/**. ACCEPTANCE: hermetic tests for the grouping and the ordering; a browser scenario with 0 wrapped slots. EVIDENCE: screenshots x3.",
+    "status": "in_progress",
+    "priority": 3,
+    "ordinal": 12,
+    "author_id": "claude",
+    "created_at": "2026-11-04T10:17:00Z",
+    "updated_at": "2026-11-08T10:01:00Z",
+    "closed_at": null,
+    "close_note": null,
+    "last_attestation": {
+      "line": "[build bj_11c0ffee02] test green",
+      "edited_at": "2026-11-05T14:13:00Z"
+    },
+    "closed_by_session_id": null,
+    "self_closed": false,
+    "links": [
+      {
+        "owner_kind": "task",
+        "owner_id": "11a7c3e977b4d1f0825c6e93a0d7",
+        "target_kind": "file",
+        "target_id": "web/views/workTaskRows.js",
+        "relation": "touches",
+        "target_label": "web/views/workTaskRows.js"
+      }
+    ],
+    "goal_id": null,
+    "resolved_goal_id": null,
+    "stage_id": null,
+    "resolved_stage_id": null,
+    "edit_history": [
+      {
+        "kind": "note",
+        "field": "note",
+        "old_value": "",
+        "edited_by": "operator",
+        "edited_at": "2026-11-02T14:33:00Z",
+        "preview": "status note 1",
+        "reason": null
+      },
+      {
+        "kind": "note",
+        "field": "note",
+        "old_value": "",
+        "edited_by": "operator",
+        "edited_at": "2026-11-03T14:34:00Z",
+        "preview": "Implementer 12:01Z: note 2 on DARK: the first clause is the headline; the rest i…",
+        "reason": null
+      },
+      {
+        "field": "attestation",
+        "old_value": "",
+        "edited_by": "operator",
+        "edited_at": "2026-11-03T14:11:00Z",
+        "reason": "[build bj_11c0ffee00] test green"
+      },
+      {
+        "field": "attestation",
+        "old_value": "",
+        "edited_by": "operator",
+        "edited_at": "2026-11-04T14:12:00Z",
+        "reason": "[build bj_11c0ffee01] test green"
+      },
+      {
+        "field": "attestation",
+        "old_value": "",
+        "edited_by": "operator",
+        "edited_at": "2026-11-05T14:13:00Z",
+        "reason": "[build bj_11c0ffee02] test green"
+      }
+    ],
+    "preferredVariant": ""
+  },
+  {
+    "task_id": "12a7c3e984b4d1f0825c6e93a0d7",
+    "plan_id": "ppr-p1",
+    "workspace_id": "ppr-demo",
+    "repo_id": 2,
+    "title": "LIGHT — build the light part of the plan page covering every call site in the dashboard, the daemon routes and the tests that pin them, so that a reader who opens the row sees the whole sentence in the card while the one-line row stays cut with an ellipsis and carries the same text in its tooltip, and nothing at all pushes the right-hand cells out of the row",
+    "body": "KIND: implementer, web-only. SCOPE: LIGHT — the part of the page this task builds, in one paragraph that is long enough to read as prose in the opened card. MAY TOUCH: web/views/workTaskRows.js (new), web/style.css (the named block). MUST NOT TOUCH: web/ui/**, src/**. ACCEPTANCE: hermetic tests for the grouping and the ordering; a browser scenario with 0 wrapped slots. EVIDENCE: screenshots x3.",
+    "status": "in_progress",
+    "priority": 0,
+    "ordinal": 13,
+    "author_id": "claude",
+    "created_at": "2026-11-05T11:24:00Z",
+    "updated_at": "2026-11-05T11:12:00Z",
+    "closed_at": null,
+    "close_note": null,
+    "last_attestation": null,
+    "closed_by_session_id": null,
+    "self_closed": false,
+    "links": [
+      {
+        "owner_kind": "task",
+        "owner_id": "12a7c3e984b4d1f0825c6e93a0d7",
+        "target_kind": "session",
+        "target_id": "s-agent-12",
+        "relation": "worked_in",
+        "target_label": "agent s-agent-12",
+        "target_session": {
+          "agent": true,
+          "named": false
+        }
+      },
+      {
+        "owner_kind": "task",
+        "owner_id": "12a7c3e984b4d1f0825c6e93a0d7",
+        "target_kind": "file",
+        "target_id": "web/views/workTaskRows.js",
+        "relation": "touches",
+        "target_label": "web/views/workTaskRows.js"
+      }
+    ],
+    "goal_id": null,
+    "resolved_goal_id": null,
+    "stage_id": null,
+    "resolved_stage_id": null,
+    "edit_history": [
+      {
+        "kind": "note",
+        "field": "note",
+        "old_value": "",
+        "edited_by": "operator",
+        "edited_at": "2026-11-02T09:36:00Z",
+        "preview": "status note 1",
+        "reason": null
+      },
+      {
+        "kind": "note",
+        "field": "note",
+        "old_value": "",
+        "edited_by": "operator",
+        "edited_at": "2026-11-03T09:37:00Z",
+        "preview": "status note 2",
+        "reason": null
+      },
+      {
+        "kind": "note",
+        "field": "note",
+        "old_value": "",
+        "edited_by": "operator",
+        "edited_at": "2026-11-04T09:38:00Z",
+        "preview": "Implementer 12:02Z: note 3 on LIGHT: the first clause is the headline; the rest …",
+        "reason": null
+      }
+    ],
+    "preferredVariant": ""
+  },
+  {
+    "task_id": "13a7c3e991b4d1f0825c6e93a0d7",
+    "plan_id": "ppr-p1",
+    "workspace_id": "ppr-demo",
+    "repo_id": 2,
+    "title": "EDGE — build the edge part of the plan page covering every call site in the dashboard, the daemon routes and the tests that pin them, so that a reader who opens the row sees the whole sentence in the card while the one-line row stays cut with an ellipsis and carries the same text in its tooltip, and nothing at all pushes the right-hand cells out of the row",
+    "body": "KIND: implementer, web-only. SCOPE: EDGE — the part of the page this task builds, in one paragraph that is long enough to read as prose in the opened card. MAY TOUCH: web/views/workTaskRows.js (new), web/style.css (the named block). MUST NOT TOUCH: web/ui/**, src/**. ACCEPTANCE: hermetic tests for the grouping and the ordering; a browser scenario with 0 wrapped slots. EVIDENCE: screenshots x3.",
+    "status": "in_progress",
+    "priority": 1,
+    "ordinal": 14,
+    "author_id": "claude",
+    "created_at": "2026-11-06T12:31:00Z",
+    "updated_at": "2026-11-06T12:23:00Z",
+    "closed_at": null,
+    "close_note": null,
+    "last_attestation": {
+      "line": "[build bj_13c0ffee00] test green",
+      "edited_at": "2026-11-03T14:13:00Z"
+    },
+    "closed_by_session_id": null,
+    "self_closed": false,
+    "links": [
+      {
+        "owner_kind": "task",
+        "owner_id": "13a7c3e991b4d1f0825c6e93a0d7",
+        "target_kind": "file",
+        "target_id": "web/views/workTaskRows.js",
+        "relation": "touches",
+        "target_label": "web/views/workTaskRows.js"
+      }
+    ],
+    "goal_id": null,
+    "resolved_goal_id": null,
+    "stage_id": null,
+    "resolved_stage_id": null,
+    "edit_history": [
+      {
+        "kind": "note",
+        "field": "note",
+        "old_value": "",
+        "edited_by": "operator",
+        "edited_at": "2026-11-02T10:39:00Z",
+        "preview": "status note 1",
+        "reason": null
+      },
+      {
+        "kind": "note",
+        "field": "note",
+        "old_value": "",
+        "edited_by": "operator",
+        "edited_at": "2026-11-03T10:40:00Z",
+        "preview": "status note 2",
+        "reason": null
+      },
+      {
+        "kind": "note",
+        "field": "note",
+        "old_value": "",
+        "edited_by": "operator",
+        "edited_at": "2026-11-04T10:41:00Z",
+        "preview": "status note 3",
+        "reason": null
+      },
+      {
+        "kind": "note",
+        "field": "note",
+        "old_value": "",
+        "edited_by": "operator",
+        "edited_at": "2026-11-05T10:42:00Z",
+        "preview": "Implementer 12:03Z: note 4 on EDGE: the first clause is the headline; the rest i…",
+        "reason": null
+      },
+      {
+        "field": "attestation",
+        "old_value": "",
+        "edited_by": "operator",
+        "edited_at": "2026-11-03T14:13:00Z",
+        "reason": "[build bj_13c0ffee00] test green"
+      }
+    ],
+    "preferredVariant": ""
+  },
+  {
+    "task_id": "14a7c3e998b4d1f0825c6e93a0d7",
+    "plan_id": "ppr-p1",
+    "workspace_id": "ppr-demo",
+    "repo_id": 2,
+    "title": "ORDER — short follow-up for order",
+    "body": "KIND: implementer, web-only. SCOPE: ORDER — the part of the page this task builds, in one paragraph that is long enough to read as prose in the opened card. MAY TOUCH: web/views/workTaskRows.js (new), web/style.css (the named block). MUST NOT TOUCH: web/ui/**, src/**. ACCEPTANCE: hermetic tests for the grouping and the ordering; a browser scenario with 0 wrapped slots. EVIDENCE: screenshots x3.",
+    "status": "pending",
+    "priority": 2,
+    "ordinal": 15,
+    "author_id": "claude",
+    "created_at": "2026-11-07T13:38:00Z",
+    "updated_at": "2026-11-07T13:34:00Z",
+    "closed_at": null,
+    "close_note": null,
+    "last_attestation": null,
+    "closed_by_session_id": null,
+    "self_closed": false,
+    "links": [
+      {
+        "owner_kind": "task",
+        "owner_id": "14a7c3e998b4d1f0825c6e93a0d7",
+        "target_kind": "session",
+        "target_id": "s-agent-14",
+        "relation": "worked_in",
+        "target_label": "agent s-agent-14",
+        "target_session": {
+          "agent": true,
+          "named": false
+        }
+      },
+      {
+        "owner_kind": "task",
+        "owner_id": "14a7c3e998b4d1f0825c6e93a0d7",
+        "target_kind": "session",
+        "target_id": "s-manual-named",
+        "relation": "worked_in",
+        "target_label": "Owner chat — plan page review",
+        "target_session": {
+          "agent": false,
+          "named": true
+        }
+      },
+      {
+        "owner_kind": "task",
+        "owner_id": "14a7c3e998b4d1f0825c6e93a0d7",
+        "target_kind": "file",
+        "target_id": "web/views/workTaskRows.js",
+        "relation": "touches",
+        "target_label": "web/views/workTaskRows.js"
+      }
+    ],
+    "goal_id": null,
+    "resolved_goal_id": null,
+    "stage_id": null,
+    "resolved_stage_id": null,
+    "edit_history": [],
+    "preferredVariant": ""
+  },
+  {
+    "task_id": "15a7c3e905b4d1f0825c6e93a0d7",
+    "plan_id": "ppr-p1",
+    "workspace_id": "ppr-demo",
+    "repo_id": 2,
+    "title": "SWITCH — build the switch part of the plan page covering every call site in the dashboard, the daemon routes and the tests that pin them, so that a reader who opens the row sees the whole sentence in the card while the one-line row stays cut with an ellipsis and carries the same text in its tooltip, and nothing at all pushes the right-hand cells out of the row",
+    "body": "KIND: implementer, web-only. SCOPE: SWITCH — the part of the page this task builds, in one paragraph that is long enough to read as prose in the opened card. MAY TOUCH: web/views/workTaskRows.js (new), web/style.css (the named block). MUST NOT TOUCH: web/ui/**, src/**. ACCEPTANCE: hermetic tests for the grouping and the ordering; a browser scenario with 0 wrapped slots. EVIDENCE: screenshots x3.",
+    "status": "pending",
+    "priority": 3,
+    "ordinal": 16,
+    "author_id": "claude",
+    "created_at": "2026-11-08T14:45:00Z",
+    "updated_at": "2026-11-08T14:45:00Z",
+    "closed_at": null,
+    "close_note": null,
+    "last_attestation": null,
+    "closed_by_session_id": null,
+    "self_closed": false,
+    "links": [
+      {
+        "owner_kind": "task",
+        "owner_id": "15a7c3e905b4d1f0825c6e93a0d7",
+        "target_kind": "session",
+        "target_id": "s-manual-unnamed",
+        "relation": "worked_in",
+        "target_label": "unnamed",
+        "target_session": {
+          "agent": false,
+          "named": false
+        }
+      },
+      {
+        "owner_kind": "task",
+        "owner_id": "15a7c3e905b4d1f0825c6e93a0d7",
+        "target_kind": "file",
+        "target_id": "web/views/workTaskRows.js",
+        "relation": "touches",
+        "target_label": "web/views/workTaskRows.js"
+      }
+    ],
+    "goal_id": null,
+    "resolved_goal_id": null,
+    "stage_id": null,
+    "resolved_stage_id": null,
+    "edit_history": [],
+    "preferredVariant": "codex"
+  },
+  {
+    "task_id": "16a7c3e912b4d1f0825c6e93a0d7",
+    "plan_id": "ppr-p1",
+    "workspace_id": "ppr-demo",
+    "repo_id": 2,
+    "title": "RELEASE — build the release part of the plan page covering every call site in the dashboard, the daemon routes and the tests that pin them, so that a reader who opens the row sees the whole sentence in the card while the one-line row stays cut with an ellipsis and carries the same text in its tooltip, and nothing at all pushes the right-hand cells out of the row",
+    "body": "KIND: implementer, web-only. SCOPE: RELEASE — the part of the page this task builds, in one paragraph that is long enough to read as prose in the opened card. MAY TOUCH: web/views/workTaskRows.js (new), web/style.css (the named block). MUST NOT TOUCH: web/ui/**, src/**. ACCEPTANCE: hermetic tests for the grouping and the ordering; a browser scenario with 0 wrapped slots. EVIDENCE: screenshots x3.",
+    "status": "pending",
+    "priority": 0,
+    "ordinal": 17,
+    "author_id": "claude",
+    "created_at": "2026-11-01T15:52:00Z",
+    "updated_at": "2026-11-05T15:56:00Z",
+    "closed_at": null,
+    "close_note": null,
+    "last_attestation": null,
+    "closed_by_session_id": null,
+    "self_closed": false,
+    "links": [
+      {
+        "owner_kind": "task",
+        "owner_id": "16a7c3e912b4d1f0825c6e93a0d7",
+        "target_kind": "session",
+        "target_id": "s-agent-16",
+        "relation": "worked_in",
+        "target_label": "agent s-agent-16",
+        "target_session": {
+          "agent": true,
+          "named": false
+        }
+      },
+      {
+        "owner_kind": "task",
+        "owner_id": "16a7c3e912b4d1f0825c6e93a0d7",
+        "target_kind": "session",
+        "target_id": "s-legacy",
+        "relation": "worked_in",
+        "target_label": "legacy session"
+      },
+      {
+        "owner_kind": "task",
+        "owner_id": "16a7c3e912b4d1f0825c6e93a0d7",
+        "target_kind": "file",
+        "target_id": "web/views/workTaskRows.js",
+        "relation": "touches",
+        "target_label": "web/views/workTaskRows.js"
+      }
+    ],
+    "goal_id": null,
+    "resolved_goal_id": null,
+    "stage_id": null,
+    "resolved_stage_id": null,
+    "edit_history": [],
+    "preferredVariant": ""
+  },
+  {
+    "task_id": "17a7c3e919b4d1f0825c6e93a0d7",
+    "plan_id": "ppr-p1",
+    "workspace_id": "ppr-demo",
+    "repo_id": 2,
+    "title": "FOLD — short follow-up for fold",
+    "body": "KIND: implementer, web-only. SCOPE: FOLD — the part of the page this task builds, in one paragraph that is long enough to read as prose in the opened card. MAY TOUCH: web/views/workTaskRows.js (new), web/style.css (the named block). MUST NOT TOUCH: web/ui/**, src/**. ACCEPTANCE: hermetic tests for the grouping and the ordering; a browser scenario with 0 wrapped slots. EVIDENCE: screenshots x3.",
+    "status": "pending",
+    "priority": 1,
+    "ordinal": 18,
+    "author_id": "claude",
+    "created_at": "2026-11-02T16:59:00Z",
+    "updated_at": "2026-11-06T16:07:00Z",
+    "closed_at": null,
+    "close_note": null,
+    "last_attestation": null,
+    "closed_by_session_id": null,
+    "self_closed": false,
+    "links": [
+      {
+        "owner_kind": "task",
+        "owner_id": "17a7c3e919b4d1f0825c6e93a0d7",
+        "target_kind": "file",
+        "target_id": "web/views/workTaskRows.js",
+        "relation": "touches",
+        "target_label": "web/views/workTaskRows.js"
+      }
+    ],
+    "goal_id": null,
+    "resolved_goal_id": null,
+    "stage_id": null,
+    "resolved_stage_id": null,
+    "edit_history": [],
+    "preferredVariant": ""
+  },
+  {
+    "task_id": "18a7c3e926b4d1f0825c6e93a0d7",
+    "plan_id": "ppr-p1",
+    "workspace_id": "ppr-demo",
+    "repo_id": 2,
+    "title": "META — build the meta part of the plan page covering every call site in the dashboard, the daemon routes and the tests that pin them, so that a reader who opens the row sees the whole sentence in the card while the one-line row stays cut with an ellipsis and carries the same text in its tooltip, and nothing at all pushes the right-hand cells out of the row",
+    "body": "KIND: implementer, web-only. SCOPE: META — the part of the page this task builds, in one paragraph that is long enough to read as prose in the opened card. MAY TOUCH: web/views/workTaskRows.js (new), web/style.css (the named block). MUST NOT TOUCH: web/ui/**, src/**. ACCEPTANCE: hermetic tests for the grouping and the ordering; a browser scenario with 0 wrapped slots. EVIDENCE: screenshots x3.",
+    "status": "pending",
+    "priority": 2,
+    "ordinal": 19,
+    "author_id": "claude",
+    "created_at": "2026-11-03T08:06:00Z",
+    "updated_at": "2026-11-07T17:18:00Z",
+    "closed_at": null,
+    "close_note": null,
+    "last_attestation": null,
+    "closed_by_session_id": null,
+    "self_closed": false,
+    "links": [
+      {
+        "owner_kind": "task",
+        "owner_id": "18a7c3e926b4d1f0825c6e93a0d7",
+        "target_kind": "session",
+        "target_id": "s-agent-18",
+        "relation": "worked_in",
+        "target_label": "agent s-agent-18",
+        "target_session": {
+          "agent": true,
+          "named": false
+        }
+      },
+      {
+        "owner_kind": "task",
+        "owner_id": "18a7c3e926b4d1f0825c6e93a0d7",
+        "target_kind": "file",
+        "target_id": "web/views/workTaskRows.js",
+        "relation": "touches",
+        "target_label": "web/views/workTaskRows.js"
+      }
+    ],
+    "goal_id": null,
+    "resolved_goal_id": null,
+    "stage_id": null,
+    "resolved_stage_id": null,
+    "edit_history": [],
+    "preferredVariant": ""
+  },
+  {
+    "task_id": "19a7c3e933b4d1f0825c6e93a0d7",
+    "plan_id": "ppr-p1",
+    "workspace_id": "ppr-demo",
+    "repo_id": 2,
+    "title": "TIME — build the time part of the plan page covering every call site in the dashboard, the daemon routes and the tests that pin them, so that a reader who opens the row sees the whole sentence in the card while the one-line row stays cut with an ellipsis and carries the same text in its tooltip, and nothing at all pushes the right-hand cells out of the row",
+    "body": "KIND: implementer, web-only. SCOPE: TIME — the part of the page this task builds, in one paragraph that is long enough to read as prose in the opened card. MAY TOUCH: web/views/workTaskRows.js (new), web/style.css (the named block). MUST NOT TOUCH: web/ui/**, src/**. ACCEPTANCE: hermetic tests for the grouping and the ordering; a browser scenario with 0 wrapped slots. EVIDENCE: screenshots x3.",
+    "status": "pending",
+    "priority": 3,
+    "ordinal": 20,
+    "author_id": "claude",
+    "created_at": "2026-11-04T09:13:00Z",
+    "updated_at": "2026-11-08T18:29:00Z",
+    "closed_at": null,
+    "close_note": null,
+    "last_attestation": null,
+    "closed_by_session_id": null,
+    "self_closed": false,
+    "links": [
+      {
+        "owner_kind": "task",
+        "owner_id": "19a7c3e933b4d1f0825c6e93a0d7",
+        "target_kind": "file",
+        "target_id": "web/views/workTaskRows.js",
+        "relation": "touches",
+        "target_label": "web/views/workTaskRows.js"
+      }
+    ],
+    "goal_id": null,
+    "resolved_goal_id": null,
+    "stage_id": null,
+    "resolved_stage_id": null,
+    "edit_history": [],
+    "preferredVariant": ""
+  },
+  {
+    "task_id": "20a7c3e940b4d1f0825c6e93a0d7",
+    "plan_id": "ppr-p1",
+    "workspace_id": "ppr-demo",
+    "repo_id": 2,
+    "title": "PRIO — short follow-up for prio",
+    "body": "KIND: implementer, web-only. SCOPE: PRIO — the part of the page this task builds, in one paragraph that is long enough to read as prose in the opened card. MAY TOUCH: web/views/workTaskRows.js (new), web/style.css (the named block). MUST NOT TOUCH: web/ui/**, src/**. ACCEPTANCE: hermetic tests for the grouping and the ordering; a browser scenario with 0 wrapped slots. EVIDENCE: screenshots x3.",
+    "status": "pending",
+    "priority": 0,
+    "ordinal": 21,
+    "author_id": "claude",
+    "created_at": "2026-11-05T10:20:00Z",
+    "updated_at": "2026-11-05T09:40:00Z",
+    "closed_at": null,
+    "close_note": null,
+    "last_attestation": null,
+    "closed_by_session_id": null,
+    "self_closed": false,
+    "links": [
+      {
+        "owner_kind": "task",
+        "owner_id": "20a7c3e940b4d1f0825c6e93a0d7",
+        "target_kind": "session",
+        "target_id": "s-agent-20",
+        "relation": "worked_in",
+        "target_label": "agent s-agent-20",
+        "target_session": {
+          "agent": true,
+          "named": false
+        }
+      },
+      {
+        "owner_kind": "task",
+        "owner_id": "20a7c3e940b4d1f0825c6e93a0d7",
+        "target_kind": "file",
+        "target_id": "web/views/workTaskRows.js",
+        "relation": "touches",
+        "target_label": "web/views/workTaskRows.js"
+      }
+    ],
+    "goal_id": null,
+    "resolved_goal_id": null,
+    "stage_id": null,
+    "resolved_stage_id": null,
+    "edit_history": [],
+    "preferredVariant": "codex"
+  },
+  {
+    "task_id": "21a7c3e947b4d1f0825c6e93a0d7",
+    "plan_id": "ppr-p1",
+    "workspace_id": "ppr-demo",
+    "repo_id": 2,
+    "title": "STATUS — build the status part of the plan page covering every call site in the dashboard, the daemon routes and the tests that pin them, so that a reader who opens the row sees the whole sentence in the card while the one-line row stays cut with an ellipsis and carries the same text in its tooltip, and nothing at all pushes the right-hand cells out of the row",
+    "body": "KIND: implementer, web-only. SCOPE: STATUS — the part of the page this task builds, in one paragraph that is long enough to read as prose in the opened card. MAY TOUCH: web/views/workTaskRows.js (new), web/style.css (the named block). MUST NOT TOUCH: web/ui/**, src/**. ACCEPTANCE: hermetic tests for the grouping and the ordering; a browser scenario with 0 wrapped slots. EVIDENCE: screenshots x3.",
+    "status": "pending",
+    "priority": 1,
+    "ordinal": 22,
+    "author_id": "claude",
+    "created_at": "2026-11-06T11:27:00Z",
+    "updated_at": "2026-11-06T10:51:00Z",
+    "closed_at": null,
+    "close_note": null,
+    "last_attestation": null,
+    "closed_by_session_id": null,
+    "self_closed": false,
+    "links": [
+      {
+        "owner_kind": "task",
+        "owner_id": "21a7c3e947b4d1f0825c6e93a0d7",
+        "target_kind": "file",
+        "target_id": "web/views/workTaskRows.js",
+        "relation": "touches",
+        "target_label": "web/views/workTaskRows.js"
+      }
+    ],
+    "goal_id": null,
+    "resolved_goal_id": null,
+    "stage_id": null,
+    "resolved_stage_id": null,
+    "edit_history": [],
+    "preferredVariant": ""
+  },
+  {
+    "task_id": "22a7c3e954b4d1f0825c6e93a0d7",
+    "plan_id": "ppr-p1",
+    "workspace_id": "ppr-demo",
+    "repo_id": 2,
+    "title": "VARIANT — build the variant part of the plan page covering every call site in the dashboard, the daemon routes and the tests that pin them, so that a reader who opens the row sees the whole sentence in the card while the one-line row stays cut with an ellipsis and carries the same text in its tooltip, and nothing at all pushes the right-hand cells out of the row",
+    "body": "KIND: implementer, web-only. SCOPE: VARIANT — the part of the page this task builds, in one paragraph that is long enough to read as prose in the opened card. MAY TOUCH: web/views/workTaskRows.js (new), web/style.css (the named block). MUST NOT TOUCH: web/ui/**, src/**. ACCEPTANCE: hermetic tests for the grouping and the ordering; a browser scenario with 0 wrapped slots. EVIDENCE: screenshots x3.",
+    "status": "pending",
+    "priority": 2,
+    "ordinal": 23,
+    "author_id": "claude",
+    "created_at": "2026-11-07T12:34:00Z",
+    "updated_at": "2026-11-07T11:02:00Z",
+    "closed_at": null,
+    "close_note": null,
+    "last_attestation": null,
+    "closed_by_session_id": null,
+    "self_closed": false,
+    "links": [
+      {
+        "owner_kind": "task",
+        "owner_id": "22a7c3e954b4d1f0825c6e93a0d7",
+        "target_kind": "session",
+        "target_id": "s-agent-22",
+        "relation": "worked_in",
+        "target_label": "agent s-agent-22",
+        "target_session": {
+          "agent": true,
+          "named": false
+        }
+      },
+      {
+        "owner_kind": "task",
+        "owner_id": "22a7c3e954b4d1f0825c6e93a0d7",
+        "target_kind": "file",
+        "target_id": "web/views/workTaskRows.js",
+        "relation": "touches",
+        "target_label": "web/views/workTaskRows.js"
+      }
+    ],
+    "goal_id": null,
+    "resolved_goal_id": null,
+    "stage_id": null,
+    "resolved_stage_id": null,
+    "edit_history": [],
+    "preferredVariant": ""
+  },
+  {
+    "task_id": "23a7c3e961b4d1f0825c6e93a0d7",
+    "plan_id": "ppr-p1",
+    "workspace_id": "ppr-demo",
+    "repo_id": 2,
+    "title": "CAUSE — short follow-up for cause",
+    "body": "KIND: implementer, web-only. SCOPE: CAUSE — the part of the page this task builds, in one paragraph that is long enough to read as prose in the opened card. MAY TOUCH: web/views/workTaskRows.js (new), web/style.css (the named block). MUST NOT TOUCH: web/ui/**, src/**. ACCEPTANCE: hermetic tests for the grouping and the ordering; a browser scenario with 0 wrapped slots. EVIDENCE: screenshots x3.",
+    "status": "pending",
+    "priority": 3,
+    "ordinal": 24,
+    "author_id": "claude",
+    "created_at": "2026-11-08T13:41:00Z",
+    "updated_at": "2026-11-08T12:13:00Z",
+    "closed_at": null,
+    "close_note": null,
+    "last_attestation": null,
+    "closed_by_session_id": null,
+    "self_closed": false,
+    "links": [
+      {
+        "owner_kind": "task",
+        "owner_id": "23a7c3e961b4d1f0825c6e93a0d7",
+        "target_kind": "file",
+        "target_id": "web/views/workTaskRows.js",
+        "relation": "touches",
+        "target_label": "web/views/workTaskRows.js"
+      }
+    ],
+    "goal_id": null,
+    "resolved_goal_id": null,
+    "stage_id": null,
+    "resolved_stage_id": null,
+    "edit_history": [],
+    "preferredVariant": ""
+  },
+  {
+    "task_id": "24a7c3e968b4d1f0825c6e93a0d7",
+    "plan_id": "ppr-p1",
+    "workspace_id": "ppr-demo",
+    "repo_id": 2,
+    "title": "CHIPS — build the chips part of the plan page covering every call site in the dashboard, the daemon routes and the tests that pin them, so that a reader who opens the row sees the whole sentence in the card while the one-line row stays cut with an ellipsis and carries the same text in its tooltip, and nothing at all pushes the right-hand cells out of the row",
+    "body": "KIND: implementer, web-only. SCOPE: CHIPS — the part of the page this task builds, in one paragraph that is long enough to read as prose in the opened card. MAY TOUCH: web/views/workTaskRows.js (new), web/style.css (the named block). MUST NOT TOUCH: web/ui/**, src/**. ACCEPTANCE: hermetic tests for the grouping and the ordering; a browser scenario with 0 wrapped slots. EVIDENCE: screenshots x3.",
+    "status": "pending",
+    "priority": 0,
+    "ordinal": 25,
+    "author_id": "claude",
+    "created_at": "2026-11-01T14:48:00Z",
+    "updated_at": "2026-11-05T13:24:00Z",
+    "closed_at": null,
+    "close_note": null,
+    "last_attestation": null,
+    "closed_by_session_id": null,
+    "self_closed": false,
+    "links": [
+      {
+        "owner_kind": "task",
+        "owner_id": "24a7c3e968b4d1f0825c6e93a0d7",
+        "target_kind": "session",
+        "target_id": "s-agent-24",
+        "relation": "worked_in",
+        "target_label": "agent s-agent-24",
+        "target_session": {
+          "agent": true,
+          "named": false
+        }
+      },
+      {
+        "owner_kind": "task",
+        "owner_id": "24a7c3e968b4d1f0825c6e93a0d7",
+        "target_kind": "file",
+        "target_id": "web/views/workTaskRows.js",
+        "relation": "touches",
+        "target_label": "web/views/workTaskRows.js"
+      }
+    ],
+    "goal_id": null,
+    "resolved_goal_id": null,
+    "stage_id": null,
+    "resolved_stage_id": null,
+    "edit_history": [],
+    "preferredVariant": ""
+  },
+  {
+    "task_id": "25a7c3e975b4d1f0825c6e93a0d7",
+    "plan_id": "ppr-p1",
+    "workspace_id": "ppr-demo",
+    "repo_id": 2,
+    "title": "ENTITY — build the entity part of the plan page covering every call site in the dashboard, the daemon routes and the tests that pin them, so that a reader who opens the row sees the whole sentence in the card while the one-line row stays cut with an ellipsis and carries the same text in its tooltip, and nothing at all pushes the right-hand cells out of the row",
+    "body": "KIND: implementer, web-only. SCOPE: ENTITY — the part of the page this task builds, in one paragraph that is long enough to read as prose in the opened card. MAY TOUCH: web/views/workTaskRows.js (new), web/style.css (the named block). MUST NOT TOUCH: web/ui/**, src/**. ACCEPTANCE: hermetic tests for the grouping and the ordering; a browser scenario with 0 wrapped slots. EVIDENCE: screenshots x3.",
+    "status": "pending",
+    "priority": 1,
+    "ordinal": 26,
+    "author_id": "claude",
+    "created_at": "2026-11-02T15:55:00Z",
+    "updated_at": "2026-11-06T14:35:00Z",
+    "closed_at": null,
+    "close_note": null,
+    "last_attestation": null,
+    "closed_by_session_id": null,
+    "self_closed": false,
+    "links": [
+      {
+        "owner_kind": "task",
+        "owner_id": "25a7c3e975b4d1f0825c6e93a0d7",
+        "target_kind": "file",
+        "target_id": "web/views/workTaskRows.js",
+        "relation": "touches",
+        "target_label": "web/views/workTaskRows.js"
+      }
+    ],
+    "goal_id": null,
+    "resolved_goal_id": null,
+    "stage_id": null,
+    "resolved_stage_id": null,
+    "edit_history": [],
+    "preferredVariant": "codex"
+  },
+  {
+    "task_id": "26a7c3e982b4d1f0825c6e93a0d7",
+    "plan_id": "ppr-p1",
+    "workspace_id": "ppr-demo",
+    "repo_id": 2,
+    "title": "ARIA — short follow-up for aria",
+    "body": "KIND: implementer, web-only. SCOPE: ARIA — the part of the page this task builds, in one paragraph that is long enough to read as prose in the opened card. MAY TOUCH: web/views/workTaskRows.js (new), web/style.css (the named block). MUST NOT TOUCH: web/ui/**, src/**. ACCEPTANCE: hermetic tests for the grouping and the ordering; a browser scenario with 0 wrapped slots. EVIDENCE: screenshots x3.",
+    "status": "pending",
+    "priority": 2,
+    "ordinal": 27,
+    "author_id": "claude",
+    "created_at": "2026-11-03T16:02:00Z",
+    "updated_at": "2026-11-07T15:46:00Z",
+    "closed_at": null,
+    "close_note": null,
+    "last_attestation": null,
+    "closed_by_session_id": null,
+    "self_closed": false,
+    "links": [
+      {
+        "owner_kind": "task",
+        "owner_id": "26a7c3e982b4d1f0825c6e93a0d7",
+        "target_kind": "session",
+        "target_id": "s-agent-26",
+        "relation": "worked_in",
+        "target_label": "agent s-agent-26",
+        "target_session": {
+          "agent": true,
+          "named": false
+        }
+      },
+      {
+        "owner_kind": "task",
+        "owner_id": "26a7c3e982b4d1f0825c6e93a0d7",
+        "target_kind": "file",
+        "target_id": "web/views/workTaskRows.js",
+        "relation": "touches",
+        "target_label": "web/views/workTaskRows.js"
+      }
+    ],
+    "goal_id": null,
+    "resolved_goal_id": null,
+    "stage_id": null,
+    "resolved_stage_id": null,
+    "edit_history": [],
+    "preferredVariant": ""
+  },
+  {
+    "task_id": "27a7c3e989b4d1f0825c6e93a0d7",
+    "plan_id": "ppr-p1",
+    "workspace_id": "ppr-demo",
+    "repo_id": 2,
+    "title": "KEYS — build the keys part of the plan page covering every call site in the dashboard, the daemon routes and the tests that pin them, so that a reader who opens the row sees the whole sentence in the card while the one-line row stays cut with an ellipsis and carries the same text in its tooltip, and nothing at all pushes the right-hand cells out of the row",
+    "body": "KIND: implementer, web-only. SCOPE: KEYS — the part of the page this task builds, in one paragraph that is long enough to read as prose in the opened card. MAY TOUCH: web/views/workTaskRows.js (new), web/style.css (the named block). MUST NOT TOUCH: web/ui/**, src/**. ACCEPTANCE: hermetic tests for the grouping and the ordering; a browser scenario with 0 wrapped slots. EVIDENCE: screenshots x3.",
+    "status": "pending",
+    "priority": 3,
+    "ordinal": 28,
+    "author_id": "claude",
+    "created_at": "2026-11-04T08:09:00Z",
+    "updated_at": "2026-11-08T16:57:00Z",
+    "closed_at": null,
+    "close_note": null,
+    "last_attestation": null,
+    "closed_by_session_id": null,
+    "self_closed": false,
+    "links": [
+      {
+        "owner_kind": "task",
+        "owner_id": "27a7c3e989b4d1f0825c6e93a0d7",
+        "target_kind": "file",
+        "target_id": "web/views/workTaskRows.js",
+        "relation": "touches",
+        "target_label": "web/views/workTaskRows.js"
+      }
+    ],
+    "goal_id": null,
+    "resolved_goal_id": null,
+    "stage_id": null,
+    "resolved_stage_id": null,
+    "edit_history": [],
+    "preferredVariant": ""
+  },
+  {
+    "task_id": "28a7c3e996b4d1f0825c6e93a0d7",
+    "plan_id": "ppr-p1",
+    "workspace_id": "ppr-demo",
+    "repo_id": 2,
+    "title": "WRAP — build the wrap part of the plan page covering every call site in the dashboard, the daemon routes and the tests that pin them, so that a reader who opens the row sees the whole sentence in the card while the one-line row stays cut with an ellipsis and carries the same text in its tooltip, and nothing at all pushes the right-hand cells out of the row",
+    "body": "KIND: implementer, web-only. SCOPE: WRAP — the part of the page this task builds, in one paragraph that is long enough to read as prose in the opened card. MAY TOUCH: web/views/workTaskRows.js (new), web/style.css (the named block). MUST NOT TOUCH: web/ui/**, src/**. ACCEPTANCE: hermetic tests for the grouping and the ordering; a browser scenario with 0 wrapped slots. EVIDENCE: screenshots x3.",
+    "status": "pending",
+    "priority": 0,
+    "ordinal": 29,
+    "author_id": "claude",
+    "created_at": "2026-11-05T09:16:00Z",
+    "updated_at": "2026-11-05T17:08:00Z",
+    "closed_at": null,
+    "close_note": null,
+    "last_attestation": null,
+    "closed_by_session_id": null,
+    "self_closed": false,
+    "links": [
+      {
+        "owner_kind": "task",
+        "owner_id": "28a7c3e996b4d1f0825c6e93a0d7",
+        "target_kind": "session",
+        "target_id": "s-agent-28",
+        "relation": "worked_in",
+        "target_label": "agent s-agent-28",
+        "target_session": {
+          "agent": true,
+          "named": false
+        }
+      },
+      {
+        "owner_kind": "task",
+        "owner_id": "28a7c3e996b4d1f0825c6e93a0d7",
+        "target_kind": "file",
+        "target_id": "web/views/workTaskRows.js",
+        "relation": "touches",
+        "target_label": "web/views/workTaskRows.js"
+      }
+    ],
+    "goal_id": null,
+    "resolved_goal_id": null,
+    "stage_id": null,
+    "resolved_stage_id": null,
+    "edit_history": [],
+    "preferredVariant": ""
+  },
+  {
+    "task_id": "29a7c3e903b4d1f0825c6e93a0d7",
+    "plan_id": "ppr-p1",
+    "workspace_id": "ppr-demo",
+    "repo_id": 2,
+    "title": "CUT — short follow-up for cut",
+    "body": "KIND: implementer, web-only. SCOPE: CUT — the part of the page this task builds, in one paragraph that is long enough to read as prose in the opened card. MAY TOUCH: web/views/workTaskRows.js (new), web/style.css (the named block). MUST NOT TOUCH: web/ui/**, src/**. ACCEPTANCE: hermetic tests for the grouping and the ordering; a browser scenario with 0 wrapped slots. EVIDENCE: screenshots x3.",
+    "status": "pending",
+    "priority": 1,
+    "ordinal": 30,
+    "author_id": "claude",
+    "created_at": "2026-11-06T10:23:00Z",
+    "updated_at": "2026-11-06T18:19:00Z",
+    "closed_at": null,
+    "close_note": null,
+    "last_attestation": null,
+    "closed_by_session_id": null,
+    "self_closed": false,
+    "links": [
+      {
+        "owner_kind": "task",
+        "owner_id": "29a7c3e903b4d1f0825c6e93a0d7",
+        "target_kind": "file",
+        "target_id": "web/views/workTaskRows.js",
+        "relation": "touches",
+        "target_label": "web/views/workTaskRows.js"
+      }
+    ],
+    "goal_id": null,
+    "resolved_goal_id": null,
+    "stage_id": null,
+    "resolved_stage_id": null,
+    "edit_history": [],
+    "preferredVariant": ""
+  },
+  {
+    "task_id": "30a7c3e910b4d1f0825c6e93a0d7",
+    "plan_id": "ppr-p1",
+    "workspace_id": "ppr-demo",
+    "repo_id": 2,
+    "title": "SCROLL — build the scroll part of the plan page covering every call site in the dashboard, the daemon routes and the tests that pin them, so that a reader who opens the row sees the whole sentence in the card while the one-line row stays cut with an ellipsis and carries the same text in its tooltip, and nothing at all pushes the right-hand cells out of the row",
+    "body": "KIND: implementer, web-only. SCOPE: SCROLL — the part of the page this task builds, in one paragraph that is long enough to read as prose in the opened card. MAY TOUCH: web/views/workTaskRows.js (new), web/style.css (the named block). MUST NOT TOUCH: web/ui/**, src/**. ACCEPTANCE: hermetic tests for the grouping and the ordering; a browser scenario with 0 wrapped slots. EVIDENCE: screenshots x3.",
+    "status": "pending",
+    "priority": 2,
+    "ordinal": 31,
+    "author_id": "claude",
+    "created_at": "2026-11-07T11:30:00Z",
+    "updated_at": "2026-11-07T09:30:00Z",
+    "closed_at": null,
+    "close_note": null,
+    "last_attestation": null,
+    "closed_by_session_id": null,
+    "self_closed": false,
+    "links": [
+      {
+        "owner_kind": "task",
+        "owner_id": "30a7c3e910b4d1f0825c6e93a0d7",
+        "target_kind": "session",
+        "target_id": "s-agent-30",
+        "relation": "worked_in",
+        "target_label": "agent s-agent-30",
+        "target_session": {
+          "agent": true,
+          "named": false
+        }
+      },
+      {
+        "owner_kind": "task",
+        "owner_id": "30a7c3e910b4d1f0825c6e93a0d7",
+        "target_kind": "file",
+        "target_id": "web/views/workTaskRows.js",
+        "relation": "touches",
+        "target_label": "web/views/workTaskRows.js"
+      }
+    ],
+    "goal_id": null,
+    "resolved_goal_id": null,
+    "stage_id": null,
+    "resolved_stage_id": null,
+    "edit_history": [],
+    "preferredVariant": "codex"
+  },
+  {
+    "task_id": "31a7c3e917b4d1f0825c6e93a0d7",
+    "plan_id": "ppr-p1",
+    "workspace_id": "ppr-demo",
+    "repo_id": 2,
+    "title": "MOCK — build the mock part of the plan page covering every call site in the dashboard, the daemon routes and the tests that pin them, so that a reader who opens the row sees the whole sentence in the card while the one-line row stays cut with an ellipsis and carries the same text in its tooltip, and nothing at all pushes the right-hand cells out of the row",
+    "body": "KIND: implementer, web-only. SCOPE: MOCK — the part of the page this task builds, in one paragraph that is long enough to read as prose in the opened card. MAY TOUCH: web/views/workTaskRows.js (new), web/style.css (the named block). MUST NOT TOUCH: web/ui/**, src/**. ACCEPTANCE: hermetic tests for the grouping and the ordering; a browser scenario with 0 wrapped slots. EVIDENCE: screenshots x3.",
+    "status": "pending",
+    "priority": 3,
+    "ordinal": 32,
+    "author_id": "claude",
+    "created_at": "2026-11-08T12:37:00Z",
+    "updated_at": "2026-11-08T10:41:00Z",
+    "closed_at": null,
+    "close_note": null,
+    "last_attestation": null,
+    "closed_by_session_id": null,
+    "self_closed": false,
+    "links": [
+      {
+        "owner_kind": "task",
+        "owner_id": "31a7c3e917b4d1f0825c6e93a0d7",
+        "target_kind": "file",
+        "target_id": "web/views/workTaskRows.js",
+        "relation": "touches",
+        "target_label": "web/views/workTaskRows.js"
+      }
+    ],
+    "goal_id": null,
+    "resolved_goal_id": null,
+    "stage_id": null,
+    "resolved_stage_id": null,
+    "edit_history": [],
+    "preferredVariant": ""
+  },
+  {
+    "task_id": "32a7c3e924b4d1f0825c6e93a0d7",
+    "plan_id": "ppr-p1",
+    "workspace_id": "ppr-demo",
+    "repo_id": 2,
+    "title": "FIXTURE — short follow-up for fixture",
+    "body": "KIND: implementer, web-only. SCOPE: FIXTURE — the part of the page this task builds, in one paragraph that is long enough to read as prose in the opened card. MAY TOUCH: web/views/workTaskRows.js (new), web/style.css (the named block). MUST NOT TOUCH: web/ui/**, src/**. ACCEPTANCE: hermetic tests for the grouping and the ordering; a browser scenario with 0 wrapped slots. EVIDENCE: screenshots x3.",
+    "status": "pending",
+    "priority": 0,
+    "ordinal": 33,
+    "author_id": "claude",
+    "created_at": "2026-11-01T13:44:00Z",
+    "updated_at": "2026-11-05T11:52:00Z",
+    "closed_at": null,
+    "close_note": null,
+    "last_attestation": null,
+    "closed_by_session_id": null,
+    "self_closed": false,
+    "links": [
+      {
+        "owner_kind": "task",
+        "owner_id": "32a7c3e924b4d1f0825c6e93a0d7",
+        "target_kind": "session",
+        "target_id": "s-agent-32",
+        "relation": "worked_in",
+        "target_label": "agent s-agent-32",
+        "target_session": {
+          "agent": true,
+          "named": false
+        }
+      },
+      {
+        "owner_kind": "task",
+        "owner_id": "32a7c3e924b4d1f0825c6e93a0d7",
+        "target_kind": "file",
+        "target_id": "web/views/workTaskRows.js",
+        "relation": "touches",
+        "target_label": "web/views/workTaskRows.js"
+      }
+    ],
+    "goal_id": null,
+    "resolved_goal_id": null,
+    "stage_id": null,
+    "resolved_stage_id": null,
+    "edit_history": [],
+    "preferredVariant": ""
+  },
+  {
+    "task_id": "33a7c3e931b4d1f0825c6e93a0d7",
+    "plan_id": "ppr-p1",
+    "workspace_id": "ppr-demo",
+    "repo_id": 2,
+    "title": "SHOTS — build the shots part of the plan page covering every call site in the dashboard, the daemon routes and the tests that pin them, so that a reader who opens the row sees the whole sentence in the card while the one-line row stays cut with an ellipsis and carries the same text in its tooltip, and nothing at all pushes the right-hand cells out of the row",
+    "body": "KIND: implementer, web-only. SCOPE: SHOTS — the part of the page this task builds, in one paragraph that is long enough to read as prose in the opened card. MAY TOUCH: web/views/workTaskRows.js (new), web/style.css (the named block). MUST NOT TOUCH: web/ui/**, src/**. ACCEPTANCE: hermetic tests for the grouping and the ordering; a browser scenario with 0 wrapped slots. EVIDENCE: screenshots x3.",
+    "status": "pending",
+    "priority": 1,
+    "ordinal": 34,
+    "author_id": "claude",
+    "created_at": "2026-11-02T14:51:00Z",
+    "updated_at": "2026-11-06T12:03:00Z",
+    "closed_at": null,
+    "close_note": null,
+    "last_attestation": null,
+    "closed_by_session_id": null,
+    "self_closed": false,
+    "links": [
+      {
+        "owner_kind": "task",
+        "owner_id": "33a7c3e931b4d1f0825c6e93a0d7",
+        "target_kind": "file",
+        "target_id": "web/views/workTaskRows.js",
+        "relation": "touches",
+        "target_label": "web/views/workTaskRows.js"
+      }
+    ],
+    "goal_id": null,
+    "resolved_goal_id": null,
+    "stage_id": null,
+    "resolved_stage_id": null,
+    "edit_history": [],
+    "preferredVariant": ""
+  },
+  {
+    "task_id": "34a7c3e938b4d1f0825c6e93a0d7",
+    "plan_id": "ppr-p1",
+    "workspace_id": "ppr-demo",
+    "repo_id": 2,
+    "title": "COUNT — build the count part of the plan page covering every call site in the dashboard, the daemon routes and the tests that pin them, so that a reader who opens the row sees the whole sentence in the card while the one-line row stays cut with an ellipsis and carries the same text in its tooltip, and nothing at all pushes the right-hand cells out of the row",
+    "body": "KIND: implementer, web-only. SCOPE: COUNT — the part of the page this task builds, in one paragraph that is long enough to read as prose in the opened card. MAY TOUCH: web/views/workTaskRows.js (new), web/style.css (the named block). MUST NOT TOUCH: web/ui/**, src/**. ACCEPTANCE: hermetic tests for the grouping and the ordering; a browser scenario with 0 wrapped slots. EVIDENCE: screenshots x3.",
+    "status": "done",
+    "priority": 2,
+    "ordinal": 35,
+    "author_id": "claude",
+    "created_at": "2026-11-03T15:58:00Z",
+    "updated_at": "2026-11-07T13:14:00Z",
+    "closed_at": "2026-11-08T12:22:00Z",
+    "close_note": "Implementer 12:40Z: MERGED tip 34ab12cd34 — full gate green after rerun, ga_34beef0011 on bj_34c0ffee00, test cases: 3401 | 3401 passed | 0 failed. The rest of the note is here, long enough to be folded in the card.",
+    "last_attestation": {
+      "line": "[build bj_34c0ffee01] test green",
+      "edited_at": "2026-11-04T14:35:00Z"
+    },
+    "closed_by_session_id": "s-closer-34",
+    "self_closed": false,
+    "links": [
+      {
+        "owner_kind": "task",
+        "owner_id": "34a7c3e938b4d1f0825c6e93a0d7",
+        "target_kind": "session",
+        "target_id": "s-closer-34",
+        "relation": "closed_by",
+        "target_label": "Verifier s-closer-34",
+        "target_session": {
+          "agent": true,
+          "named": false
+        }
+      },
+      {
+        "owner_kind": "task",
+        "owner_id": "34a7c3e938b4d1f0825c6e93a0d7",
+        "target_kind": "session",
+        "target_id": "s-agent-34",
+        "relation": "worked_in",
+        "target_label": "agent s-agent-34",
+        "target_session": {
+          "agent": true,
+          "named": false
+        }
+      },
+      {
+        "owner_kind": "task",
+        "owner_id": "34a7c3e938b4d1f0825c6e93a0d7",
+        "target_kind": "file",
+        "target_id": "web/views/workTaskRows.js",
+        "relation": "touches",
+        "target_label": "web/views/workTaskRows.js"
+      }
+    ],
+    "goal_id": null,
+    "resolved_goal_id": null,
+    "stage_id": null,
+    "resolved_stage_id": null,
+    "edit_history": [
+      {
+        "kind": "note",
+        "field": "note",
+        "old_value": "",
+        "edited_by": "operator",
+        "edited_at": "2026-11-02T13:42:00Z",
+        "preview": "status note 1",
+        "reason": null
+      },
+      {
+        "kind": "note",
+        "field": "note",
+        "old_value": "",
+        "edited_by": "operator",
+        "edited_at": "2026-11-03T13:43:00Z",
+        "preview": "status note 2",
+        "reason": null
+      },
+      {
+        "kind": "note",
+        "field": "note",
+        "old_value": "",
+        "edited_by": "operator",
+        "edited_at": "2026-11-04T13:44:00Z",
+        "preview": "status note 3",
+        "reason": null
+      },
+      {
+        "kind": "note",
+        "field": "note",
+        "old_value": "",
+        "edited_by": "operator",
+        "edited_at": "2026-11-05T13:45:00Z",
+        "preview": "status note 4",
+        "reason": null
+      },
+      {
+        "kind": "note",
+        "field": "note",
+        "old_value": "",
+        "edited_by": "operator",
+        "edited_at": "2026-11-06T13:46:00Z",
+        "preview": "Implementer 12:04Z: note 5 on COUNT: the first clause is the headline; the rest …",
+        "reason": null
+      },
+      {
+        "field": "attestation",
+        "old_value": "",
+        "edited_by": "operator",
+        "edited_at": "2026-11-03T14:34:00Z",
+        "reason": "[build bj_34c0ffee00] test green"
+      },
+      {
+        "field": "attestation",
+        "old_value": "",
+        "edited_by": "operator",
+        "edited_at": "2026-11-04T14:35:00Z",
+        "reason": "[build bj_34c0ffee01] test green"
+      }
+    ],
+    "preferredVariant": ""
+  },
+  {
+    "task_id": "35a7c3e945b4d1f0825c6e93a0d7",
+    "plan_id": "ppr-p1",
+    "workspace_id": "ppr-demo",
+    "repo_id": 2,
+    "title": "LAST — short follow-up for last",
+    "body": "KIND: implementer, web-only. SCOPE: LAST — the part of the page this task builds, in one paragraph that is long enough to read as prose in the opened card. MAY TOUCH: web/views/workTaskRows.js (new), web/style.css (the named block). MUST NOT TOUCH: web/ui/**, src/**. ACCEPTANCE: hermetic tests for the grouping and the ordering; a browser scenario with 0 wrapped slots. EVIDENCE: screenshots x3.",
+    "status": "done",
+    "priority": 3,
+    "ordinal": 36,
+    "author_id": "claude",
+    "created_at": "2026-11-04T16:05:00Z",
+    "updated_at": "2026-11-08T14:25:00Z",
+    "closed_at": "2026-11-08T13:35:00Z",
+    "close_note": "Implementer 12:40Z: MERGED tip 35ab12cd34 — full gate green after rerun, ga_35beef0011 on bj_35c0ffee00, test cases: 3401 | 3401 passed | 0 failed. The rest of the note is here, long enough to be folded in the card.",
+    "last_attestation": {
+      "line": "[build bj_35c0ffee02] test green",
+      "edited_at": "2026-11-05T14:37:00Z"
+    },
+    "closed_by_session_id": "s-closer-35",
+    "self_closed": false,
+    "links": [
+      {
+        "owner_kind": "task",
+        "owner_id": "35a7c3e945b4d1f0825c6e93a0d7",
+        "target_kind": "session",
+        "target_id": "s-closer-35",
+        "relation": "closed_by",
+        "target_label": "Verifier s-closer-35",
+        "target_session": {
+          "agent": true,
+          "named": false
+        }
+      },
+      {
+        "owner_kind": "task",
+        "owner_id": "35a7c3e945b4d1f0825c6e93a0d7",
+        "target_kind": "file",
+        "target_id": "web/views/workTaskRows.js",
+        "relation": "touches",
+        "target_label": "web/views/workTaskRows.js"
+      }
+    ],
+    "goal_id": null,
+    "resolved_goal_id": null,
+    "stage_id": null,
+    "resolved_stage_id": null,
+    "edit_history": [
+      {
+        "kind": "note",
+        "field": "note",
+        "old_value": "",
+        "edited_by": "operator",
+        "edited_at": "2026-11-02T14:45:00Z",
+        "preview": "Implementer 12:00Z: note 1 on LAST: the first clause is the headline; the rest i…",
+        "reason": null
+      },
+      {
+        "field": "attestation",
+        "old_value": "",
+        "edited_by": "operator",
+        "edited_at": "2026-11-03T14:35:00Z",
+        "reason": "[build bj_35c0ffee00] test red"
+      },
+      {
+        "field": "attestation",
+        "old_value": "",
+        "edited_by": "operator",
+        "edited_at": "2026-11-04T14:36:00Z",
+        "reason": "[build bj_35c0ffee01] test green"
+      },
+      {
+        "field": "attestation",
+        "old_value": "",
+        "edited_by": "operator",
+        "edited_at": "2026-11-05T14:37:00Z",
+        "reason": "[build bj_35c0ffee02] test green"
+      }
+    ],
+    "preferredVariant": "codex"
+  },
+  {
+    "task_id": "36a7c3e952b4d1f0825c6e93a0d7",
+    "plan_id": "ppr-p1",
+    "workspace_id": "ppr-demo",
+    "repo_id": 2,
+    "title": "EXTRA — build the extra part of the plan page covering every call site in the dashboard, the daemon routes and the tests that pin them, so that a reader who opens the row sees the whole sentence in the card while the one-line row stays cut with an ellipsis and carries the same text in its tooltip, and nothing at all pushes the right-hand cells out of the row",
+    "body": "KIND: implementer, web-only. SCOPE: EXTRA — the part of the page this task builds, in one paragraph that is long enough to read as prose in the opened card. MAY TOUCH: web/views/workTaskRows.js (new), web/style.css (the named block). MUST NOT TOUCH: web/ui/**, src/**. ACCEPTANCE: hermetic tests for the grouping and the ordering; a browser scenario with 0 wrapped slots. EVIDENCE: screenshots x3.",
+    "status": "done",
+    "priority": 0,
+    "ordinal": 37,
+    "author_id": "claude",
+    "created_at": "2026-11-05T08:12:00Z",
+    "updated_at": "2026-11-05T15:36:00Z",
+    "closed_at": "2026-11-08T14:48:00Z",
+    "close_note": "Implementer 12:40Z: MERGED tip 36ab12cd34 — full gate green after rerun, ga_36beef0011 on bj_36c0ffee00, test cases: 3401 | 3401 passed | 0 failed. The rest of the note is here, long enough to be folded in the card.",
+    "last_attestation": null,
+    "closed_by_session_id": "s-closer-36",
+    "self_closed": false,
+    "links": [
+      {
+        "owner_kind": "task",
+        "owner_id": "36a7c3e952b4d1f0825c6e93a0d7",
+        "target_kind": "session",
+        "target_id": "s-closer-36",
+        "relation": "closed_by",
+        "target_label": "Verifier s-closer-36",
+        "target_session": {
+          "agent": true,
+          "named": false
+        }
+      },
+      {
+        "owner_kind": "task",
+        "owner_id": "36a7c3e952b4d1f0825c6e93a0d7",
+        "target_kind": "session",
+        "target_id": "s-agent-36",
+        "relation": "worked_in",
+        "target_label": "agent s-agent-36",
+        "target_session": {
+          "agent": true,
+          "named": false
+        }
+      },
+      {
+        "owner_kind": "task",
+        "owner_id": "36a7c3e952b4d1f0825c6e93a0d7",
+        "target_kind": "file",
+        "target_id": "web/views/workTaskRows.js",
+        "relation": "touches",
+        "target_label": "web/views/workTaskRows.js"
+      }
+    ],
+    "goal_id": null,
+    "resolved_goal_id": null,
+    "stage_id": null,
+    "resolved_stage_id": null,
+    "edit_history": [
+      {
+        "kind": "note",
+        "field": "note",
+        "old_value": "",
+        "edited_by": "operator",
+        "edited_at": "2026-11-02T09:48:00Z",
+        "preview": "status note 1",
+        "reason": null
+      },
+      {
+        "kind": "note",
+        "field": "note",
+        "old_value": "",
+        "edited_by": "operator",
+        "edited_at": "2026-11-03T09:49:00Z",
+        "preview": "Implementer 12:01Z: note 2 on EXTRA: the first clause is the headline; the rest …",
+        "reason": null
+      }
+    ],
+    "preferredVariant": ""
+  },
+  {
+    "task_id": "37a7c3e959b4d1f0825c6e93a0d7",
+    "plan_id": "ppr-p1",
+    "workspace_id": "ppr-demo",
+    "repo_id": 2,
+    "title": "ROWS — build the rows part of the plan page covering every call site in the dashboard, the daemon routes and the tests that pin them, so that a reader who opens the row sees the whole sentence in the card while the one-line row stays cut with an ellipsis and carries the same text in its tooltip, and nothing at all pushes the right-hand cells out of the row",
+    "body": "KIND: implementer, web-only. SCOPE: ROWS — the part of the page this task builds, in one paragraph that is long enough to read as prose in the opened card. MAY TOUCH: web/views/workTaskRows.js (new), web/style.css (the named block). MUST NOT TOUCH: web/ui/**, src/**. ACCEPTANCE: hermetic tests for the grouping and the ordering; a browser scenario with 0 wrapped slots. EVIDENCE: screenshots x3.",
+    "status": "done",
+    "priority": 1,
+    "ordinal": 38,
+    "author_id": "claude",
+    "created_at": "2026-11-06T09:19:00Z",
+    "updated_at": "2026-11-06T16:47:00Z",
+    "closed_at": "2026-11-08T15:01:00Z",
+    "close_note": "Implementer 12:40Z: MERGED tip 37ab12cd34 — full gate green after rerun, ga_37beef0011 on bj_37c0ffee00, test cases: 3401 | 3401 passed | 0 failed. The rest of the note is here, long enough to be folded in the card.",
+    "last_attestation": {
+      "line": "[build bj_37c0ffee00] test green",
+      "edited_at": "2026-11-03T14:37:00Z"
+    },
+    "closed_by_session_id": "s-closer-37",
+    "self_closed": false,
+    "links": [
+      {
+        "owner_kind": "task",
+        "owner_id": "37a7c3e959b4d1f0825c6e93a0d7",
+        "target_kind": "session",
+        "target_id": "s-closer-37",
+        "relation": "closed_by",
+        "target_label": "Verifier s-closer-37",
+        "target_session": {
+          "agent": true,
+          "named": false
+        }
+      },
+      {
+        "owner_kind": "task",
+        "owner_id": "37a7c3e959b4d1f0825c6e93a0d7",
+        "target_kind": "file",
+        "target_id": "web/views/workTaskRows.js",
+        "relation": "touches",
+        "target_label": "web/views/workTaskRows.js"
+      }
+    ],
+    "goal_id": null,
+    "resolved_goal_id": null,
+    "stage_id": null,
+    "resolved_stage_id": null,
+    "edit_history": [
+      {
+        "kind": "note",
+        "field": "note",
+        "old_value": "",
+        "edited_by": "operator",
+        "edited_at": "2026-11-02T10:51:00Z",
+        "preview": "status note 1",
+        "reason": null
+      },
+      {
+        "kind": "note",
+        "field": "note",
+        "old_value": "",
+        "edited_by": "operator",
+        "edited_at": "2026-11-03T10:52:00Z",
+        "preview": "status note 2",
+        "reason": null
+      },
+      {
+        "kind": "note",
+        "field": "note",
+        "old_value": "",
+        "edited_by": "operator",
+        "edited_at": "2026-11-04T10:53:00Z",
+        "preview": "Implementer 12:02Z: note 3 on ROWS: the first clause is the headline; the rest i…",
+        "reason": null
+      },
+      {
+        "field": "attestation",
+        "old_value": "",
+        "edited_by": "operator",
+        "edited_at": "2026-11-03T14:37:00Z",
+        "reason": "[build bj_37c0ffee00] test green"
+      }
+    ],
+    "preferredVariant": ""
+  },
+  {
+    "task_id": "38a7c3e966b4d1f0825c6e93a0d7",
+    "plan_id": "ppr-p1",
+    "workspace_id": "ppr-demo",
+    "repo_id": 2,
+    "title": "CARDS — short follow-up for cards",
+    "body": "KIND: implementer, web-only. SCOPE: CARDS — the part of the page this task builds, in one paragraph that is long enough to read as prose in the opened card. MAY TOUCH: web/views/workTaskRows.js (new), web/style.css (the named block). MUST NOT TOUCH: web/ui/**, src/**. ACCEPTANCE: hermetic tests for the grouping and the ordering; a browser scenario with 0 wrapped slots. EVIDENCE: screenshots x3.",
+    "status": "done",
+    "priority": 2,
+    "ordinal": 39,
+    "author_id": "claude",
+    "created_at": "2026-11-07T10:26:00Z",
+    "updated_at": "2026-11-07T17:58:00Z",
+    "closed_at": "2026-11-08T16:14:00Z",
+    "close_note": "Implementer 12:40Z: MERGED tip 38ab12cd34 — full gate green after rerun, ga_38beef0011 on bj_38c0ffee00, test cases: 3401 | 3401 passed | 0 failed. The rest of the note is here, long enough to be folded in the card.",
+    "last_attestation": {
+      "line": "[build bj_38c0ffee01] test green",
+      "edited_at": "2026-11-04T14:39:00Z"
+    },
+    "closed_by_session_id": "s-closer-38",
+    "self_closed": false,
+    "links": [
+      {
+        "owner_kind": "task",
+        "owner_id": "38a7c3e966b4d1f0825c6e93a0d7",
+        "target_kind": "session",
+        "target_id": "s-closer-38",
+        "relation": "closed_by",
+        "target_label": "Verifier s-closer-38",
+        "target_session": {
+          "agent": true,
+          "named": false
+        }
+      },
+      {
+        "owner_kind": "task",
+        "owner_id": "38a7c3e966b4d1f0825c6e93a0d7",
+        "target_kind": "session",
+        "target_id": "s-agent-38",
+        "relation": "worked_in",
+        "target_label": "agent s-agent-38",
+        "target_session": {
+          "agent": true,
+          "named": false
+        }
+      },
+      {
+        "owner_kind": "task",
+        "owner_id": "38a7c3e966b4d1f0825c6e93a0d7",
+        "target_kind": "file",
+        "target_id": "web/views/workTaskRows.js",
+        "relation": "touches",
+        "target_label": "web/views/workTaskRows.js"
+      }
+    ],
+    "goal_id": null,
+    "resolved_goal_id": null,
+    "stage_id": null,
+    "resolved_stage_id": null,
+    "edit_history": [
+      {
+        "kind": "note",
+        "field": "note",
+        "old_value": "",
+        "edited_by": "operator",
+        "edited_at": "2026-11-02T11:54:00Z",
+        "preview": "status note 1",
+        "reason": null
+      },
+      {
+        "kind": "note",
+        "field": "note",
+        "old_value": "",
+        "edited_by": "operator",
+        "edited_at": "2026-11-03T11:55:00Z",
+        "preview": "status note 2",
+        "reason": null
+      },
+      {
+        "kind": "note",
+        "field": "note",
+        "old_value": "",
+        "edited_by": "operator",
+        "edited_at": "2026-11-04T11:56:00Z",
+        "preview": "status note 3",
+        "reason": null
+      },
+      {
+        "kind": "note",
+        "field": "note",
+        "old_value": "",
+        "edited_by": "operator",
+        "edited_at": "2026-11-05T11:57:00Z",
+        "preview": "Implementer 12:03Z: note 4 on CARDS: the first clause is the headline; the rest …",
+        "reason": null
+      },
+      {
+        "field": "attestation",
+        "old_value": "",
+        "edited_by": "operator",
+        "edited_at": "2026-11-03T14:38:00Z",
+        "reason": "[build bj_38c0ffee00] test green"
+      },
+      {
+        "field": "attestation",
+        "old_value": "",
+        "edited_by": "operator",
+        "edited_at": "2026-11-04T14:39:00Z",
+        "reason": "[build bj_38c0ffee01] test green"
+      }
+    ],
+    "preferredVariant": ""
+  },
+  {
+    "task_id": "39a7c3e973b4d1f0825c6e93a0d7",
+    "plan_id": "ppr-p1",
+    "workspace_id": "ppr-demo",
+    "repo_id": 2,
+    "title": "GROUPS — build the groups part of the plan page covering every call site in the dashboard, the daemon routes and the tests that pin them, so that a reader who opens the row sees the whole sentence in the card while the one-line row stays cut with an ellipsis and carries the same text in its tooltip, and nothing at all pushes the right-hand cells out of the row",
+    "body": "KIND: implementer, web-only. SCOPE: GROUPS — the part of the page this task builds, in one paragraph that is long enough to read as prose in the opened card. MAY TOUCH: web/views/workTaskRows.js (new), web/style.css (the named block). MUST NOT TOUCH: web/ui/**, src/**. ACCEPTANCE: hermetic tests for the grouping and the ordering; a browser scenario with 0 wrapped slots. EVIDENCE: screenshots x3.",
+    "status": "done",
+    "priority": 3,
+    "ordinal": 40,
+    "author_id": "claude",
+    "created_at": "2026-11-08T11:33:00Z",
+    "updated_at": "2026-11-08T18:09:00Z",
+    "closed_at": "2026-11-08T17:27:00Z",
+    "close_note": "Implementer 12:40Z: MERGED tip 39ab12cd34 — full gate green after rerun, ga_39beef0011 on bj_39c0ffee00, test cases: 3401 | 3401 passed | 0 failed. The rest of the note is here, long enough to be folded in the card.",
+    "last_attestation": {
+      "line": "[build bj_39c0ffee02] test green",
+      "edited_at": "2026-11-05T14:41:00Z"
+    },
+    "closed_by_session_id": "s-closer-39",
+    "self_closed": false,
+    "links": [
+      {
+        "owner_kind": "task",
+        "owner_id": "39a7c3e973b4d1f0825c6e93a0d7",
+        "target_kind": "session",
+        "target_id": "s-closer-39",
+        "relation": "closed_by",
+        "target_label": "Verifier s-closer-39",
+        "target_session": {
+          "agent": true,
+          "named": false
+        }
+      },
+      {
+        "owner_kind": "task",
+        "owner_id": "39a7c3e973b4d1f0825c6e93a0d7",
+        "target_kind": "file",
+        "target_id": "web/views/workTaskRows.js",
+        "relation": "touches",
+        "target_label": "web/views/workTaskRows.js"
+      }
+    ],
+    "goal_id": null,
+    "resolved_goal_id": null,
+    "stage_id": null,
+    "resolved_stage_id": null,
+    "edit_history": [
+      {
+        "field": "title",
+        "old_value": "GROUPS — build the groups part of the plan page",
+        "edited_by": "devuser",
+        "edited_at": "2026-11-08T11:36:00Z",
+        "reason": null
+      },
+      {
+        "field": "status",
+        "old_value": "pending",
+        "edited_by": "overseer-51c0",
+        "edited_at": "2026-11-08T11:40:00Z",
+        "reason": null
+      },
+      {
+        "kind": "note",
+        "field": "note",
+        "old_value": "",
+        "edited_by": "operator",
+        "edited_at": "2026-11-08T11:41:00Z",
+        "preview": "Overseer launched Implementer 7ade097f (branch kaarne/session-90777ba11688) on GR…",
+        "reason": null
+      },
+      {
+        "kind": "note",
+        "field": "note",
+        "old_value": "",
+        "edited_by": "operator",
+        "edited_at": "2026-11-08T12:20:00Z",
+        "preview": "DESIGN (Implementer 7ade097f, base 34ab12cd).\nINVARIANTS: (1) the six groups kee…",
+        "reason": null
+      },
+      {
+        "field": "attestation",
+        "old_value": "",
+        "edited_by": "operator",
+        "edited_at": "2026-11-08T12:45:00Z",
+        "reason": "[build bj_39c0ffee00] test red — 1 failed"
+      },
+      {
+        "field": "status",
+        "old_value": "in_progress",
+        "edited_by": "overseer-51c0",
+        "edited_at": "2026-11-08T12:50:00Z",
+        "reason": null
+      },
+      {
+        "kind": "note",
+        "field": "note",
+        "old_value": "",
+        "edited_by": "operator",
+        "edited_at": "2026-11-08T12:51:00Z",
+        "preview": "The lane sweep bj_39c0ffee00 is red on a case this task does not touch (server_l…",
+        "reason": null,
+        "note_kind": "blocked",
+        "note_title": "Blocked on the lane sweep"
+      },
+      {
+        "field": "status",
+        "old_value": "blocked",
+        "edited_by": "chief-1",
+        "edited_at": "2026-11-08T13:30:00Z",
+        "reason": null
+      },
+      {
+        "field": "attestation",
+        "old_value": "",
+        "edited_by": "operator",
+        "edited_at": "2026-11-08T14:40:00Z",
+        "reason": "[build bj_39c0ffee01] test green"
+      },
+      {
+        "kind": "note",
+        "field": "note",
+        "old_value": "",
+        "edited_by": "operator",
+        "edited_at": "2026-11-08T14:42:00Z",
+        "preview": "READY FOR GATE (not run: awaiting \"GROUPS: gate\"). Branch kaarne/session-90777ba1…",
+        "reason": null
+      },
+      {
+        "field": "attestation",
+        "old_value": "",
+        "edited_by": "operator",
+        "edited_at": "2026-11-08T16:41:00Z",
+        "reason": "[build bj_39c0ffee02] test green"
+      },
+      {
+        "field": "status",
+        "old_value": "in_progress",
+        "edited_by": "verifier-91f8",
+        "edited_at": "2026-11-08T17:27:00Z",
+        "reason": null
+      },
+      {
+        "kind": "note",
+        "field": "note",
+        "old_value": "",
+        "edited_by": "operator",
+        "edited_at": "2026-11-08T17:27:00Z",
+        "preview": "Implementer 12:40Z: MERGED tip 39ab12cd34 — full gate green after rerun, ga_39be…",
+        "reason": null
+      }
+    ],
+    "preferredVariant": ""
+  },
+  {
+    "task_id": "40a7c3e980b4d1f0825c6e93a0d7",
+    "plan_id": "ppr-p1",
+    "workspace_id": "ppr-demo",
+    "repo_id": 2,
+    "title": "SHOW-MORE — build the show-more part of the plan page covering every call site in the dashboard, the daemon routes and the tests that pin them, so that a reader who opens the row sees the whole sentence in the card while the one-line row stays cut with an ellipsis and carries the same text in its tooltip, and nothing at all pushes the right-hand cells out of the row",
+    "body": "KIND: implementer, web-only. SCOPE: SHOW-MORE — the part of the page this task builds, in one paragraph that is long enough to read as prose in the opened card. MAY TOUCH: web/views/workTaskRows.js (new), web/style.css (the named block). MUST NOT TOUCH: web/ui/**, src/**. ACCEPTANCE: hermetic tests for the grouping and the ordering; a browser scenario with 0 wrapped slots. EVIDENCE: screenshots x3.",
+    "status": "done",
+    "priority": 0,
+    "ordinal": 41,
+    "author_id": "claude",
+    "created_at": "2026-11-01T12:40:00Z",
+    "updated_at": "2026-11-05T09:20:00Z",
+    "closed_at": "2026-11-08T10:40:00Z",
+    "close_note": "Implementer 12:40Z: MERGED tip 40ab12cd34 — full gate green after rerun, ga_40beef0011 on bj_40c0ffee00, test cases: 3401 | 3401 passed | 0 failed. The rest of the note is here, long enough to be folded in the card.",
+    "last_attestation": null,
+    "closed_by_session_id": "s-closer-40",
+    "self_closed": false,
+    "links": [
+      {
+        "owner_kind": "task",
+        "owner_id": "40a7c3e980b4d1f0825c6e93a0d7",
+        "target_kind": "session",
+        "target_id": "s-closer-40",
+        "relation": "closed_by",
+        "target_label": "Verifier s-closer-40",
+        "target_session": {
+          "agent": true,
+          "named": false
+        }
+      },
+      {
+        "owner_kind": "task",
+        "owner_id": "40a7c3e980b4d1f0825c6e93a0d7",
+        "target_kind": "session",
+        "target_id": "s-agent-40",
+        "relation": "worked_in",
+        "target_label": "agent s-agent-40",
+        "target_session": {
+          "agent": true,
+          "named": false
+        }
+      },
+      {
+        "owner_kind": "task",
+        "owner_id": "40a7c3e980b4d1f0825c6e93a0d7",
+        "target_kind": "file",
+        "target_id": "web/views/workTaskRows.js",
+        "relation": "touches",
+        "target_label": "web/views/workTaskRows.js"
+      }
+    ],
+    "goal_id": null,
+    "resolved_goal_id": null,
+    "stage_id": null,
+    "resolved_stage_id": null,
+    "edit_history": [
+      {
+        "kind": "note",
+        "field": "note",
+        "old_value": "",
+        "edited_by": "operator",
+        "edited_at": "2026-11-02T13:00:00Z",
+        "preview": "Implementer 12:00Z: note 1 on SHOW-MORE: the first clause is the headline; the r…",
+        "reason": null
+      }
+    ],
+    "preferredVariant": "codex"
+  },
+  {
+    "task_id": "41a7c3e987b4d1f0825c6e93a0d7",
+    "plan_id": "ppr-p1",
+    "workspace_id": "ppr-demo",
+    "repo_id": 2,
+    "title": "WORKED-IN — short follow-up for worked-in",
+    "body": "KIND: implementer, web-only. SCOPE: WORKED-IN — the part of the page this task builds, in one paragraph that is long enough to read as prose in the opened card. MAY TOUCH: web/views/workTaskRows.js (new), web/style.css (the named block). MUST NOT TOUCH: web/ui/**, src/**. ACCEPTANCE: hermetic tests for the grouping and the ordering; a browser scenario with 0 wrapped slots. EVIDENCE: screenshots x3.",
+    "status": "done",
+    "priority": 1,
+    "ordinal": 42,
+    "author_id": "claude",
+    "created_at": "2026-11-02T13:47:00Z",
+    "updated_at": "2026-11-06T10:31:00Z",
+    "closed_at": "2026-11-08T11:53:00Z",
+    "close_note": "Implementer 12:40Z: MERGED tip 41ab12cd34 — full gate green after rerun, ga_41beef0011 on bj_41c0ffee00, test cases: 3401 | 3401 passed | 0 failed. The rest of the note is here, long enough to be folded in the card.",
+    "last_attestation": {
+      "line": "[build bj_41c0ffee00] test green",
+      "edited_at": "2026-11-03T14:41:00Z"
+    },
+    "closed_by_session_id": "s-closer-41",
+    "self_closed": false,
+    "links": [
+      {
+        "owner_kind": "task",
+        "owner_id": "41a7c3e987b4d1f0825c6e93a0d7",
+        "target_kind": "session",
+        "target_id": "s-closer-41",
+        "relation": "closed_by",
+        "target_label": "Verifier s-closer-41",
+        "target_session": {
+          "agent": true,
+          "named": false
+        }
+      },
+      {
+        "owner_kind": "task",
+        "owner_id": "41a7c3e987b4d1f0825c6e93a0d7",
+        "target_kind": "file",
+        "target_id": "web/views/workTaskRows.js",
+        "relation": "touches",
+        "target_label": "web/views/workTaskRows.js"
+      }
+    ],
+    "goal_id": null,
+    "resolved_goal_id": null,
+    "stage_id": null,
+    "resolved_stage_id": null,
+    "edit_history": [
+      {
+        "kind": "note",
+        "field": "note",
+        "old_value": "",
+        "edited_by": "operator",
+        "edited_at": "2026-11-02T14:03:00Z",
+        "preview": "status note 1",
+        "reason": null
+      },
+      {
+        "kind": "note",
+        "field": "note",
+        "old_value": "",
+        "edited_by": "operator",
+        "edited_at": "2026-11-03T14:04:00Z",
+        "preview": "Implementer 12:01Z: note 2 on WORKED-IN: the first clause is the headline; the r…",
+        "reason": null
+      },
+      {
+        "field": "attestation",
+        "old_value": "",
+        "edited_by": "operator",
+        "edited_at": "2026-11-03T14:41:00Z",
+        "reason": "[build bj_41c0ffee00] test green"
+      }
+    ],
+    "preferredVariant": ""
+  },
+  {
+    "task_id": "42a7c3e994b4d1f0825c6e93a0d7",
+    "plan_id": "ppr-p1",
+    "workspace_id": "ppr-demo",
+    "repo_id": 2,
+    "title": "TOOLTIPS — build the tooltips part of the plan page covering every call site in the dashboard, the daemon routes and the tests that pin them, so that a reader who opens the row sees the whole sentence in the card while the one-line row stays cut with an ellipsis and carries the same text in its tooltip, and nothing at all pushes the right-hand cells out of the row",
+    "body": "KIND: implementer, web-only. SCOPE: TOOLTIPS — the part of the page this task builds, in one paragraph that is long enough to read as prose in the opened card. MAY TOUCH: web/views/workTaskRows.js (new), web/style.css (the named block). MUST NOT TOUCH: web/ui/**, src/**. ACCEPTANCE: hermetic tests for the grouping and the ordering; a browser scenario with 0 wrapped slots. EVIDENCE: screenshots x3.",
+    "status": "done",
+    "priority": 2,
+    "ordinal": 43,
+    "author_id": "claude",
+    "created_at": "2026-11-03T14:54:00Z",
+    "updated_at": "2026-11-07T11:42:00Z",
+    "closed_at": "2026-11-08T12:06:00Z",
+    "close_note": "Implementer 12:40Z: MERGED tip 42ab12cd34 — full gate green after rerun, ga_42beef0011 on bj_42c0ffee00, test cases: 3401 | 3401 passed | 0 failed. The rest of the note is here, long enough to be folded in the card.",
+    "last_attestation": {
+      "line": "[build bj_42c0ffee01] test green",
+      "edited_at": "2026-11-04T14:43:00Z"
+    },
+    "closed_by_session_id": "s-closer-42",
+    "self_closed": false,
+    "links": [
+      {
+        "owner_kind": "task",
+        "owner_id": "42a7c3e994b4d1f0825c6e93a0d7",
+        "target_kind": "session",
+        "target_id": "s-closer-42",
+        "relation": "closed_by",
+        "target_label": "Verifier s-closer-42",
+        "target_session": {
+          "agent": true,
+          "named": false
+        }
+      },
+      {
+        "owner_kind": "task",
+        "owner_id": "42a7c3e994b4d1f0825c6e93a0d7",
+        "target_kind": "session",
+        "target_id": "s-agent-42",
+        "relation": "worked_in",
+        "target_label": "agent s-agent-42",
+        "target_session": {
+          "agent": true,
+          "named": false
+        }
+      },
+      {
+        "owner_kind": "task",
+        "owner_id": "42a7c3e994b4d1f0825c6e93a0d7",
+        "target_kind": "file",
+        "target_id": "web/views/workTaskRows.js",
+        "relation": "touches",
+        "target_label": "web/views/workTaskRows.js"
+      }
+    ],
+    "goal_id": null,
+    "resolved_goal_id": null,
+    "stage_id": null,
+    "resolved_stage_id": null,
+    "edit_history": [
+      {
+        "kind": "note",
+        "field": "note",
+        "old_value": "",
+        "edited_by": "operator",
+        "edited_at": "2026-11-02T09:06:00Z",
+        "preview": "status note 1",
+        "reason": null
+      },
+      {
+        "kind": "note",
+        "field": "note",
+        "old_value": "",
+        "edited_by": "operator",
+        "edited_at": "2026-11-03T09:07:00Z",
+        "preview": "status note 2",
+        "reason": null
+      },
+      {
+        "kind": "note",
+        "field": "note",
+        "old_value": "",
+        "edited_by": "operator",
+        "edited_at": "2026-11-04T09:08:00Z",
+        "preview": "Implementer 12:02Z: note 3 on TOOLTIPS: the first clause is the headline; the re…",
+        "reason": null
+      },
+      {
+        "field": "attestation",
+        "old_value": "",
+        "edited_by": "operator",
+        "edited_at": "2026-11-03T14:42:00Z",
+        "reason": "[build bj_42c0ffee00] test green"
+      },
+      {
+        "field": "attestation",
+        "old_value": "",
+        "edited_by": "operator",
+        "edited_at": "2026-11-04T14:43:00Z",
+        "reason": "[build bj_42c0ffee01] test green"
+      }
+    ],
+    "preferredVariant": ""
+  },
+  {
+    "task_id": "43a7c3e901b4d1f0825c6e93a0d7",
+    "plan_id": "ppr-p1",
+    "workspace_id": "ppr-demo",
+    "repo_id": 2,
+    "title": "FACTS — build the facts part of the plan page covering every call site in the dashboard, the daemon routes and the tests that pin them, so that a reader who opens the row sees the whole sentence in the card while the one-line row stays cut with an ellipsis and carries the same text in its tooltip, and nothing at all pushes the right-hand cells out of the row",
+    "body": "KIND: implementer, web-only. SCOPE: FACTS — the part of the page this task builds, in one paragraph that is long enough to read as prose in the opened card. MAY TOUCH: web/views/workTaskRows.js (new), web/style.css (the named block). MUST NOT TOUCH: web/ui/**, src/**. ACCEPTANCE: hermetic tests for the grouping and the ordering; a browser scenario with 0 wrapped slots. EVIDENCE: screenshots x3.",
+    "status": "done",
+    "priority": 3,
+    "ordinal": 44,
+    "author_id": "claude",
+    "created_at": "2026-11-04T15:01:00Z",
+    "updated_at": "2026-11-08T12:53:00Z",
+    "closed_at": "2026-11-08T13:19:00Z",
+    "close_note": "Implementer 12:40Z: MERGED tip 43ab12cd34 — full gate green after rerun, ga_43beef0011 on bj_43c0ffee00, test cases: 3401 | 3401 passed | 0 failed. The rest of the note is here, long enough to be folded in the card.",
+    "last_attestation": {
+      "line": "[build bj_43c0ffee02] test green",
+      "edited_at": "2026-11-05T14:45:00Z"
+    },
+    "closed_by_session_id": "s-closer-43",
+    "self_closed": false,
+    "links": [
+      {
+        "owner_kind": "task",
+        "owner_id": "43a7c3e901b4d1f0825c6e93a0d7",
+        "target_kind": "session",
+        "target_id": "s-closer-43",
+        "relation": "closed_by",
+        "target_label": "Verifier s-closer-43",
+        "target_session": {
+          "agent": true,
+          "named": false
+        }
+      },
+      {
+        "owner_kind": "task",
+        "owner_id": "43a7c3e901b4d1f0825c6e93a0d7",
+        "target_kind": "file",
+        "target_id": "web/views/workTaskRows.js",
+        "relation": "touches",
+        "target_label": "web/views/workTaskRows.js"
+      }
+    ],
+    "goal_id": null,
+    "resolved_goal_id": null,
+    "stage_id": null,
+    "resolved_stage_id": null,
+    "edit_history": [
+      {
+        "kind": "note",
+        "field": "note",
+        "old_value": "",
+        "edited_by": "operator",
+        "edited_at": "2026-11-02T10:09:00Z",
+        "preview": "status note 1",
+        "reason": null
+      },
+      {
+        "kind": "note",
+        "field": "note",
+        "old_value": "",
+        "edited_by": "operator",
+        "edited_at": "2026-11-03T10:10:00Z",
+        "preview": "status note 2",
+        "reason": null
+      },
+      {
+        "kind": "note",
+        "field": "note",
+        "old_value": "",
+        "edited_by": "operator",
+        "edited_at": "2026-11-04T10:11:00Z",
+        "preview": "status note 3",
+        "reason": null
+      },
+      {
+        "kind": "note",
+        "field": "note",
+        "old_value": "",
+        "edited_by": "operator",
+        "edited_at": "2026-11-05T10:12:00Z",
+        "preview": "Implementer 12:03Z: note 4 on FACTS: the first clause is the headline; the rest …",
+        "reason": null
+      },
+      {
+        "field": "attestation",
+        "old_value": "",
+        "edited_by": "operator",
+        "edited_at": "2026-11-03T14:43:00Z",
+        "reason": "[build bj_43c0ffee00] test green"
+      },
+      {
+        "field": "attestation",
+        "old_value": "",
+        "edited_by": "operator",
+        "edited_at": "2026-11-04T14:44:00Z",
+        "reason": "[build bj_43c0ffee01] test green"
+      },
+      {
+        "field": "attestation",
+        "old_value": "",
+        "edited_by": "operator",
+        "edited_at": "2026-11-05T14:45:00Z",
+        "reason": "[build bj_43c0ffee02] test green"
+      }
+    ],
+    "preferredVariant": ""
+  },
+  {
+    "task_id": "44a7c3e908b4d1f0825c6e93a0d7",
+    "plan_id": "ppr-p1",
+    "workspace_id": "ppr-demo",
+    "repo_id": 2,
+    "title": "TRAY — short follow-up for tray",
+    "body": "KIND: implementer, web-only. SCOPE: TRAY — the part of the page this task builds, in one paragraph that is long enough to read as prose in the opened card. MAY TOUCH: web/views/workTaskRows.js (new), web/style.css (the named block). MUST NOT TOUCH: web/ui/**, src/**. ACCEPTANCE: hermetic tests for the grouping and the ordering; a browser scenario with 0 wrapped slots. EVIDENCE: screenshots x3.",
+    "status": "done",
+    "priority": 0,
+    "ordinal": 45,
+    "author_id": "claude",
+    "created_at": "2026-11-05T16:08:00Z",
+    "updated_at": "2026-11-05T13:04:00Z",
+    "closed_at": "2026-11-08T14:32:00Z",
+    "close_note": "Implementer 12:40Z: MERGED tip 44ab12cd34 — full gate green after rerun, ga_44beef0011 on bj_44c0ffee00, test cases: 3401 | 3401 passed | 0 failed. The rest of the note is here, long enough to be folded in the card.",
+    "last_attestation": null,
+    "closed_by_session_id": "s-closer-44",
+    "self_closed": false,
+    "links": [
+      {
+        "owner_kind": "task",
+        "owner_id": "44a7c3e908b4d1f0825c6e93a0d7",
+        "target_kind": "session",
+        "target_id": "s-closer-44",
+        "relation": "closed_by",
+        "target_label": "Verifier s-closer-44",
+        "target_session": {
+          "agent": true,
+          "named": false
+        }
+      },
+      {
+        "owner_kind": "task",
+        "owner_id": "44a7c3e908b4d1f0825c6e93a0d7",
+        "target_kind": "session",
+        "target_id": "s-agent-44",
+        "relation": "worked_in",
+        "target_label": "agent s-agent-44",
+        "target_session": {
+          "agent": true,
+          "named": false
+        }
+      },
+      {
+        "owner_kind": "task",
+        "owner_id": "44a7c3e908b4d1f0825c6e93a0d7",
+        "target_kind": "file",
+        "target_id": "web/views/workTaskRows.js",
+        "relation": "touches",
+        "target_label": "web/views/workTaskRows.js"
+      }
+    ],
+    "goal_id": null,
+    "resolved_goal_id": null,
+    "stage_id": null,
+    "resolved_stage_id": null,
+    "edit_history": [
+      {
+        "kind": "note",
+        "field": "note",
+        "old_value": "",
+        "edited_by": "operator",
+        "edited_at": "2026-11-02T11:12:00Z",
+        "preview": "status note 1",
+        "reason": null
+      },
+      {
+        "kind": "note",
+        "field": "note",
+        "old_value": "",
+        "edited_by": "operator",
+        "edited_at": "2026-11-03T11:13:00Z",
+        "preview": "status note 2",
+        "reason": null
+      },
+      {
+        "kind": "note",
+        "field": "note",
+        "old_value": "",
+        "edited_by": "operator",
+        "edited_at": "2026-11-04T11:14:00Z",
+        "preview": "status note 3",
+        "reason": null
+      },
+      {
+        "kind": "note",
+        "field": "note",
+        "old_value": "",
+        "edited_by": "operator",
+        "edited_at": "2026-11-05T11:15:00Z",
+        "preview": "status note 4",
+        "reason": null
+      },
+      {
+        "kind": "note",
+        "field": "note",
+        "old_value": "",
+        "edited_by": "operator",
+        "edited_at": "2026-11-06T11:16:00Z",
+        "preview": "Implementer 12:04Z: note 5 on TRAY: the first clause is the headline; the rest i…",
+        "reason": null
+      }
+    ],
+    "preferredVariant": ""
+  },
+  {
+    "task_id": "45a7c3e915b4d1f0825c6e93a0d7",
+    "plan_id": "ppr-p1",
+    "workspace_id": "ppr-demo",
+    "repo_id": 2,
+    "title": "BRIEF — build the brief part of the plan page covering every call site in the dashboard, the daemon routes and the tests that pin them, so that a reader who opens the row sees the whole sentence in the card while the one-line row stays cut with an ellipsis and carries the same text in its tooltip, and nothing at all pushes the right-hand cells out of the row",
+    "body": "KIND: implementer, web-only. SCOPE: BRIEF — the part of the page this task builds, in one paragraph that is long enough to read as prose in the opened card. MAY TOUCH: web/views/workTaskRows.js (new), web/style.css (the named block). MUST NOT TOUCH: web/ui/**, src/**. ACCEPTANCE: hermetic tests for the grouping and the ordering; a browser scenario with 0 wrapped slots. EVIDENCE: screenshots x3.",
+    "status": "done",
+    "priority": 1,
+    "ordinal": 46,
+    "author_id": "claude",
+    "created_at": "2026-11-06T08:15:00Z",
+    "updated_at": "2026-11-06T14:15:00Z",
+    "closed_at": "2026-11-08T15:45:00Z",
+    "close_note": "Implementer 12:40Z: MERGED tip 45ab12cd34 — full gate green after rerun, ga_45beef0011 on bj_45c0ffee00, test cases: 3401 | 3401 passed | 0 failed. The rest of the note is here, long enough to be folded in the card.",
+    "last_attestation": {
+      "line": "[build bj_45c0ffee00] test red",
+      "edited_at": "2026-11-03T14:45:00Z"
+    },
+    "closed_by_session_id": "s-closer-45",
+    "self_closed": false,
+    "links": [
+      {
+        "owner_kind": "task",
+        "owner_id": "45a7c3e915b4d1f0825c6e93a0d7",
+        "target_kind": "session",
+        "target_id": "s-closer-45",
+        "relation": "closed_by",
+        "target_label": "Verifier s-closer-45",
+        "target_session": {
+          "agent": true,
+          "named": false
+        }
+      },
+      {
+        "owner_kind": "task",
+        "owner_id": "45a7c3e915b4d1f0825c6e93a0d7",
+        "target_kind": "file",
+        "target_id": "web/views/workTaskRows.js",
+        "relation": "touches",
+        "target_label": "web/views/workTaskRows.js"
+      }
+    ],
+    "goal_id": null,
+    "resolved_goal_id": null,
+    "stage_id": null,
+    "resolved_stage_id": null,
+    "edit_history": [
+      {
+        "kind": "note",
+        "field": "note",
+        "old_value": "",
+        "edited_by": "operator",
+        "edited_at": "2026-11-02T12:15:00Z",
+        "preview": "Implementer 12:00Z: note 1 on BRIEF: the first clause is the headline; the rest …",
+        "reason": null
+      },
+      {
+        "field": "attestation",
+        "old_value": "",
+        "edited_by": "operator",
+        "edited_at": "2026-11-03T14:45:00Z",
+        "reason": "[build bj_45c0ffee00] test red"
+      }
+    ],
+    "preferredVariant": "codex"
+  },
+  {
+    "task_id": "46a7c3e922b4d1f0825c6e93a0d7",
+    "plan_id": "ppr-p1",
+    "workspace_id": "ppr-demo",
+    "repo_id": 2,
+    "title": "NOTES — build the notes part of the plan page covering every call site in the dashboard, the daemon routes and the tests that pin them, so that a reader who opens the row sees the whole sentence in the card while the one-line row stays cut with an ellipsis and carries the same text in its tooltip, and nothing at all pushes the right-hand cells out of the row",
+    "body": "KIND: implementer, web-only. SCOPE: NOTES — the part of the page this task builds, in one paragraph that is long enough to read as prose in the opened card. MAY TOUCH: web/views/workTaskRows.js (new), web/style.css (the named block). MUST NOT TOUCH: web/ui/**, src/**. ACCEPTANCE: hermetic tests for the grouping and the ordering; a browser scenario with 0 wrapped slots. EVIDENCE: screenshots x3.",
+    "status": "deferred",
+    "priority": 2,
+    "ordinal": 47,
+    "author_id": "claude",
+    "created_at": "2026-11-07T09:22:00Z",
+    "updated_at": "2026-11-07T15:26:00Z",
+    "closed_at": "2026-11-08T16:58:00Z",
+    "close_note": "Implementer 12:40Z: MERGED tip 46ab12cd34 — full gate green after rerun, ga_46beef0011 on bj_46c0ffee00, test cases: 3401 | 3401 passed | 0 failed. The rest of the note is here, long enough to be folded in the card.",
+    "last_attestation": {
+      "line": "[build bj_46c0ffee01] test green",
+      "edited_at": "2026-11-04T14:47:00Z"
+    },
+    "closed_by_session_id": "s-closer-46",
+    "self_closed": false,
+    "links": [
+      {
+        "owner_kind": "task",
+        "owner_id": "46a7c3e922b4d1f0825c6e93a0d7",
+        "target_kind": "session",
+        "target_id": "s-closer-46",
+        "relation": "closed_by",
+        "target_label": "Verifier s-closer-46",
+        "target_session": {
+          "agent": true,
+          "named": false
+        }
+      },
+      {
+        "owner_kind": "task",
+        "owner_id": "46a7c3e922b4d1f0825c6e93a0d7",
+        "target_kind": "session",
+        "target_id": "s-agent-46",
+        "relation": "worked_in",
+        "target_label": "agent s-agent-46",
+        "target_session": {
+          "agent": true,
+          "named": false
+        }
+      },
+      {
+        "owner_kind": "task",
+        "owner_id": "46a7c3e922b4d1f0825c6e93a0d7",
+        "target_kind": "file",
+        "target_id": "web/views/workTaskRows.js",
+        "relation": "touches",
+        "target_label": "web/views/workTaskRows.js"
+      }
+    ],
+    "goal_id": null,
+    "resolved_goal_id": null,
+    "stage_id": null,
+    "resolved_stage_id": null,
+    "edit_history": [
+      {
+        "kind": "note",
+        "field": "note",
+        "old_value": "",
+        "edited_by": "operator",
+        "edited_at": "2026-11-02T13:18:00Z",
+        "preview": "status note 1",
+        "reason": null
+      },
+      {
+        "kind": "note",
+        "field": "note",
+        "old_value": "",
+        "edited_by": "operator",
+        "edited_at": "2026-11-03T13:19:00Z",
+        "preview": "Implementer 12:01Z: note 2 on NOTES: the first clause is the headline; the rest …",
+        "reason": null
+      },
+      {
+        "field": "attestation",
+        "old_value": "",
+        "edited_by": "operator",
+        "edited_at": "2026-11-03T14:46:00Z",
+        "reason": "[build bj_46c0ffee00] test green"
+      },
+      {
+        "field": "attestation",
+        "old_value": "",
+        "edited_by": "operator",
+        "edited_at": "2026-11-04T14:47:00Z",
+        "reason": "[build bj_46c0ffee01] test green"
+      }
+    ],
+    "preferredVariant": ""
+  },
+  {
+    "task_id": "47a7c3e929b4d1f0825c6e93a0d7",
+    "plan_id": "ppr-p1",
+    "workspace_id": "ppr-demo",
+    "repo_id": 2,
+    "title": "FIT — short follow-up for fit",
+    "body": "KIND: implementer, web-only. SCOPE: FIT — the part of the page this task builds, in one paragraph that is long enough to read as prose in the opened card. MAY TOUCH: web/views/workTaskRows.js (new), web/style.css (the named block). MUST NOT TOUCH: web/ui/**, src/**. ACCEPTANCE: hermetic tests for the grouping and the ordering; a browser scenario with 0 wrapped slots. EVIDENCE: screenshots x3.",
+    "status": "cancelled",
+    "priority": 3,
+    "ordinal": 48,
+    "author_id": "claude",
+    "created_at": "2026-11-08T10:29:00Z",
+    "updated_at": "2026-11-08T16:37:00Z",
+    "closed_at": "2026-11-08T17:11:00Z",
+    "close_note": "Implementer 12:40Z: MERGED tip 47ab12cd34 — full gate green after rerun, ga_47beef0011 on bj_47c0ffee00, test cases: 3401 | 3401 passed | 0 failed. The rest of the note is here, long enough to be folded in the card.",
+    "last_attestation": {
+      "line": "[build bj_47c0ffee02] test green",
+      "edited_at": "2026-11-05T14:49:00Z"
+    },
+    "closed_by_session_id": "s-closer-47",
+    "self_closed": false,
+    "links": [
+      {
+        "owner_kind": "task",
+        "owner_id": "47a7c3e929b4d1f0825c6e93a0d7",
+        "target_kind": "session",
+        "target_id": "s-closer-47",
+        "relation": "closed_by",
+        "target_label": "Verifier s-closer-47",
+        "target_session": {
+          "agent": true,
+          "named": false
+        }
+      },
+      {
+        "owner_kind": "task",
+        "owner_id": "47a7c3e929b4d1f0825c6e93a0d7",
+        "target_kind": "file",
+        "target_id": "web/views/workTaskRows.js",
+        "relation": "touches",
+        "target_label": "web/views/workTaskRows.js"
+      }
+    ],
+    "goal_id": null,
+    "resolved_goal_id": null,
+    "stage_id": null,
+    "resolved_stage_id": null,
+    "edit_history": [
+      {
+        "kind": "note",
+        "field": "note",
+        "old_value": "",
+        "edited_by": "operator",
+        "edited_at": "2026-11-02T14:21:00Z",
+        "preview": "status note 1",
+        "reason": null
+      },
+      {
+        "kind": "note",
+        "field": "note",
+        "old_value": "",
+        "edited_by": "operator",
+        "edited_at": "2026-11-03T14:22:00Z",
+        "preview": "status note 2",
+        "reason": null
+      },
+      {
+        "kind": "note",
+        "field": "note",
+        "old_value": "",
+        "edited_by": "operator",
+        "edited_at": "2026-11-04T14:23:00Z",
+        "preview": "Implementer 12:02Z: note 3 on FIT: the first clause is the headline; the rest is…",
+        "reason": null
+      },
+      {
+        "field": "attestation",
+        "old_value": "",
+        "edited_by": "operator",
+        "edited_at": "2026-11-03T14:47:00Z",
+        "reason": "[build bj_47c0ffee00] test green"
+      },
+      {
+        "field": "attestation",
+        "old_value": "",
+        "edited_by": "operator",
+        "edited_at": "2026-11-04T14:48:00Z",
+        "reason": "[build bj_47c0ffee01] test green"
+      },
+      {
+        "field": "attestation",
+        "old_value": "",
+        "edited_by": "operator",
+        "edited_at": "2026-11-05T14:49:00Z",
+        "reason": "[build bj_47c0ffee02] test green"
+      }
+    ],
+    "preferredVariant": ""
+  },
+  {
+    "task_id": "b01d1f0825c6e93a0d7c3e9aa551",
+    "plan_id": null,
+    "workspace_id": "ppr-demo",
+    "repo_id": 2,
+    "title": "BOARD-MAKEOVER — owner order: the Tasks board in the same row and card language as the plan page, a panel per plan and the todos last, so that the one-line row on the Tasks board is cut with an ellipsis at every window size while the opened card shows the whole sentence under \"Title in full\", and neither the note headline nor the counters nor the time are ever pushed out of the row by a title of this length",
+    "body": "KIND: todo, no plan. SCOPE: BOARD-MAKEOVER — what this standalone task covers, in one paragraph that reads as prose in the opened card. MAY TOUCH: web/views/workTasks.js, web/style.css (the named block). MUST NOT TOUCH: src/**, web/m/**. ACCEPTANCE: the board draws it as a one-line row; the card opens in place. EVIDENCE: a screenshot of the board.",
+    "status": "in_progress",
+    "priority": 2,
+    "ordinal": null,
+    "author_id": "claude",
+    "created_at": "2026-11-08T09:00:00Z",
+    "updated_at": "2026-11-09T13:16:00Z",
+    "closed_at": null,
+    "close_note": null,
+    "last_attestation": null,
+    "closed_by_session_id": null,
+    "self_closed": false,
+    "links": [],
+    "goal_id": null,
+    "resolved_goal_id": null,
+    "stage_id": null,
+    "resolved_stage_id": null,
+    "edit_history": [
+      {
+        "kind": "note",
+        "field": "note",
+        "old_value": "",
+        "edited_by": "operator",
+        "edited_at": "2026-11-08T09:00:00Z",
+        "preview": "status note 1",
+        "reason": null
+      },
+      {
+        "kind": "note",
+        "field": "note",
+        "old_value": "",
+        "edited_by": "operator",
+        "edited_at": "2026-11-08T18:25:20Z",
+        "preview": "status note 2",
+        "reason": null
+      },
+      {
+        "kind": "note",
+        "field": "note",
+        "old_value": "",
+        "edited_by": "operator",
+        "edited_at": "2026-11-09T03:50:40Z",
+        "preview": "status note 3",
+        "reason": null
+      },
+      {
+        "kind": "note",
+        "field": "note",
+        "old_value": "",
+        "edited_by": "operator",
+        "edited_at": "2026-11-09T13:16:00Z",
+        "preview": "status note 4",
+        "reason": null
+      }
+    ],
+    "preferredVariant": ""
+  },
+  {
+    "task_id": "b02d1f0825c6e93a0d7c3e9aa551",
+    "plan_id": null,
+    "workspace_id": "ppr-demo",
+    "repo_id": 2,
+    "title": "ORG-CHART MOCK-UP (owner order, #general) — a declared, user-drawn organisation for agent work, drawn as three screens before anything is built, so that the one-line row on the Tasks board is cut with an ellipsis at every window size while the opened card shows the whole sentence under \"Title in full\", and neither the note headline nor the counters nor the time are ever pushed out of the row by a title of this length — and because a real board carries titles that were written as a whole brief, this one goes on for a second sentence about the filter bar that stays as it is, the status tabs, the Release, Stage and Plan selects, the search box and the Sort select, all of which keep riding the address exactly as before",
+    "body": "KIND: todo, no plan. SCOPE: ORG-CHART MOCK-UP (owner order, #general) — what this standalone task covers, in one paragraph that reads as prose in the opened card. MAY TOUCH: web/views/workTasks.js, web/style.css (the named block). MUST NOT TOUCH: src/**, web/m/**. ACCEPTANCE: the board draws it as a one-line row; the card opens in place. EVIDENCE: a screenshot of the board.",
+    "status": "in_progress",
+    "priority": 2,
+    "ordinal": null,
+    "author_id": "claude",
+    "created_at": "2026-11-03T09:10:00Z",
+    "updated_at": "2026-11-03T15:12:00Z",
+    "closed_at": null,
+    "close_note": "Planner 4dcc1d4d reported done — three mock-ups and a README under the task's evidence folder; waits for the owner to pick one. The rest of the note is long enough to be folded in the card.",
+    "last_attestation": null,
+    "closed_by_session_id": null,
+    "self_closed": false,
+    "links": [],
+    "goal_id": null,
+    "resolved_goal_id": null,
+    "stage_id": null,
+    "resolved_stage_id": null,
+    "edit_history": [
+      {
+        "kind": "note",
+        "field": "note",
+        "old_value": "",
+        "edited_by": "operator",
+        "edited_at": "2026-11-03T09:10:00Z",
+        "preview": "status note 1",
+        "reason": null
+      },
+      {
+        "kind": "note",
+        "field": "note",
+        "old_value": "",
+        "edited_by": "operator",
+        "edited_at": "2026-11-03T12:11:00Z",
+        "preview": "status note 2",
+        "reason": null
+      },
+      {
+        "kind": "note",
+        "field": "note",
+        "old_value": "",
+        "edited_by": "operator",
+        "edited_at": "2026-11-03T15:12:00Z",
+        "preview": "Planner 4dcc1d4d reported done — three mock-ups and a README under the task's ev",
+        "reason": null
+      }
+    ],
+    "preferredVariant": "codex"
+  },
+  {
+    "task_id": "b03d1f0825c6e93a0d7c3e9aa551",
+    "plan_id": null,
+    "workspace_id": "ppr-demo",
+    "repo_id": 2,
+    "title": "MARKETING — product-page mock-ups: a pitch page in the same colours as the dashboard, so that the one-line row on the Tasks board is cut with an ellipsis at every window size while the opened card shows the whole sentence under \"Title in full\", and neither the note headline nor the counters nor the time are ever pushed out of the row by a title of this length",
+    "body": "KIND: todo, no plan. SCOPE: MARKETING — what this standalone task covers, in one paragraph that reads as prose in the opened card. MAY TOUCH: web/views/workTasks.js, web/style.css (the named block). MUST NOT TOUCH: src/**, web/m/**. ACCEPTANCE: the board draws it as a one-line row; the card opens in place. EVIDENCE: a screenshot of the board.",
+    "status": "in_progress",
+    "priority": 0,
+    "ordinal": null,
+    "author_id": "claude",
+    "created_at": "2026-10-25T10:00:00Z",
+    "updated_at": "2026-10-25T19:26:00Z",
+    "closed_at": null,
+    "close_note": null,
+    "last_attestation": null,
+    "closed_by_session_id": null,
+    "self_closed": false,
+    "links": [],
+    "goal_id": null,
+    "resolved_goal_id": null,
+    "stage_id": null,
+    "resolved_stage_id": null,
+    "edit_history": [],
+    "preferredVariant": ""
+  },
+  {
+    "task_id": "b04d1f0825c6e93a0d7c3e9aa551",
+    "plan_id": null,
+    "workspace_id": "ppr-demo",
+    "repo_id": 2,
+    "title": "CODEX-ORCHESTRA-READINESS — what stands between today's Codex harness support and Codex passing the orchestra as a manual gate, so that the one-line row on the Tasks board is cut with an ellipsis at every window size while the opened card shows the whole sentence under \"Title in full\", and neither the note headline nor the counters nor the time are ever pushed out of the row by a title of this length",
+    "body": "KIND: todo, no plan. SCOPE: CODEX-ORCHESTRA-READINESS — what this standalone task covers, in one paragraph that reads as prose in the opened card. MAY TOUCH: web/views/workTasks.js, web/style.css (the named block). MUST NOT TOUCH: src/**, web/m/**. ACCEPTANCE: the board draws it as a one-line row; the card opens in place. EVIDENCE: a screenshot of the board.",
+    "status": "in_progress",
+    "priority": 2,
+    "ordinal": null,
+    "author_id": "claude",
+    "created_at": "2026-10-20T08:00:00Z",
+    "updated_at": "2026-10-23T12:52:00Z",
+    "closed_at": null,
+    "close_note": "gate/step-3-overseer.md written under this task's evidence folder; steps 4 and 5 are not started.",
+    "last_attestation": null,
+    "closed_by_session_id": null,
+    "self_closed": false,
+    "links": [],
+    "goal_id": null,
+    "resolved_goal_id": null,
+    "stage_id": null,
+    "resolved_stage_id": null,
+    "edit_history": [
+      {
+        "kind": "note",
+        "field": "note",
+        "old_value": "",
+        "edited_by": "operator",
+        "edited_at": "2026-10-20T08:00:00Z",
+        "preview": "status note 1",
+        "reason": null
+      },
+      {
+        "kind": "note",
+        "field": "note",
+        "old_value": "",
+        "edited_by": "operator",
+        "edited_at": "2026-10-20T23:22:24Z",
+        "preview": "status note 2",
+        "reason": null
+      },
+      {
+        "kind": "note",
+        "field": "note",
+        "old_value": "",
+        "edited_by": "operator",
+        "edited_at": "2026-10-21T14:44:48Z",
+        "preview": "status note 3",
+        "reason": null
+      },
+      {
+        "kind": "note",
+        "field": "note",
+        "old_value": "",
+        "edited_by": "operator",
+        "edited_at": "2026-10-22T06:07:12Z",
+        "preview": "status note 4",
+        "reason": null
+      },
+      {
+        "kind": "note",
+        "field": "note",
+        "old_value": "",
+        "edited_by": "operator",
+        "edited_at": "2026-10-22T21:29:36Z",
+        "preview": "status note 5",
+        "reason": null
+      },
+      {
+        "kind": "note",
+        "field": "note",
+        "old_value": "",
+        "edited_by": "operator",
+        "edited_at": "2026-10-23T12:52:00Z",
+        "preview": "gate/step-3-overseer.md written under this task's evidence folder; steps 4 and 5",
+        "reason": null
+      },
+      {
+        "kind": "edit",
+        "field": "attestation",
+        "old_value": "",
+        "edited_by": "operator",
+        "edited_at": "2026-10-20T08:10:00Z",
+        "preview": "[build bj_b04c0ffee00] test red",
+        "reason": "[build bj_b04c0ffee00] test red"
+      },
+      {
+        "kind": "edit",
+        "field": "attestation",
+        "old_value": "",
+        "edited_by": "operator",
+        "edited_at": "2026-10-20T08:20:00Z",
+        "preview": "[build bj_b04c0ffee01] test green",
+        "reason": "[build bj_b04c0ffee01] test green"
+      }
+    ],
+    "preferredVariant": ""
+  },
+  {
+    "task_id": "b06d1f0825c6e93a0d7c3e9aa551",
+    "plan_id": null,
+    "workspace_id": "ppr-demo",
+    "repo_id": 2,
+    "title": "KAARNE-DOWN-20261005 — the live daemon went down fully at about 16:32Z and was back at 16:50Z: find the actor, so that the one-line row on the Tasks board is cut with an ellipsis at every window size while the opened card shows the whole sentence under \"Title in full\", and neither the note headline nor the counters nor the time are ever pushed out of the row by a title of this length — and because a real board carries titles that were written as a whole brief, this one goes on for a second sentence about the filter bar that stays as it is, the status tabs, the Release, Stage and Plan selects, the search box and the Sort select, all of which keep riding the address exactly as before",
+    "body": "KIND: todo, no plan. SCOPE: KAARNE-DOWN-20261005 — what this standalone task covers, in one paragraph that reads as prose in the opened card. MAY TOUCH: web/views/workTasks.js, web/style.css (the named block). MUST NOT TOUCH: src/**, web/m/**. ACCEPTANCE: the board draws it as a one-line row; the card opens in place. EVIDENCE: a screenshot of the board.",
+    "status": "blocked",
+    "priority": 3,
+    "ordinal": null,
+    "author_id": "claude",
+    "created_at": "2026-10-05T17:00:00Z",
+    "updated_at": "2026-10-12T18:37:00Z",
+    "closed_at": null,
+    "close_note": "OWNER'S ACTIONS ARE RULED OUT AS THE ACTOR. STOPPED until the stop guard lands; the daemon-control log names no caller for the stop.",
+    "last_attestation": null,
+    "closed_by_session_id": null,
+    "self_closed": false,
+    "links": [],
+    "goal_id": null,
+    "resolved_goal_id": null,
+    "stage_id": null,
+    "resolved_stage_id": null,
+    "edit_history": [
+      {
+        "kind": "note",
+        "field": "note",
+        "old_value": "",
+        "edited_by": "operator",
+        "edited_at": "2026-10-05T17:00:00Z",
+        "preview": "status note 1",
+        "reason": null
+      },
+      {
+        "kind": "note",
+        "field": "note",
+        "old_value": "",
+        "edited_by": "operator",
+        "edited_at": "2026-10-06T08:25:10.909Z",
+        "preview": "status note 2",
+        "reason": null
+      },
+      {
+        "kind": "note",
+        "field": "note",
+        "old_value": "",
+        "edited_by": "operator",
+        "edited_at": "2026-10-06T23:50:21.818Z",
+        "preview": "status note 3",
+        "reason": null
+      },
+      {
+        "kind": "note",
+        "field": "note",
+        "old_value": "",
+        "edited_by": "operator",
+        "edited_at": "2026-10-07T15:15:32.727Z",
+        "preview": "status note 4",
+        "reason": null
+      },
+      {
+        "kind": "note",
+        "field": "note",
+        "old_value": "",
+        "edited_by": "operator",
+        "edited_at": "2026-10-08T06:40:43.636Z",
+        "preview": "status note 5",
+        "reason": null
+      },
+      {
+        "kind": "note",
+        "field": "note",
+        "old_value": "",
+        "edited_by": "operator",
+        "edited_at": "2026-10-08T22:05:54.545Z",
+        "preview": "status note 6",
+        "reason": null
+      },
+      {
+        "kind": "note",
+        "field": "note",
+        "old_value": "",
+        "edited_by": "operator",
+        "edited_at": "2026-10-09T13:31:05.455Z",
+        "preview": "status note 7",
+        "reason": null
+      },
+      {
+        "kind": "note",
+        "field": "note",
+        "old_value": "",
+        "edited_by": "operator",
+        "edited_at": "2026-10-10T04:56:16.364Z",
+        "preview": "status note 8",
+        "reason": null
+      },
+      {
+        "kind": "note",
+        "field": "note",
+        "old_value": "",
+        "edited_by": "operator",
+        "edited_at": "2026-10-10T20:21:27.273Z",
+        "preview": "status note 9",
+        "reason": null
+      },
+      {
+        "kind": "note",
+        "field": "note",
+        "old_value": "",
+        "edited_by": "operator",
+        "edited_at": "2026-10-11T11:46:38.182Z",
+        "preview": "status note 10",
+        "reason": null
+      },
+      {
+        "kind": "note",
+        "field": "note",
+        "old_value": "",
+        "edited_by": "operator",
+        "edited_at": "2026-10-12T03:11:49.091Z",
+        "preview": "status note 11",
+        "reason": null
+      },
+      {
+        "kind": "note",
+        "field": "note",
+        "old_value": "",
+        "edited_by": "operator",
+        "edited_at": "2026-10-12T18:37:00Z",
+        "preview": "OWNER'S ACTIONS ARE RULED OUT AS THE ACTOR. STOPPED until the stop guard lands; ",
+        "reason": null
+      }
+    ],
+    "preferredVariant": ""
+  },
+  {
+    "task_id": "b05d1f0825c6e93a0d7c3e9aa551",
+    "plan_id": null,
+    "workspace_id": "ppr-demo",
+    "repo_id": 2,
+    "title": "GATE-GAP — web/*.test.mjs (node --test) are not part of the full gate, so a web-only regression passes the merge gate unless a Verifier runs them by hand, so that the one-line row on the Tasks board is cut with an ellipsis at every window size while the opened card shows the whole sentence under \"Title in full\", and neither the note headline nor the counters nor the time are ever pushed out of the row by a title of this length",
+    "body": "KIND: todo, no plan. SCOPE: GATE-GAP — what this standalone task covers, in one paragraph that reads as prose in the opened card. MAY TOUCH: web/views/workTasks.js, web/style.css (the named block). MUST NOT TOUCH: src/**, web/m/**. ACCEPTANCE: the board draws it as a one-line row; the card opens in place. EVIDENCE: a screenshot of the board.",
+    "status": "blocked",
+    "priority": 1,
+    "ordinal": null,
+    "author_id": "claude",
+    "created_at": "2026-10-04T09:00:00Z",
+    "updated_at": "2026-10-04T12:01:00Z",
+    "closed_at": null,
+    "close_note": "Planner 2c291717 reported done (its note above). BLOCKED until the web lane ruling.",
+    "last_attestation": null,
+    "closed_by_session_id": null,
+    "self_closed": false,
+    "links": [],
+    "goal_id": null,
+    "resolved_goal_id": null,
+    "stage_id": null,
+    "resolved_stage_id": null,
+    "edit_history": [
+      {
+        "kind": "note",
+        "field": "note",
+        "old_value": "",
+        "edited_by": "operator",
+        "edited_at": "2026-10-04T09:00:00Z",
+        "preview": "status note 1",
+        "reason": null
+      },
+      {
+        "kind": "note",
+        "field": "note",
+        "old_value": "",
+        "edited_by": "operator",
+        "edited_at": "2026-10-04T09:45:15Z",
+        "preview": "status note 2",
+        "reason": null
+      },
+      {
+        "kind": "note",
+        "field": "note",
+        "old_value": "",
+        "edited_by": "operator",
+        "edited_at": "2026-10-04T10:30:30Z",
+        "preview": "status note 3",
+        "reason": null
+      },
+      {
+        "kind": "note",
+        "field": "note",
+        "old_value": "",
+        "edited_by": "operator",
+        "edited_at": "2026-10-04T11:15:45Z",
+        "preview": "status note 4",
+        "reason": null
+      },
+      {
+        "kind": "note",
+        "field": "note",
+        "old_value": "",
+        "edited_by": "operator",
+        "edited_at": "2026-10-04T12:01:00Z",
+        "preview": "Planner 2c291717 reported done (its note above). BLOCKED until the web lane ruli",
+        "reason": null
+      }
+    ],
+    "preferredVariant": ""
+  },
+  {
+    "task_id": "b07d1f0825c6e93a0d7c3e9aa551",
+    "plan_id": null,
+    "workspace_id": "ppr-demo",
+    "repo_id": 2,
+    "title": "Convert the threading switch from a source-level #ifdef to a real build option",
+    "body": null,
+    "status": "blocked",
+    "priority": 0,
+    "ordinal": null,
+    "author_id": "claude",
+    "created_at": "2026-08-18T11:26:00Z",
+    "updated_at": "2026-08-18T11:26:00Z",
+    "closed_at": null,
+    "close_note": null,
+    "last_attestation": null,
+    "closed_by_session_id": null,
+    "self_closed": false,
+    "links": [],
+    "goal_id": null,
+    "resolved_goal_id": null,
+    "stage_id": null,
+    "resolved_stage_id": null,
+    "edit_history": [],
+    "preferredVariant": ""
+  },
+  {
+    "task_id": "b08d1f0825c6e93a0d7c3e9aa551",
+    "plan_id": null,
+    "workspace_id": "ppr-demo",
+    "repo_id": 2,
+    "title": "PROMPT-TUNING ledger — the Chief's observations of Overseer, Verifier and Implementer deviations under the new profile prompts, so that the one-line row on the Tasks board is cut with an ellipsis at every window size while the opened card shows the whole sentence under \"Title in full\", and neither the note headline nor the counters nor the time are ever pushed out of the row by a title of this length",
+    "body": "KIND: todo, no plan. SCOPE: PROMPT-TUNING ledger — what this standalone task covers, in one paragraph that reads as prose in the opened card. MAY TOUCH: web/views/workTasks.js, web/style.css (the named block). MUST NOT TOUCH: src/**, web/m/**. ACCEPTANCE: the board draws it as a one-line row; the card opens in place. EVIDENCE: a screenshot of the board.",
+    "status": "pending",
+    "priority": 0,
+    "ordinal": null,
+    "author_id": "claude",
+    "created_at": "2026-09-27T20:38:00Z",
+    "updated_at": "2026-09-27T20:38:00Z",
+    "closed_at": null,
+    "close_note": null,
+    "last_attestation": null,
+    "closed_by_session_id": null,
+    "self_closed": false,
+    "links": [],
+    "goal_id": null,
+    "resolved_goal_id": null,
+    "stage_id": null,
+    "resolved_stage_id": null,
+    "edit_history": [],
+    "preferredVariant": ""
+  },
+  {
+    "task_id": "b09d1f0825c6e93a0d7c3e9aa551",
+    "plan_id": null,
+    "workspace_id": "ppr-demo",
+    "repo_id": 2,
+    "title": "Graph view lags when expanding the tool calls of a turn",
+    "body": null,
+    "status": "pending",
+    "priority": 0,
+    "ordinal": null,
+    "author_id": "claude",
+    "created_at": "2026-09-23T10:58:00Z",
+    "updated_at": "2026-09-23T10:58:00Z",
+    "closed_at": null,
+    "close_note": null,
+    "last_attestation": null,
+    "closed_by_session_id": null,
+    "self_closed": false,
+    "links": [],
+    "goal_id": null,
+    "resolved_goal_id": null,
+    "stage_id": null,
+    "resolved_stage_id": null,
+    "edit_history": [],
+    "preferredVariant": ""
+  },
+  {
+    "task_id": "b0ad1f0825c6e93a0d7c3e9aa551",
+    "plan_id": null,
+    "workspace_id": "ppr-demo",
+    "repo_id": 2,
+    "title": "Possible token exposure — a daemon token from an unrelated file printed into a session transcript, so that the one-line row on the Tasks board is cut with an ellipsis at every window size while the opened card shows the whole sentence under \"Title in full\", and neither the note headline nor the counters nor the time are ever pushed out of the row by a title of this length",
+    "body": "KIND: todo, no plan. SCOPE: Possible token exposure — what this standalone task covers, in one paragraph that reads as prose in the opened card. MAY TOUCH: web/views/workTasks.js, web/style.css (the named block). MUST NOT TOUCH: src/**, web/m/**. ACCEPTANCE: the board draws it as a one-line row; the card opens in place. EVIDENCE: a screenshot of the board.",
+    "status": "pending",
+    "priority": 2,
+    "ordinal": null,
+    "author_id": "claude",
+    "created_at": "2026-09-23T10:28:00Z",
+    "updated_at": "2026-09-23T10:28:00Z",
+    "closed_at": null,
+    "close_note": null,
+    "last_attestation": null,
+    "closed_by_session_id": null,
+    "self_closed": false,
+    "links": [],
+    "goal_id": null,
+    "resolved_goal_id": null,
+    "stage_id": null,
+    "resolved_stage_id": null,
+    "edit_history": [],
+    "preferredVariant": ""
+  },
+  {
+    "task_id": "b0bd1f0825c6e93a0d7c3e9aa551",
+    "plan_id": null,
+    "workspace_id": "ppr-demo",
+    "repo_id": 2,
+    "title": "Operator follow-up — flip the transcript-reading switch on for the Verifier and Chief roster profiles at the next redeploy",
+    "body": "KIND: todo, no plan. SCOPE: Operator follow-up — what this standalone task covers, in one paragraph that reads as prose in the opened card. MAY TOUCH: web/views/workTasks.js, web/style.css (the named block). MUST NOT TOUCH: src/**, web/m/**. ACCEPTANCE: the board draws it as a one-line row; the card opens in place. EVIDENCE: a screenshot of the board.",
+    "status": "pending",
+    "priority": 0,
+    "ordinal": null,
+    "author_id": "claude",
+    "created_at": "2026-09-23T07:22:00Z",
+    "updated_at": "2026-09-23T07:22:00Z",
+    "closed_at": null,
+    "close_note": null,
+    "last_attestation": null,
+    "closed_by_session_id": null,
+    "self_closed": false,
+    "links": [],
+    "goal_id": null,
+    "resolved_goal_id": null,
+    "stage_id": null,
+    "resolved_stage_id": null,
+    "edit_history": [],
+    "preferredVariant": ""
+  },
+  {
+    "task_id": "b0cd1f0825c6e93a0d7c3e9aa551",
+    "plan_id": null,
+    "workspace_id": "ppr-demo",
+    "repo_id": 2,
+    "title": "The commit action should refuse (or warn, per a future ruling) when no green build job exists for the worktree's current head",
+    "body": null,
+    "status": "pending",
+    "priority": 0,
+    "ordinal": null,
+    "author_id": "claude",
+    "created_at": "2026-09-22T20:36:00Z",
+    "updated_at": "2026-09-22T20:36:00Z",
+    "closed_at": null,
+    "close_note": null,
+    "last_attestation": null,
+    "closed_by_session_id": null,
+    "self_closed": false,
+    "links": [],
+    "goal_id": null,
+    "resolved_goal_id": null,
+    "stage_id": null,
+    "resolved_stage_id": null,
+    "edit_history": [],
+    "preferredVariant": ""
+  },
+  {
+    "task_id": "b0dd1f0825c6e93a0d7c3e9aa551",
+    "plan_id": null,
+    "workspace_id": "ppr-demo",
+    "repo_id": 2,
+    "title": "OWNER-ONLY — add a senior implementer profile on the strongest model for the hard tasks, so that the one-line row on the Tasks board is cut with an ellipsis at every window size while the opened card shows the whole sentence under \"Title in full\", and neither the note headline nor the counters nor the time are ever pushed out of the row by a title of this length",
+    "body": "KIND: todo, no plan. SCOPE: OWNER-ONLY — what this standalone task covers, in one paragraph that reads as prose in the opened card. MAY TOUCH: web/views/workTasks.js, web/style.css (the named block). MUST NOT TOUCH: src/**, web/m/**. ACCEPTANCE: the board draws it as a one-line row; the card opens in place. EVIDENCE: a screenshot of the board.",
+    "status": "pending",
+    "priority": 0,
+    "ordinal": null,
+    "author_id": "claude",
+    "created_at": "2026-09-22T20:01:00Z",
+    "updated_at": "2026-09-22T20:01:00Z",
+    "closed_at": null,
+    "close_note": null,
+    "last_attestation": null,
+    "closed_by_session_id": null,
+    "self_closed": false,
+    "links": [],
+    "goal_id": null,
+    "resolved_goal_id": null,
+    "stage_id": null,
+    "resolved_stage_id": null,
+    "edit_history": [],
+    "preferredVariant": ""
+  },
+  {
+    "task_id": "b0ed1f0825c6e93a0d7c3e9aa551",
+    "plan_id": null,
+    "workspace_id": "ppr-demo",
+    "repo_id": 2,
+    "title": "REPORT-GATE — the gate-log acceptance check has no allowance for a documented, named, non-blocking flake exception, so that the one-line row on the Tasks board is cut with an ellipsis at every window size while the opened card shows the whole sentence under \"Title in full\", and neither the note headline nor the counters nor the time are ever pushed out of the row by a title of this length — and because a real board carries titles that were written as a whole brief, this one goes on for a second sentence about the filter bar that stays as it is, the status tabs, the Release, Stage and Plan selects, the search box and the Sort select, all of which keep riding the address exactly as before",
+    "body": "KIND: todo, no plan. SCOPE: REPORT-GATE — what this standalone task covers, in one paragraph that reads as prose in the opened card. MAY TOUCH: web/views/workTasks.js, web/style.css (the named block). MUST NOT TOUCH: src/**, web/m/**. ACCEPTANCE: the board draws it as a one-line row; the card opens in place. EVIDENCE: a screenshot of the board.",
+    "status": "pending",
+    "priority": 3,
+    "ordinal": null,
+    "author_id": "claude",
+    "created_at": "2026-09-22T16:45:00Z",
+    "updated_at": "2026-09-22T16:45:00Z",
+    "closed_at": null,
+    "close_note": null,
+    "last_attestation": null,
+    "closed_by_session_id": null,
+    "self_closed": false,
+    "links": [],
+    "goal_id": null,
+    "resolved_goal_id": null,
+    "stage_id": null,
+    "resolved_stage_id": null,
+    "edit_history": [],
+    "preferredVariant": ""
+  },
+  {
+    "task_id": "b0fd1f0825c6e93a0d7c3e9aa551",
+    "plan_id": null,
+    "workspace_id": "ppr-demo",
+    "repo_id": 2,
+    "title": "Owner decision needed — raise the worktrees-per-repo cap, which was hit twice during one day of multi-program work",
+    "body": "KIND: todo, no plan. SCOPE: Owner decision needed — what this standalone task covers, in one paragraph that reads as prose in the opened card. MAY TOUCH: web/views/workTasks.js, web/style.css (the named block). MUST NOT TOUCH: src/**, web/m/**. ACCEPTANCE: the board draws it as a one-line row; the card opens in place. EVIDENCE: a screenshot of the board.",
+    "status": "pending",
+    "priority": 0,
+    "ordinal": null,
+    "author_id": "claude",
+    "created_at": "2026-09-22T09:59:00Z",
+    "updated_at": "2026-09-22T09:59:00Z",
+    "closed_at": null,
+    "close_note": null,
+    "last_attestation": null,
+    "closed_by_session_id": null,
+    "self_closed": false,
+    "links": [],
+    "goal_id": null,
+    "resolved_goal_id": null,
+    "stage_id": null,
+    "resolved_stage_id": null,
+    "edit_history": [],
+    "preferredVariant": ""
+  },
+  {
+    "task_id": "b10d1f0825c6e93a0d7c3e9aa551",
+    "plan_id": null,
+    "workspace_id": "ppr-demo",
+    "repo_id": 2,
+    "title": "LOG-SIDECAR — a worktree-provisioned sidecar daemon logs to its own worktree, so the production log misses its lines, so that the one-line row on the Tasks board is cut with an ellipsis at every window size while the opened card shows the whole sentence under \"Title in full\", and neither the note headline nor the counters nor the time are ever pushed out of the row by a title of this length",
+    "body": "KIND: todo, no plan. SCOPE: LOG-SIDECAR — what this standalone task covers, in one paragraph that reads as prose in the opened card. MAY TOUCH: web/views/workTasks.js, web/style.css (the named block). MUST NOT TOUCH: src/**, web/m/**. ACCEPTANCE: the board draws it as a one-line row; the card opens in place. EVIDENCE: a screenshot of the board.",
+    "status": "pending",
+    "priority": 0,
+    "ordinal": null,
+    "author_id": "claude",
+    "created_at": "2026-09-19T19:11:00Z",
+    "updated_at": "2026-09-19T19:11:00Z",
+    "closed_at": null,
+    "close_note": null,
+    "last_attestation": null,
+    "closed_by_session_id": null,
+    "self_closed": false,
+    "links": [],
+    "goal_id": null,
+    "resolved_goal_id": null,
+    "stage_id": null,
+    "resolved_stage_id": null,
+    "edit_history": [],
+    "preferredVariant": ""
+  },
+  {
+    "task_id": "b11d1f0825c6e93a0d7c3e9aa551",
+    "plan_id": null,
+    "workspace_id": "ppr-demo",
+    "repo_id": 2,
+    "title": "server.log appends are unsynchronized — the stop log writer and the reader thread tear each other's lines",
+    "body": "KIND: todo, no plan. SCOPE: server.log appends are unsynchronized — what this standalone task covers, in one paragraph that reads as prose in the opened card. MAY TOUCH: web/views/workTasks.js, web/style.css (the named block). MUST NOT TOUCH: src/**, web/m/**. ACCEPTANCE: the board draws it as a one-line row; the card opens in place. EVIDENCE: a screenshot of the board.",
+    "status": "pending",
+    "priority": 0,
+    "ordinal": null,
+    "author_id": "claude",
+    "created_at": "2026-09-12T17:00:00Z",
+    "updated_at": "2026-09-12T17:00:00Z",
+    "closed_at": null,
+    "close_note": null,
+    "last_attestation": null,
+    "closed_by_session_id": null,
+    "self_closed": false,
+    "links": [],
+    "goal_id": null,
+    "resolved_goal_id": null,
+    "stage_id": null,
+    "resolved_stage_id": null,
+    "edit_history": [],
+    "preferredVariant": ""
+  },
+  {
+    "task_id": "b12d1f0825c6e93a0d7c3e9aa551",
+    "plan_id": null,
+    "workspace_id": "ppr-demo",
+    "repo_id": 2,
+    "title": "V3 idea — a fresh-context agent role the Chief can dispatch for problems that resist memory-primed investigators, so that the one-line row on the Tasks board is cut with an ellipsis at every window size while the opened card shows the whole sentence under \"Title in full\", and neither the note headline nor the counters nor the time are ever pushed out of the row by a title of this length",
+    "body": "KIND: todo, no plan. SCOPE: V3 idea — what this standalone task covers, in one paragraph that reads as prose in the opened card. MAY TOUCH: web/views/workTasks.js, web/style.css (the named block). MUST NOT TOUCH: src/**, web/m/**. ACCEPTANCE: the board draws it as a one-line row; the card opens in place. EVIDENCE: a screenshot of the board.",
+    "status": "pending",
+    "priority": 0,
+    "ordinal": null,
+    "author_id": "claude",
+    "created_at": "2026-09-11T21:23:00Z",
+    "updated_at": "2026-09-11T21:23:00Z",
+    "closed_at": null,
+    "close_note": null,
+    "last_attestation": null,
+    "closed_by_session_id": null,
+    "self_closed": false,
+    "links": [],
+    "goal_id": null,
+    "resolved_goal_id": null,
+    "stage_id": null,
+    "resolved_stage_id": null,
+    "edit_history": [],
+    "preferredVariant": ""
+  },
+  {
+    "task_id": "b13d1f0825c6e93a0d7c3e9aa551",
+    "plan_id": null,
+    "workspace_id": "ppr-demo",
+    "repo_id": 2,
+    "title": "S0.3b — orchestrator settings: worktree root and build root fields in the settings store and on the Settings page",
+    "body": "KIND: todo, no plan. SCOPE: S0.3b — what this standalone task covers, in one paragraph that reads as prose in the opened card. MAY TOUCH: web/views/workTasks.js, web/style.css (the named block). MUST NOT TOUCH: src/**, web/m/**. ACCEPTANCE: the board draws it as a one-line row; the card opens in place. EVIDENCE: a screenshot of the board.",
+    "status": "pending",
+    "priority": 0,
+    "ordinal": null,
+    "author_id": "claude",
+    "created_at": "2026-09-11T14:20:00Z",
+    "updated_at": "2026-09-11T14:20:00Z",
+    "closed_at": null,
+    "close_note": null,
+    "last_attestation": null,
+    "closed_by_session_id": null,
+    "self_closed": false,
+    "links": [],
+    "goal_id": null,
+    "resolved_goal_id": null,
+    "stage_id": null,
+    "resolved_stage_id": null,
+    "edit_history": [],
+    "preferredVariant": ""
+  },
+  {
+    "task_id": "b14d1f0825c6e93a0d7c3e9aa551",
+    "plan_id": null,
+    "workspace_id": "ppr-demo",
+    "repo_id": 2,
+    "title": "Daemon startup sidecar backfill is a no-op for local runner sessions — reconciliation flips running rows to exited before the backfill reads them, so that the one-line row on the Tasks board is cut with an ellipsis at every window size while the opened card shows the whole sentence under \"Title in full\", and neither the note headline nor the counters nor the time are ever pushed out of the row by a title of this length — and because a real board carries titles that were written as a whole brief, this one goes on for a second sentence about the filter bar that stays as it is, the status tabs, the Release, Stage and Plan selects, the search box and the Sort select, all of which keep riding the address exactly as before",
+    "body": "KIND: todo, no plan. SCOPE: Daemon startup sidecar backfill is a no-op for local runner sessions — what this standalone task covers, in one paragraph that reads as prose in the opened card. MAY TOUCH: web/views/workTasks.js, web/style.css (the named block). MUST NOT TOUCH: src/**, web/m/**. ACCEPTANCE: the board draws it as a one-line row; the card opens in place. EVIDENCE: a screenshot of the board.",
+    "status": "pending",
+    "priority": 0,
+    "ordinal": null,
+    "author_id": "claude",
+    "created_at": "2026-09-10T22:18:00Z",
+    "updated_at": "2026-09-10T22:18:00Z",
+    "closed_at": null,
+    "close_note": null,
+    "last_attestation": null,
+    "closed_by_session_id": null,
+    "self_closed": false,
+    "links": [],
+    "goal_id": null,
+    "resolved_goal_id": null,
+    "stage_id": null,
+    "resolved_stage_id": null,
+    "edit_history": [],
+    "preferredVariant": ""
+  },
+  {
+    "task_id": "b15d1f0825c6e93a0d7c3e9aa551",
+    "plan_id": null,
+    "workspace_id": "ppr-demo",
+    "repo_id": 2,
+    "title": "Goal page — the plan done/total ratio silently blends member plans and partial-contributor plans",
+    "body": "KIND: todo, no plan. SCOPE: Goal page — what this standalone task covers, in one paragraph that reads as prose in the opened card. MAY TOUCH: web/views/workTasks.js, web/style.css (the named block). MUST NOT TOUCH: src/**, web/m/**. ACCEPTANCE: the board draws it as a one-line row; the card opens in place. EVIDENCE: a screenshot of the board.",
+    "status": "pending",
+    "priority": 0,
+    "ordinal": null,
+    "author_id": "claude",
+    "created_at": "2026-08-28T23:00:00Z",
+    "updated_at": "2026-08-28T23:00:00Z",
+    "closed_at": null,
+    "close_note": null,
+    "last_attestation": null,
+    "closed_by_session_id": null,
+    "self_closed": false,
+    "links": [],
+    "goal_id": null,
+    "resolved_goal_id": null,
+    "stage_id": null,
+    "resolved_stage_id": null,
+    "edit_history": [],
+    "preferredVariant": ""
+  },
+  {
+    "task_id": "b16d1f0825c6e93a0d7c3e9aa551",
+    "plan_id": null,
+    "workspace_id": "ppr-demo",
+    "repo_id": 2,
+    "title": "Model dropdown for endpoint settings — pull the model list from the harness itself, not only from the provider API, so that the one-line row on the Tasks board is cut with an ellipsis at every window size while the opened card shows the whole sentence under \"Title in full\", and neither the note headline nor the counters nor the time are ever pushed out of the row by a title of this length",
+    "body": "KIND: todo, no plan. SCOPE: Model dropdown for endpoint settings — what this standalone task covers, in one paragraph that reads as prose in the opened card. MAY TOUCH: web/views/workTasks.js, web/style.css (the named block). MUST NOT TOUCH: src/**, web/m/**. ACCEPTANCE: the board draws it as a one-line row; the card opens in place. EVIDENCE: a screenshot of the board.",
+    "status": "pending",
+    "priority": 0,
+    "ordinal": null,
+    "author_id": "claude",
+    "created_at": "2026-08-27T22:18:00Z",
+    "updated_at": "2026-08-27T22:18:00Z",
+    "closed_at": null,
+    "close_note": null,
+    "last_attestation": null,
+    "closed_by_session_id": null,
+    "self_closed": false,
+    "links": [],
+    "goal_id": null,
+    "resolved_goal_id": null,
+    "stage_id": null,
+    "resolved_stage_id": null,
+    "edit_history": [],
+    "preferredVariant": ""
+  },
+  {
+    "task_id": "b17d1f0825c6e93a0d7c3e9aa551",
+    "plan_id": null,
+    "workspace_id": "ppr-demo",
+    "repo_id": 2,
+    "title": "Idea — agent-to-agent messaging through the daemon — sessions are already wrapped, an interface is all that is missing",
+    "body": "KIND: todo, no plan. SCOPE: Idea — what this standalone task covers, in one paragraph that reads as prose in the opened card. MAY TOUCH: web/views/workTasks.js, web/style.css (the named block). MUST NOT TOUCH: src/**, web/m/**. ACCEPTANCE: the board draws it as a one-line row; the card opens in place. EVIDENCE: a screenshot of the board.",
+    "status": "pending",
+    "priority": 0,
+    "ordinal": null,
+    "author_id": "claude",
+    "created_at": "2026-08-27T22:14:00Z",
+    "updated_at": "2026-08-27T22:14:00Z",
+    "closed_at": null,
+    "close_note": null,
+    "last_attestation": null,
+    "closed_by_session_id": null,
+    "self_closed": false,
+    "links": [],
+    "goal_id": null,
+    "resolved_goal_id": null,
+    "stage_id": null,
+    "resolved_stage_id": null,
+    "edit_history": [],
+    "preferredVariant": ""
+  },
+  {
+    "task_id": "b18d1f0825c6e93a0d7c3e9aa551",
+    "plan_id": null,
+    "workspace_id": "ppr-demo",
+    "repo_id": 2,
+    "title": "Investigate — does the graph's call-edge resolution stop at repo boundaries, and is that disclosed or silent?",
+    "body": "KIND: todo, no plan. SCOPE: Investigate — what this standalone task covers, in one paragraph that reads as prose in the opened card. MAY TOUCH: web/views/workTasks.js, web/style.css (the named block). MUST NOT TOUCH: src/**, web/m/**. ACCEPTANCE: the board draws it as a one-line row; the card opens in place. EVIDENCE: a screenshot of the board.",
+    "status": "pending",
+    "priority": 0,
+    "ordinal": null,
+    "author_id": "claude",
+    "created_at": "2026-08-25T16:26:00Z",
+    "updated_at": "2026-08-25T16:26:00Z",
+    "closed_at": null,
+    "close_note": null,
+    "last_attestation": null,
+    "closed_by_session_id": null,
+    "self_closed": false,
+    "links": [],
+    "goal_id": null,
+    "resolved_goal_id": null,
+    "stage_id": null,
+    "resolved_stage_id": null,
+    "edit_history": [],
+    "preferredVariant": ""
+  },
+  {
+    "task_id": "b19d1f0825c6e93a0d7c3e9aa551",
+    "plan_id": null,
+    "workspace_id": "ppr-demo",
+    "repo_id": 2,
+    "title": "DEFERRED (named trigger) — mirror work items to an issue tracker, one-way",
+    "body": "KIND: todo, no plan. SCOPE: DEFERRED (named trigger) — what this standalone task covers, in one paragraph that reads as prose in the opened card. MAY TOUCH: web/views/workTasks.js, web/style.css (the named block). MUST NOT TOUCH: src/**, web/m/**. ACCEPTANCE: the board draws it as a one-line row; the card opens in place. EVIDENCE: a screenshot of the board.",
+    "status": "pending",
+    "priority": 0,
+    "ordinal": null,
+    "author_id": "claude",
+    "created_at": "2026-08-24T13:28:00Z",
+    "updated_at": "2026-08-24T13:28:00Z",
+    "closed_at": null,
+    "close_note": null,
+    "last_attestation": null,
+    "closed_by_session_id": null,
+    "self_closed": false,
+    "links": [],
+    "goal_id": null,
+    "resolved_goal_id": null,
+    "stage_id": null,
+    "resolved_stage_id": null,
+    "edit_history": [],
+    "preferredVariant": ""
+  },
+  {
+    "task_id": "b1ad1f0825c6e93a0d7c3e9aa551",
+    "plan_id": null,
+    "workspace_id": "ppr-demo",
+    "repo_id": 2,
+    "title": "Markdown rendering theme pass — coffee-accent headers, blue italics, orange bold and lists — later, a pluggable theme file, so that the one-line row on the Tasks board is cut with an ellipsis at every window size while the opened card shows the whole sentence under \"Title in full\", and neither the note headline nor the counters nor the time are ever pushed out of the row by a title of this length",
+    "body": "KIND: todo, no plan. SCOPE: Markdown rendering theme pass — what this standalone task covers, in one paragraph that reads as prose in the opened card. MAY TOUCH: web/views/workTasks.js, web/style.css (the named block). MUST NOT TOUCH: src/**, web/m/**. ACCEPTANCE: the board draws it as a one-line row; the card opens in place. EVIDENCE: a screenshot of the board.",
+    "status": "pending",
+    "priority": 0,
+    "ordinal": null,
+    "author_id": "claude",
+    "created_at": "2026-08-18T20:05:00Z",
+    "updated_at": "2026-08-18T20:05:00Z",
+    "closed_at": null,
+    "close_note": null,
+    "last_attestation": null,
+    "closed_by_session_id": null,
+    "self_closed": false,
+    "links": [],
+    "goal_id": null,
+    "resolved_goal_id": null,
+    "stage_id": null,
+    "resolved_stage_id": null,
+    "edit_history": [],
+    "preferredVariant": ""
+  },
+  {
+    "task_id": "b1bd1f0825c6e93a0d7c3e9aa551",
+    "plan_id": null,
+    "workspace_id": "ppr-demo",
+    "repo_id": 2,
+    "title": "Render wiki links as real clickable links in vault markdown",
+    "body": null,
+    "status": "pending",
+    "priority": 0,
+    "ordinal": null,
+    "author_id": "claude",
+    "created_at": "2026-08-18T20:05:00Z",
+    "updated_at": "2026-08-18T20:05:00Z",
+    "closed_at": null,
+    "close_note": null,
+    "last_attestation": null,
+    "closed_by_session_id": null,
+    "self_closed": false,
+    "links": [],
+    "goal_id": null,
+    "resolved_goal_id": null,
+    "stage_id": null,
+    "resolved_stage_id": null,
+    "edit_history": [],
+    "preferredVariant": ""
+  },
+  {
+    "task_id": "b1cd1f0825c6e93a0d7c3e9aa551",
+    "plan_id": null,
+    "workspace_id": "ppr-demo",
+    "repo_id": 2,
+    "title": "WEB-LANE ruling — decide whether a web-only change may merge on the web suite alone, so that the one-line row on the Tasks board is cut with an ellipsis at every window size while the opened card shows the whole sentence under \"Title in full\", and neither the note headline nor the counters nor the time are ever pushed out of the row by a title of this length",
+    "body": "KIND: todo, no plan. SCOPE: WEB-LANE ruling — what this standalone task covers, in one paragraph that reads as prose in the opened card. MAY TOUCH: web/views/workTasks.js, web/style.css (the named block). MUST NOT TOUCH: src/**, web/m/**. ACCEPTANCE: the board draws it as a one-line row; the card opens in place. EVIDENCE: a screenshot of the board.",
+    "status": "done",
+    "priority": 1,
+    "ordinal": null,
+    "author_id": "claude",
+    "created_at": "2026-10-01T08:00:00Z",
+    "updated_at": "2026-10-06T09:30:00Z",
+    "closed_at": "2026-10-06T09:30:00Z",
+    "close_note": "DONE — ruled: a web-only change merges on a green web job. Recorded as a decision.",
+    "last_attestation": null,
+    "closed_by_session_id": null,
+    "self_closed": false,
+    "links": [
+      {
+        "owner_kind": "task",
+        "owner_id": "b1cd1f0825c6e93a0d7c3e9aa551",
+        "target_kind": "task",
+        "target_id": "b05d1f0825c6e93a0d7c3e9aa551",
+        "relation": "blocks",
+        "target_label": "GATE-GAP"
+      }
+    ],
+    "goal_id": null,
+    "resolved_goal_id": null,
+    "stage_id": null,
+    "resolved_stage_id": null,
+    "edit_history": [
+      {
+        "kind": "note",
+        "field": "note",
+        "old_value": "",
+        "edited_by": "operator",
+        "edited_at": "2026-10-01T08:00:00Z",
+        "preview": "status note 1",
+        "reason": null
+      },
+      {
+        "kind": "note",
+        "field": "note",
+        "old_value": "",
+        "edited_by": "operator",
+        "edited_at": "2026-10-06T09:30:00Z",
+        "preview": "DONE — ruled: a web-only change merges on a green web job. Recorded as a decisio",
+        "reason": null
+      }
+    ],
+    "preferredVariant": ""
+  },
+  {
+    "task_id": "b1dd1f0825c6e93a0d7c3e9aa551",
+    "plan_id": null,
+    "workspace_id": "ppr-demo",
+    "repo_id": 2,
+    "title": "SESSION-POPOUT-LOADING-RACE — a session opened in a new window can stay on the Loading card for ever, so that the one-line row on the Tasks board is cut with an ellipsis at every window size while the opened card shows the whole sentence under \"Title in full\", and neither the note headline nor the counters nor the time are ever pushed out of the row by a title of this length",
+    "body": "KIND: todo, no plan. SCOPE: SESSION-POPOUT-LOADING-RACE — what this standalone task covers, in one paragraph that reads as prose in the opened card. MAY TOUCH: web/views/workTasks.js, web/style.css (the named block). MUST NOT TOUCH: src/**, web/m/**. ACCEPTANCE: the board draws it as a one-line row; the card opens in place. EVIDENCE: a screenshot of the board.",
+    "status": "done",
+    "priority": 0,
+    "ordinal": null,
+    "author_id": "claude",
+    "created_at": "2026-10-02T10:00:00Z",
+    "updated_at": "2026-10-04T18:35:00Z",
+    "closed_at": "2026-10-04T18:35:00Z",
+    "close_note": "MERGED AND VERIFIED — full gate green, test cases: 3390 | 3390 passed | 0 failed.",
+    "last_attestation": null,
+    "closed_by_session_id": null,
+    "self_closed": false,
+    "links": [],
+    "goal_id": null,
+    "resolved_goal_id": null,
+    "stage_id": null,
+    "resolved_stage_id": null,
+    "edit_history": [
+      {
+        "kind": "note",
+        "field": "note",
+        "old_value": "",
+        "edited_by": "operator",
+        "edited_at": "2026-10-02T10:00:00Z",
+        "preview": "status note 1",
+        "reason": null
+      },
+      {
+        "kind": "note",
+        "field": "note",
+        "old_value": "",
+        "edited_by": "operator",
+        "edited_at": "2026-10-02T14:21:09.231Z",
+        "preview": "status note 2",
+        "reason": null
+      },
+      {
+        "kind": "note",
+        "field": "note",
+        "old_value": "",
+        "edited_by": "operator",
+        "edited_at": "2026-10-02T18:42:18.462Z",
+        "preview": "status note 3",
+        "reason": null
+      },
+      {
+        "kind": "note",
+        "field": "note",
+        "old_value": "",
+        "edited_by": "operator",
+        "edited_at": "2026-10-02T23:03:27.692Z",
+        "preview": "status note 4",
+        "reason": null
+      },
+      {
+        "kind": "note",
+        "field": "note",
+        "old_value": "",
+        "edited_by": "operator",
+        "edited_at": "2026-10-03T03:24:36.923Z",
+        "preview": "status note 5",
+        "reason": null
+      },
+      {
+        "kind": "note",
+        "field": "note",
+        "old_value": "",
+        "edited_by": "operator",
+        "edited_at": "2026-10-03T07:45:46.154Z",
+        "preview": "status note 6",
+        "reason": null
+      },
+      {
+        "kind": "note",
+        "field": "note",
+        "old_value": "",
+        "edited_by": "operator",
+        "edited_at": "2026-10-03T12:06:55.385Z",
+        "preview": "status note 7",
+        "reason": null
+      },
+      {
+        "kind": "note",
+        "field": "note",
+        "old_value": "",
+        "edited_by": "operator",
+        "edited_at": "2026-10-03T16:28:04.615Z",
+        "preview": "status note 8",
+        "reason": null
+      },
+      {
+        "kind": "note",
+        "field": "note",
+        "old_value": "",
+        "edited_by": "operator",
+        "edited_at": "2026-10-03T20:49:13.846Z",
+        "preview": "status note 9",
+        "reason": null
+      },
+      {
+        "kind": "note",
+        "field": "note",
+        "old_value": "",
+        "edited_by": "operator",
+        "edited_at": "2026-10-04T01:10:23.077Z",
+        "preview": "status note 10",
+        "reason": null
+      },
+      {
+        "kind": "note",
+        "field": "note",
+        "old_value": "",
+        "edited_by": "operator",
+        "edited_at": "2026-10-04T05:31:32.308Z",
+        "preview": "status note 11",
+        "reason": null
+      },
+      {
+        "kind": "note",
+        "field": "note",
+        "old_value": "",
+        "edited_by": "operator",
+        "edited_at": "2026-10-04T09:52:41.538Z",
+        "preview": "status note 12",
+        "reason": null
+      },
+      {
+        "kind": "note",
+        "field": "note",
+        "old_value": "",
+        "edited_by": "operator",
+        "edited_at": "2026-10-04T14:13:50.769Z",
+        "preview": "status note 13",
+        "reason": null
+      },
+      {
+        "kind": "note",
+        "field": "note",
+        "old_value": "",
+        "edited_by": "operator",
+        "edited_at": "2026-10-04T18:35:00Z",
+        "preview": "MERGED AND VERIFIED — full gate green, test cases: 3390 | 3390 passed | 0 failed",
+        "reason": null
+      },
+      {
+        "kind": "edit",
+        "field": "attestation",
+        "old_value": "",
+        "edited_by": "operator",
+        "edited_at": "2026-10-02T10:10:00Z",
+        "preview": "[build bj_b1dc0ffee00] test red",
+        "reason": "[build bj_b1dc0ffee00] test red"
+      },
+      {
+        "kind": "edit",
+        "field": "attestation",
+        "old_value": "",
+        "edited_by": "operator",
+        "edited_at": "2026-10-02T10:20:00Z",
+        "preview": "[build bj_b1dc0ffee01] test green",
+        "reason": "[build bj_b1dc0ffee01] test green"
+      }
+    ],
+    "preferredVariant": ""
+  },
+  {
+    "task_id": "b1ed1f0825c6e93a0d7c3e9aa551",
+    "plan_id": null,
+    "workspace_id": "ppr-demo",
+    "repo_id": 2,
+    "title": "Research — a channels interface for sending tasks straight into a running harness",
+    "body": "KIND: todo, no plan. SCOPE: Research — what this standalone task covers, in one paragraph that reads as prose in the opened card. MAY TOUCH: web/views/workTasks.js, web/style.css (the named block). MUST NOT TOUCH: src/**, web/m/**. ACCEPTANCE: the board draws it as a one-line row; the card opens in place. EVIDENCE: a screenshot of the board.",
+    "status": "deferred",
+    "priority": 0,
+    "ordinal": null,
+    "author_id": "claude",
+    "created_at": "2026-08-18T20:05:00Z",
+    "updated_at": "2026-09-01T10:00:00Z",
+    "closed_at": "2026-09-01T10:00:00Z",
+    "close_note": "Parked: no such interface is public yet; un-park when it ships.",
+    "last_attestation": null,
+    "closed_by_session_id": null,
+    "self_closed": false,
+    "links": [],
+    "goal_id": null,
+    "resolved_goal_id": null,
+    "stage_id": null,
+    "resolved_stage_id": null,
+    "edit_history": [
+      {
+        "kind": "note",
+        "field": "note",
+        "old_value": "",
+        "edited_by": "operator",
+        "edited_at": "2026-09-01T10:00:00Z",
+        "preview": "Parked: no such interface is public yet; un-park when it ships.",
+        "reason": null
+      }
+    ],
+    "preferredVariant": ""
+  }
+]

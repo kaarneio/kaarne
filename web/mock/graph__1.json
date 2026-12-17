@@ -1,0 +1,34 @@
+{
+  "nodes": [
+    { "id": 1, "path": "src/main.cpp", "symbolCount": 3, "inDegree": 0, "outDegree": 2 },
+    { "id": 2, "path": "src/crawl/Scheduler.hpp", "symbolCount": 6, "inDegree": 1, "outDegree": 0 },
+    { "id": 3, "path": "src/crawl/Scheduler.cpp", "symbolCount": 9, "inDegree": 1, "outDegree": 4 },
+    { "id": 4, "path": "src/crawl/Fetcher.hpp", "symbolCount": 4, "inDegree": 2, "outDegree": 0 },
+    { "id": 5, "path": "src/crawl/Fetcher.cpp", "symbolCount": 7, "inDegree": 2, "outDegree": 3 },
+    { "id": 6, "path": "src/crawl/UrlFrontier.hpp", "symbolCount": 3, "inDegree": 1, "outDegree": 0 },
+    { "id": 7, "path": "src/crawl/UrlFrontier.cpp", "symbolCount": 5, "inDegree": 1, "outDegree": 1 },
+    { "id": 8, "path": "src/crawl/robots/RobotsCache.cpp", "symbolCount": 4, "inDegree": 0, "outDegree": 2 },
+    { "id": 9, "path": "src/net/HttpClient.hpp", "symbolCount": 2, "inDegree": 3, "outDegree": 0 },
+    { "id": 10, "path": "src/net/HttpClient.cpp", "symbolCount": 6, "inDegree": 2, "outDegree": 1 },
+    { "id": 11, "path": "src/store/PageStore.cpp", "symbolCount": 5, "inDegree": 0, "outDegree": 2 },
+    { "id": 12, "path": "src/util/Hash.hpp", "symbolCount": 2, "inDegree": 2, "outDegree": 0 }
+  ],
+  "edges": [
+    { "src": 1, "dst": 3, "kind": "calls", "weight": 1 },
+    { "src": 1, "dst": 5, "kind": "calls", "weight": 1 },
+    { "src": 3, "dst": 2, "kind": "includes", "weight": 1 },
+    { "src": 3, "dst": 5, "kind": "calls", "weight": 4 },
+    { "src": 3, "dst": 7, "kind": "calls", "weight": 2 },
+    { "src": 3, "dst": 4, "kind": "includes", "weight": 1 },
+    { "src": 5, "dst": 4, "kind": "includes", "weight": 1 },
+    { "src": 5, "dst": 10, "kind": "calls", "weight": 6 },
+    { "src": 5, "dst": 9, "kind": "includes", "weight": 1 },
+    { "src": 7, "dst": 6, "kind": "includes", "weight": 1 },
+    { "src": 8, "dst": 10, "kind": "calls", "weight": 3 },
+    { "src": 8, "dst": 9, "kind": "includes", "weight": 1 },
+    { "src": 10, "dst": 9, "kind": "includes", "weight": 1 },
+    { "src": 11, "dst": 12, "kind": "calls", "weight": 2 },
+    { "src": 11, "dst": 12, "kind": "includes", "weight": 1 }
+  ],
+  "truncated": false
+}

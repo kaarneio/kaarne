@@ -1,0 +1,9 @@
+{
+  "nodes": [
+    { "id": 21, "path": "src/kaarne/Storage/WorkStore.cpp", "symbolCount": 4, "inDegree": 0, "outDegree": 0 },
+    { "id": 22, "path": "src/kaarne/Storage/WorkStore.hpp", "symbolCount": 2, "inDegree": 0, "outDegree": 0 },
+    { "id": 23, "path": "src/kaarne/Storage/Provenance.cpp", "symbolCount": 3, "inDegree": 0, "outDegree": 0 }
+  ],
+  "edges": [],
+  "truncated": false
+}

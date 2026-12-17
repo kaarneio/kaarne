@@ -1,0 +1,17 @@
+{
+  "turns": [
+    {
+      "index": 0,
+      "label": "Track down the ledger regeneration bug",
+      "toolCalls": 10,
+      "groups": [
+        { "tool": "Read", "calls": 4, "files": ["src/kaarne/Mcp/WorkStore.cpp"] },
+        { "tool": "Grep", "calls": 2, "files": [] },
+        { "tool": "Edit", "calls": 3, "files": ["src/kaarne/Mcp/WorkStore.cpp"] },
+        { "tool": "Bash", "calls": 1, "files": [] }
+      ],
+      "questions": []
+    }
+  ],
+  "counts": { "turns": 6, "toolCalls": 18, "filesTouched": 4 }
+}

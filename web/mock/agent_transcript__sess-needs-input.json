@@ -1,0 +1,4 @@
+[
+  { "eventId": 1, "body": "{\"type\":\"assistant\",\"message\":{\"role\":\"assistant\",\"content\":[{\"type\":\"text\",\"text\":\"The ledger's `open_question_count` looked right at a glance, but I want to confirm it against a plan with more than one open question before calling this done.\\n\"}]},\"session_id\":\"sess-needs-input\"}\n" },
+  { "eventId": 2, "body": "{\"type\":\"result\",\"subtype\":\"success\",\"is_error\":false,\"duration_ms\":1200,\"num_turns\":1,\"session_id\":\"sess-needs-input\",\"result\":\"Checked against p-27b — counts line up. Anything else you'd like tightened up here, or should I move on to the next task?\"}\n" }
+]

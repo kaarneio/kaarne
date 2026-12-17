@@ -1,0 +1,128 @@
+{
+  "E11": {
+    "body": {
+      "error": {
+        "code": "bad_request",
+        "message": "Pass `plan` (a plan id) or `workspace` (a workspace slug)."
+      }
+    },
+    "status": 400
+  },
+  "E12": {
+    "body": {
+      "error": {
+        "code": "not_found",
+        "message": "No such plan."
+      }
+    },
+    "status": 404
+  },
+  "E13": {
+    "body": {
+      "error": {
+        "code": "not_found",
+        "message": "No such plan."
+      }
+    },
+    "status": 404
+  },
+  "E14": {
+    "body": {
+      "error": {
+        "code": "not_found",
+        "message": "No such workspace."
+      }
+    },
+    "status": 404
+  },
+  "E15": {
+    "body": {
+      "error": {
+        "code": "bad_request",
+        "message": "`workspace` is not the plan's workspace."
+      }
+    },
+    "status": 400
+  },
+  "E16": {
+    "body": {
+      "error": {
+        "code": "forbidden",
+        "message": "Contributor access (or higher) in this workspace required to pose a question."
+      }
+    },
+    "status": 403
+  },
+  "E17": {
+    "body": {
+      "error": {
+        "code": "bad_request",
+        "message": "`attachments` must be an array of at most 6 items, each {mediaType, data (base64), name?}"
+      }
+    },
+    "status": 400
+  },
+  "E19": {
+    "body": {
+      "error": {
+        "code": "bad_request",
+        "message": "An attachment by `path` is not accepted over HTTP; send mediaType and base64 data."
+      }
+    },
+    "status": 400
+  },
+  "E2": {
+    "body": {
+      "error": {
+        "code": "device_scope",
+        "message": "This route is not available to a paired device."
+      }
+    },
+    "status": 403
+  },
+  "E3": {
+    "body": {
+      "error": {
+        "code": "forbidden",
+        "message": "Contributor access (or higher) required."
+      }
+    },
+    "status": 403
+  },
+  "E5": {
+    "body": {
+      "error": {
+        "code": "bad_title",
+        "message": "A question needs a title (a non-empty string)."
+      }
+    },
+    "status": 400
+  },
+  "E7": {
+    "body": {
+      "error": {
+        "code": "bad_options",
+        "message": "Each option needs a label (a non-empty string); body is a string, recommended a boolean."
+      }
+    },
+    "status": 400
+  },
+  "E8": {
+    "body": {
+      "error": {
+        "code": "bad_priority",
+        "message": "priority is 0-3."
+      }
+    },
+    "status": 400
+  },
+  "E9": {
+    "body": {
+      "error": {
+        "code": "bad_tier",
+        "message": "`tier` is the integer 1, 2 or 3."
+      }
+    },
+    "status": 400
+  }
+}

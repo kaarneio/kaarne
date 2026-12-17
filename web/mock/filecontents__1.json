@@ -1,0 +1,81 @@
+{
+  "src/util/Hash.cpp": {
+    "blobId": "9f2c1ad3e7b4",
+    "byteLen": 812,
+    "language": "cpp",
+    "indexedAt": "2026-08-06 21:24:19",
+    "content": "#include \"util/Hash.hpp\"\n\n#include <array>\n#include <cstdint>\n\nnamespace crawler::util {\n\nnamespace {\nconstexpr std::array<std::uint64_t, 4> kSeed = { 0x9e3779b97f4a7c15ULL, 0xbf58476d1ce4e5b9ULL,\n                                                   0x94d049bb133111ebULL, 0x2545f4914f6cdd1dULL };\n}\n\nstd::uint64_t fnv1a64(std::string_view data) {\n    std::uint64_t hash = 1469598103934665603ULL;\n    for (unsigned char c : data) {\n        hash ^= c;\n        hash *= 1099511628211ULL;\n    }\n    return hash;\n}\n\nstd::uint64_t splitmix64(std::uint64_t x) {\n    x += kSeed[0];\n    x = (x ^ (x >> 30)) * kSeed[1];\n    x = (x ^ (x >> 27)) * kSeed[2];\n    return x ^ (x >> 31);\n}\n\n}  // namespace crawler::util\n",
+      "history": [
+      { "blobId": "9f2c1ad3e7b4", "byteLen": 812, "observedAt": "2026-08-06 21:24:19", "source": "history" },
+      {
+        "blobId": "1a44c2f09b31",
+        "byteLen": 611,
+        "observedAt": "2026-08-04 10:02:11",
+        "source": "derived",
+        "content": "#include \"util/Hash.hpp\"\n\nnamespace crawler::util {\n\nstd::uint64_t fnv1a64(std::string_view data) {\n    std::uint64_t hash = 1469598103934665603ULL;\n    for (unsigned char c : data) {\n        hash ^= c;\n        hash *= 1099511628211ULL;\n    }\n    return hash;\n}\n\n}  // namespace crawler::util\n"
+      },
+      {
+        "blobId": "77bd0e5a2c90",
+        "byteLen": 388,
+        "observedAt": "2026-07-29 15:41:02",
+        "source": "derived",
+        "content": "namespace crawler::util {\n\nstd::uint64_t fnv1a64(std::string_view data) {\n    std::uint64_t hash = 1469598103934665603ULL;\n    for (unsigned char c : data) hash = (hash ^ c) * 1099511628211ULL;\n    return hash;\n}\n\n}  // namespace crawler::util\n"
+      }
+    ]
+  },
+  "src/util/Hash.hpp": {
+    "blobId": "3e6a9c0d1288",
+    "byteLen": 341,
+    "language": "cpp",
+    "indexedAt": "2026-08-06 21:24:19",
+    "content": "#pragma once\n\n#include <cstdint>\n#include <string_view>\n\nnamespace crawler::util {\n\nstd::uint64_t fnv1a64(std::string_view data);\nstd::uint64_t splitmix64(std::uint64_t x);\n\n}  // namespace crawler::util\n",
+    "history": [
+      { "blobId": "3e6a9c0d1288", "byteLen": 341, "observedAt": "2026-08-06 21:24:19", "source": "history" }
+    ]
+  },
+  "src/store/BlobWriter.cpp": {
+    "blobId": "60d4f1b8a5ee",
+    "byteLen": 1204,
+    "language": "cpp",
+    "indexedAt": "2026-08-05 09:11:57",
+    "content": "#include \"store/BlobWriter.hpp\"\n\n#include \"util/Hash.hpp\"\n\n#include <filesystem>\n#include <fstream>\n\nnamespace crawler::store {\n\nBlobWriter::BlobWriter(std::filesystem::path root) : root_(std::move(root)) {\n    std::filesystem::create_directories(root_);\n}\n\nstd::string BlobWriter::write(std::string_view content) {\n    const auto digest = util::fnv1a64(content);\n    const auto id = std::to_string(digest);\n    const auto path = root_ / id;\n    if (!std::filesystem::exists(path)) {\n        std::ofstream out(path, std::ios::binary);\n        out.write(content.data(), static_cast<std::streamsize>(content.size()));\n    }\n    return id;\n}\n\n}  // namespace crawler::store\n",
+    "history": [
+      { "blobId": "60d4f1b8a5ee", "byteLen": 1204, "observedAt": "2026-08-05 09:11:57", "source": "history" },
+      {
+        "blobId": "cc218e4409aa",
+        "byteLen": 1032,
+        "observedAt": "2026-07-30 08:03:44",
+        "source": "derived",
+        "content": "#include \"store/BlobWriter.hpp\"\n\n#include <filesystem>\n#include <fstream>\n\nnamespace crawler::store {\n\nBlobWriter::BlobWriter(std::filesystem::path root) : root_(std::move(root)) {\n    std::filesystem::create_directories(root_);\n}\n\nstd::string BlobWriter::write(std::string_view content) {\n    const auto id = std::to_string(content.size());\n    const auto path = root_ / id;\n    std::ofstream out(path, std::ios::binary);\n    out.write(content.data(), static_cast<std::streamsize>(content.size()));\n    return id;\n}\n\n}  // namespace crawler::store\n"
+      }
+    ]
+  },
+  "src/crawl/Scheduler.hpp": {
+    "blobId": "d8a02f61bc37",
+    "byteLen": 498,
+    "language": "cpp",
+    "indexedAt": "2026-08-06 21:24:19",
+    "content": "#pragma once\n\n#include \"crawl/UrlFrontier.hpp\"\n\n#include <memory>\n\nnamespace crawler::crawl {\n\nclass Scheduler {\npublic:\n    explicit Scheduler(std::shared_ptr<UrlFrontier> frontier);\n\n    void run();\n    void stop();\n\nprivate:\n    std::shared_ptr<UrlFrontier> frontier_;\n    bool running_ = false;\n};\n\n}  // namespace crawler::crawl\n",
+    "history": [
+      { "blobId": "d8a02f61bc37", "byteLen": 498, "observedAt": "2026-08-06 21:24:19", "source": "history" }
+    ]
+  },
+  "CMakeLists.txt": {
+    "blobId": "0b7e5d92aa41",
+    "byteLen": 256,
+    "language": null,
+    "indexedAt": "2026-08-06 21:24:19",
+    "content": "cmake_minimum_required(VERSION 3.24)\nproject(crawler CXX)\n\nset(CMAKE_CXX_STANDARD 20)\nset(CMAKE_CXX_STANDARD_REQUIRED ON)\n\nadd_subdirectory(src)\nadd_subdirectory(tests)\n",
+    "history": [
+      { "blobId": "0b7e5d92aa41", "byteLen": 256, "observedAt": "2026-08-06 21:24:19", "source": "history" }
+    ]
+  },
+  "docs/status.html": {
+    "blobId": "5c1d7e90b3a2",
+    "byteLen": 146,
+    "language": "html",
+    "indexedAt": "2026-08-06 21:24:19",
+    "content": "<!doctype html><html><head><title>Crawler status</title></head><body><h1 id=\"status-h\">Crawler status</h1><p>All queues drained.</p></body></html>",
+    "history": [ { "blobId": "5c1d7e90b3a2", "byteLen": 146, "observedAt": "2026-08-06 21:24:19", "source": "history" } ]
+  }
+}

@@ -1,0 +1,10 @@
+[
+  {
+    "id": "m_bd2a",
+    "text": "Plan 79 is merged at 5622d9b. The daemon still runs 22ac32c — redeploy when you are ready.",
+    "direction": "agent_to_user",
+    "priority": 1,
+    "createdAt": "2026-10-04T14:16:00Z",
+    "readAt": null
+  }
+]

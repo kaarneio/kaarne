@@ -1,0 +1,11 @@
+{
+  "slug": "game-projects",
+  "label": "Game Projects",
+  "repos": { "count": 2, "local": 1, "vault": 1 },
+  "files": 1110,
+  "symbols": 9842,
+  "plans": { "active": 4, "draft": 2, "done": 11 },
+  "tasks": { "open": 17, "blocked": 2 },
+  "sessions": { "running": 3, "needsInput": 1 },
+  "memories": { "count": 58 }
+}

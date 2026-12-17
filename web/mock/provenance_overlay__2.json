@@ -1,0 +1,224 @@
+{
+  "repo": 2,
+  "prefix": "",
+  "headSha": "ab7be6f2c1d3e5f708192a3b4c5d6e7f80910111",
+  "files": {
+    "src/kaarne/Storage/WorkStore.cpp": {
+      "commits": 14,
+      "tasks": 12,
+      "plans": 5,
+      "rulings": 3,
+      "lastRef": {
+        "kind": "task",
+        "id": "b6c3f76d",
+        "title": "T9 - work-overlay per path",
+        "sha": "266f4e76a1c0b9d8e7f6a5b4c3d2e1f009182736",
+        "date": "2026-10-12"
+      },
+      "links": 3,
+      "stale": false
+    },
+    "src/kaarne/Storage/WorkStore.hpp": {
+      "commits": 6,
+      "tasks": 4,
+      "plans": 3,
+      "rulings": 1,
+      "lastRef": {
+        "kind": "plan",
+        "id": "75",
+        "title": "75 - Wiki backlinks",
+        "sha": "8f4d730f5d2a9c1e3b7a6d4f2e0c8b1a99887766",
+        "date": "2026-09-02"
+      },
+      "links": 2,
+      "stale": false
+    },
+    "src/kaarne/Storage/Provenance.cpp": {
+      "commits": 9,
+      "tasks": 7,
+      "plans": 2,
+      "rulings": 2,
+      "lastRef": {
+        "kind": "task",
+        "id": "b6c3f76d",
+        "title": "T9 - work-overlay per path",
+        "sha": "266f4e76a1c0b9d8e7f6a5b4c3d2e1f009182736",
+        "date": "2026-10-12"
+      },
+      "links": 5,
+      "stale": true
+    },
+    "src/kaarne/Storage/Provenance.hpp": {
+      "commits": 3,
+      "tasks": 2,
+      "plans": 1,
+      "rulings": 0,
+      "lastRef": {
+        "kind": "task",
+        "id": "b6c3f76d",
+        "title": "T9 - work-overlay per path",
+        "sha": "266f4e76a1c0b9d8e7f6a5b4c3d2e1f009182736",
+        "date": "2026-10-12"
+      },
+      "links": 0,
+      "stale": false
+    },
+    "src/kaarne/Mcp/ApiRoutes.cpp": {
+      "commits": 31,
+      "tasks": 22,
+      "plans": 8,
+      "rulings": 4,
+      "lastRef": {
+        "kind": "task",
+        "id": "74823619",
+        "title": "T13 - changed and impacted symbols",
+        "sha": "ab7be6f2c1d3e5f708192a3b4c5d6e7f80910111",
+        "date": "2026-10-13"
+      },
+      "links": 1,
+      "stale": true
+    },
+    "web/views/wiki.js": {
+      "commits": 5,
+      "tasks": 4,
+      "plans": 2,
+      "rulings": 1,
+      "lastRef": {
+        "kind": "task",
+        "id": "39071b02",
+        "title": "T4 - the trail view",
+        "sha": "42e966c8954e48f5f0dced3312d1dd94be95009f",
+        "date": "2026-10-10"
+      },
+      "links": 0,
+      "stale": false
+    },
+    "web/views/trail.js": {
+      "commits": 4,
+      "tasks": 3,
+      "plans": 1,
+      "rulings": 1,
+      "lastRef": {
+        "kind": "task",
+        "id": "39071b02",
+        "title": "T4 - the trail view",
+        "sha": "a5f5a94d17b576eff3a580b6e558f0a75c2d4bce",
+        "date": "2026-10-11"
+      },
+      "links": 0,
+      "stale": false
+    }
+  },
+  "directories": {
+    "": {
+      "commits": 72,
+      "tasks": 55,
+      "plans": 14,
+      "rulings": 8,
+      "lastRef": {
+        "kind": "task",
+        "id": "b6c3f76d",
+        "title": "T9 - work-overlay per path",
+        "sha": "266f4e76a1c0b9d8e7f6a5b4c3d2e1f009182736",
+        "date": "2026-10-12"
+      },
+      "files": 7,
+      "staleFiles": 2
+    },
+    "src/kaarne/Storage": {
+      "commits": 32,
+      "tasks": 25,
+      "plans": 9,
+      "rulings": 6,
+      "lastRef": {
+        "kind": "task",
+        "id": "b6c3f76d",
+        "title": "T9 - work-overlay per path",
+        "sha": "266f4e76a1c0b9d8e7f6a5b4c3d2e1f009182736",
+        "date": "2026-10-12"
+      },
+      "files": 4,
+      "staleFiles": 1
+    },
+    "src/kaarne/Mcp": {
+      "commits": 31,
+      "tasks": 22,
+      "plans": 8,
+      "rulings": 4,
+      "lastRef": {
+        "kind": "task",
+        "id": "74823619",
+        "title": "T13 - changed and impacted symbols",
+        "sha": "ab7be6f2c1d3e5f708192a3b4c5d6e7f80910111",
+        "date": "2026-10-13"
+      },
+      "files": 1,
+      "staleFiles": 1
+    },
+    "web/views": {
+      "commits": 9,
+      "tasks": 7,
+      "plans": 3,
+      "rulings": 2,
+      "lastRef": {
+        "kind": "task",
+        "id": "39071b02",
+        "title": "T4 - the trail view",
+        "sha": "a5f5a94d17b576eff3a580b6e558f0a75c2d4bce",
+        "date": "2026-10-11"
+      },
+      "files": 2,
+      "staleFiles": 0
+    },
+    "src/kaarne": {
+      "commits": 63,
+      "tasks": 47,
+      "plans": 15,
+      "rulings": 9,
+      "lastRef": {
+        "kind": "task",
+        "id": "b6c3f76d",
+        "title": "T9 - work-overlay per path",
+        "sha": "266f4e76a1c0b9d8e7f6a5b4c3d2e1f009182736",
+        "date": "2026-10-12"
+      },
+      "files": 5,
+      "staleFiles": 2
+    },
+    "src": {
+      "commits": 63,
+      "tasks": 47,
+      "plans": 15,
+      "rulings": 9,
+      "lastRef": {
+        "kind": "task",
+        "id": "b6c3f76d",
+        "title": "T9 - work-overlay per path",
+        "sha": "266f4e76a1c0b9d8e7f6a5b4c3d2e1f009182736",
+        "date": "2026-10-12"
+      },
+      "files": 5,
+      "staleFiles": 2
+    },
+    "web": {
+      "commits": 9,
+      "tasks": 7,
+      "plans": 3,
+      "rulings": 2,
+      "lastRef": {
+        "kind": "task",
+        "id": "39071b02",
+        "title": "T4 - the trail view",
+        "sha": "a5f5a94d17b576eff3a580b6e558f0a75c2d4bce",
+        "date": "2026-10-11"
+      },
+      "files": 2,
+      "staleFiles": 0
+    }
+  },
+  "computedMs": 142.5,
+  "historyCached": true,
+  "historyCommits": 812,
+  "scanCapped": false,
+  "warnings": []
+}

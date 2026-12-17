@@ -1,0 +1,258 @@
+[
+  {
+    "question_id": "q-pld-pld-16-1",
+    "plan_id": "pld-16",
+    "workspace_id": "plans-demo",
+    "repo_id": null,
+    "title": "Open question 1 on GOALS-AS-VERSIONS — goals become release",
+    "body": "Mock question of the Plans ladder demo workspace.",
+    "options": [
+      {
+        "label": "Yes",
+        "body": "",
+        "recommended": true
+      },
+      {
+        "label": "No",
+        "body": "",
+        "recommended": false
+      }
+    ],
+    "anchor": null,
+    "status": "open",
+    "priority": 2,
+    "answer": null,
+    "chosen_option": null,
+    "answered_by": null,
+    "answered_at": null,
+    "ordinal": 1,
+    "author_id": "claude",
+    "created_at": "2026-10-11T09:00:00Z",
+    "updated_at": "2026-10-11T09:00:00Z",
+    "links": []
+  },
+  {
+    "question_id": "q-pld-pld-18-1",
+    "plan_id": "pld-18",
+    "workspace_id": "plans-demo",
+    "repo_id": null,
+    "title": "Open question 1 on 76 — Local Models for Good: Ollama and l",
+    "body": "Mock question of the Plans ladder demo workspace.",
+    "options": [
+      {
+        "label": "Yes",
+        "body": "",
+        "recommended": true
+      },
+      {
+        "label": "No",
+        "body": "",
+        "recommended": false
+      }
+    ],
+    "anchor": null,
+    "status": "open",
+    "priority": 2,
+    "answer": null,
+    "chosen_option": null,
+    "answered_by": null,
+    "answered_at": null,
+    "ordinal": 1,
+    "author_id": "claude",
+    "created_at": "2026-10-11T09:00:00Z",
+    "updated_at": "2026-10-11T09:00:00Z",
+    "links": []
+  },
+  {
+    "question_id": "q-pld-pld-18-2",
+    "plan_id": "pld-18",
+    "workspace_id": "plans-demo",
+    "repo_id": null,
+    "title": "Open question 2 on 76 — Local Models for Good: Ollama and l",
+    "body": "Mock question of the Plans ladder demo workspace.",
+    "options": [
+      {
+        "label": "Yes",
+        "body": "",
+        "recommended": true
+      },
+      {
+        "label": "No",
+        "body": "",
+        "recommended": false
+      }
+    ],
+    "anchor": null,
+    "status": "open",
+    "priority": 2,
+    "answer": null,
+    "chosen_option": null,
+    "answered_by": null,
+    "answered_at": null,
+    "ordinal": 2,
+    "author_id": "claude",
+    "created_at": "2026-10-11T09:00:00Z",
+    "updated_at": "2026-10-11T09:00:00Z",
+    "links": []
+  },
+  {
+    "question_id": "q-pld-pld-42-1",
+    "plan_id": "pld-42",
+    "workspace_id": "plans-demo",
+    "repo_id": null,
+    "title": "Open question 1 on 78 — The Provenance Map: code, decisions",
+    "body": "Mock question of the Plans ladder demo workspace.",
+    "options": [
+      {
+        "label": "Yes",
+        "body": "",
+        "recommended": true
+      },
+      {
+        "label": "No",
+        "body": "",
+        "recommended": false
+      }
+    ],
+    "anchor": null,
+    "status": "open",
+    "priority": 2,
+    "answer": null,
+    "chosen_option": null,
+    "answered_by": null,
+    "answered_at": null,
+    "ordinal": 1,
+    "author_id": "claude",
+    "created_at": "2026-10-11T09:00:00Z",
+    "updated_at": "2026-10-11T09:00:00Z",
+    "links": []
+  },
+  {
+    "question_id": "q-pld-pld-43-1",
+    "plan_id": "pld-43",
+    "workspace_id": "plans-demo",
+    "repo_id": null,
+    "title": "Open question 1 on 77 — Install Story: one package, run mod",
+    "body": "Mock question of the Plans ladder demo workspace.",
+    "options": [
+      {
+        "label": "Yes",
+        "body": "",
+        "recommended": true
+      },
+      {
+        "label": "No",
+        "body": "",
+        "recommended": false
+      }
+    ],
+    "anchor": null,
+    "status": "open",
+    "priority": 2,
+    "answer": null,
+    "chosen_option": null,
+    "answered_by": null,
+    "answered_at": null,
+    "ordinal": 1,
+    "author_id": "claude",
+    "created_at": "2026-10-07T09:00:00Z",
+    "updated_at": "2026-10-07T09:00:00Z",
+    "links": []
+  },
+  {
+    "question_id": "q-pld-pld-54-1",
+    "plan_id": "pld-54",
+    "workspace_id": "plans-demo",
+    "repo_id": null,
+    "title": "Open question 1 on 81 — The Mobile Channel: a minimal phone",
+    "body": "Mock question of the Plans ladder demo workspace.",
+    "options": [
+      {
+        "label": "Yes",
+        "body": "",
+        "recommended": true
+      },
+      {
+        "label": "No",
+        "body": "",
+        "recommended": false
+      }
+    ],
+    "anchor": null,
+    "status": "open",
+    "priority": 2,
+    "answer": null,
+    "chosen_option": null,
+    "answered_by": null,
+    "answered_at": null,
+    "ordinal": 1,
+    "author_id": "claude",
+    "created_at": "2026-10-10T09:00:00Z",
+    "updated_at": "2026-10-10T09:00:00Z",
+    "links": []
+  },
+  {
+    "question_id": "q-pld-pld-54-2",
+    "plan_id": "pld-54",
+    "workspace_id": "plans-demo",
+    "repo_id": null,
+    "title": "Open question 2 on 81 — The Mobile Channel: a minimal phone",
+    "body": "Mock question of the Plans ladder demo workspace.",
+    "options": [
+      {
+        "label": "Yes",
+        "body": "",
+        "recommended": true
+      },
+      {
+        "label": "No",
+        "body": "",
+        "recommended": false
+      }
+    ],
+    "anchor": null,
+    "status": "open",
+    "priority": 2,
+    "answer": null,
+    "chosen_option": null,
+    "answered_by": null,
+    "answered_at": null,
+    "ordinal": 2,
+    "author_id": "claude",
+    "created_at": "2026-10-10T09:00:00Z",
+    "updated_at": "2026-10-10T09:00:00Z",
+    "links": []
+  },
+  {
+    "question_id": "q-pld-pld-55-1",
+    "plan_id": "pld-55",
+    "workspace_id": "plans-demo",
+    "repo_id": null,
+    "title": "Open question 1 on 83 — The Whole Window in the Card and Pa",
+    "body": "Mock question of the Plans ladder demo workspace.",
+    "options": [
+      {
+        "label": "Yes",
+        "body": "",
+        "recommended": true
+      },
+      {
+        "label": "No",
+        "body": "",
+        "recommended": false
+      }
+    ],
+    "anchor": null,
+    "status": "open",
+    "priority": 2,
+    "answer": null,
+    "chosen_option": null,
+    "answered_by": null,
+    "answered_at": null,
+    "ordinal": 1,
+    "author_id": "claude",
+    "created_at": "2026-10-10T09:00:00Z",
+    "updated_at": "2026-10-10T09:00:00Z",
+    "links": []
+  }
+]

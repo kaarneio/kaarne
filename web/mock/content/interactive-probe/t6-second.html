@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Interactive probe: another page of the folder (T6)</title></head>
+<body>
+<h1>Another page of the same folder</h1>
+<script>
+  document.documentElement.style.background = 'rgb(30, 90, 200)';
+  try { parent.postMessage({ t6probe: 'second', origin: String(self.origin) }, '*'); } catch (e) { /* none */ }
+</script>
+</body>
+</html>

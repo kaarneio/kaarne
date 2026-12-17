@@ -1,0 +1,13 @@
+{
+  "body": {
+    "error": {
+      "code": "link_not_removable",
+      "message": "`blocks` link to task `af5349f9a95b86aca329dd98f15e859d` not removed: only a waits_on link can be removed (every other relation is append-only)"
+    }
+  },
+  "request": {
+    "method": "DELETE",
+    "path": "/api/work/tasks/db9b4dba337f6bbd753913bca8c2cba3/links/blocks/task/af5349f9a95b86aca329dd98f15e859d"
+  },
+  "status": 400
+}

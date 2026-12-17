@@ -1,0 +1,28 @@
+{
+  "turns": [
+    {
+      "index": 0,
+      "label": "Build the session board list view with origin grouping",
+      "toolCalls": 6,
+      "groups": [
+        { "tool": "Read", "calls": 3, "files": ["web/views/orchestratorBoard.js", "web/dom.js", "web/api.js"] },
+        { "tool": "Edit", "calls": 2, "files": ["web/views/orchestratorBoard.js"] },
+        { "tool": "Bash", "calls": 1, "files": [] }
+      ],
+      "questions": []
+    },
+    {
+      "index": 1,
+      "label": "Wire up the composer form for launching new sessions",
+      "toolCalls": 9,
+      "groups": [
+        { "tool": "Read", "calls": 2, "files": ["web/views/launchSession.js"] },
+        { "tool": "Edit", "calls": 4, "files": ["web/views/launchSession.js", "web/style.css"] },
+        { "tool": "Task", "calls": 1, "files": [] },
+        { "tool": "Bash", "calls": 2, "files": [] }
+      ],
+      "questions": []
+    }
+  ],
+  "counts": { "turns": 9, "toolCalls": 34, "filesTouched": 5 }
+}

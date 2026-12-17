@@ -1,0 +1,27 @@
+{
+  "turns": [
+    {
+      "index": 0,
+      "label": "Sketch the work surface follow-up plan",
+      "toolCalls": 4,
+      "groups": [
+        { "tool": "Read", "calls": 3, "files": ["web/views/workPlans.js"] },
+        { "tool": "Grep", "calls": 1, "files": [] }
+      ],
+      "questions": []
+    },
+    {
+      "index": 1,
+      "label": "Decide default view before the graph/list toggle ships",
+      "toolCalls": 8,
+      "groups": [
+        { "tool": "Edit", "calls": 3, "files": ["web/views/orchestratorBar.js"] },
+        { "tool": "Bash", "calls": 5, "files": [] }
+      ],
+      "questions": [
+        { "id": "q-504", "title": "Keep the old bottom-bar grouping while the graph view ships, or cut over immediately?", "status": "open" }
+      ]
+    }
+  ],
+  "counts": { "turns": 5, "toolCalls": 12, "filesTouched": 3 }
+}

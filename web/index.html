@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Strict CSP is satisfiable because the dashboard has zero third-party
+       scripts and no inline script/style. When kaarned
+       serves this, the same policy goes on the static mount as a real header. -->
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; img-src 'self' data: blob:; frame-src 'self' blob:; media-src blob:; object-src 'none'; style-src 'self'; script-src 'self'">
+  <title>kaarne</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <div id="app"></div>
+  <noscript><p class="noscript">The kaarne dashboard requires JavaScript.</p></noscript>
+</body>
+</html>

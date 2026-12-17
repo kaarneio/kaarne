@@ -1,0 +1,198 @@
+[
+  {
+    "plan_id": "p-27a",
+    "workspace_id": "tooling",
+    "repo_id": 2,
+    "title": "Work tracking implementation (backend)",
+    "summary": "Schema v18 (plan, task, work_link), WorkStore, the work tool as ToolActions, search scope \"work\", digest/recall wiring, backfill and the generated ledger. Doc 27's backend half.",
+    "status": "active",
+    "superseded_by": null,
+    "doc_path": "kaarne/Plans/Active/27a - Work Tracking Implementation.md",
+    "author_id": "claude",
+    "created_at": "2026-08-12T10:05:00Z",
+    "updated_at": "2026-08-12T11:30:00Z",
+    "task_counts": {
+      "total": 6,
+      "done": 0,
+      "cancelled": 0
+    },
+    "links": [
+      {
+        "owner_kind": "plan",
+        "owner_id": "p-27a",
+        "target_kind": "memory",
+        "target_id": "457bc4e5",
+        "relation": "motivated_by",
+        "target_label": "Ruling: no work ships without UI"
+      }
+    ],
+    "goal_id": "g-v1",
+    "stage_id": "s-v1-poc",
+    "importance": 1,
+    "doc": null
+  },
+  {
+    "plan_id": "p-27b",
+    "workspace_id": "tooling",
+    "repo_id": 2,
+    "title": "Work surface UI (dashboard)",
+    "summary": "The dashboard half of doc 27's split: /api/work/* fixtures and routes, the Work sidebar group, plans board, plan detail with link chips into the rest of the dashboard, tasks view, ledger page.",
+    "status": "active",
+    "superseded_by": null,
+    "doc_path": "kaarne/Plans/Active/27b - Work Surface UI.md",
+    "author_id": "claude",
+    "created_at": "2026-08-12T10:06:00Z",
+    "updated_at": "2026-08-12T12:15:00Z",
+    "task_counts": {
+      "total": 6,
+      "done": 1,
+      "cancelled": 0
+    },
+    "links": [
+      {
+        "owner_kind": "plan",
+        "owner_id": "p-27b",
+        "target_kind": "memory",
+        "target_id": "457bc4e5",
+        "relation": "motivated_by",
+        "target_label": "Ruling: no work ships without UI"
+      }
+    ],
+    "goal_id": "g-v1",
+    "stage_id": "s-v1-polish",
+    "importance": 2,
+    "doc": {
+      "repo_id": 3,
+      "path": "Plans/Active/27b - Work Surface UI.md",
+      "file_id": 4210
+    }
+  },
+  {
+    "plan_id": "p-28",
+    "workspace_id": "tooling",
+    "repo_id": 2,
+    "title": "UI catch-up: importance, sessions, freshness surfaces",
+    "summary": "Everything docs 24/25/25a shipped invisibly becomes visible: importance badges in the memories tab, a sessions list under Knowledge, real stat tiles, the freshness surface. Phases A/B/D of doc 28 (Phase C moved to 27b).",
+    "status": "active",
+    "superseded_by": null,
+    "doc_path": "kaarne/Plans/Active/28 - UI Catch-up and the Work Surface.md",
+    "author_id": "claude",
+    "created_at": "2026-08-12T08:30:00Z",
+    "updated_at": "2026-08-12T09:00:00Z",
+    "task_counts": {
+      "total": 3,
+      "done": 1,
+      "cancelled": 0
+    },
+    "links": [],
+    "goal_id": null,
+    "importance": 1,
+    "doc": null
+  },
+  {
+    "plan_id": "p-20",
+    "workspace_id": "tooling",
+    "repo_id": 2,
+    "title": "Markdown indexing and the vault as a workspace",
+    "summary": "Make the vault an indexed workspace so plan-doc references upgrade from path strings to real file ids, headings become sections, and recall can serve plan-doc sections.",
+    "status": "draft",
+    "superseded_by": null,
+    "doc_path": "kaarne/Plans/Active/20 - Markdown Indexing and the Vault as a Workspace.md",
+    "author_id": "devuser",
+    "created_at": "2026-07-24T12:00:00Z",
+    "updated_at": "2026-08-05T16:00:00Z",
+    "task_counts": {
+      "total": 0,
+      "done": 0,
+      "cancelled": 0
+    },
+    "links": [],
+    "goal_id": null,
+    "importance": 1,
+    "doc": null
+  },
+  {
+    "plan_id": "p-26",
+    "workspace_id": "tooling",
+    "repo_id": 2,
+    "title": "Index freshness, staleness, and who presses re-index",
+    "summary": "stale_paths detection, per-hit staleness annotation, the 7-action index tool consolidation, the post-edit dirty hook, and the per-repo auto-repair toggle. Shipped end-to-end, schema v13 to v17.",
+    "status": "done",
+    "superseded_by": null,
+    "doc_path": "kaarne/Plans/Active/26 - Index Freshness, Staleness, and Who Presses Re-index.md",
+    "author_id": "claude",
+    "created_at": "2026-08-10T09:00:00Z",
+    "updated_at": "2026-08-12T09:40:00Z",
+    "task_counts": {
+      "total": 6,
+      "done": 5,
+      "cancelled": 1
+    },
+    "links": [
+      {
+        "owner_kind": "plan",
+        "owner_id": "p-26",
+        "target_kind": "memory",
+        "target_id": "6cea977a",
+        "relation": "produced",
+        "target_label": "Critical decision: actions are the way forward"
+      }
+    ],
+    "goal_id": null,
+    "importance": 1,
+    "doc": null
+  },
+  {
+    "plan_id": "p-23",
+    "workspace_id": "tooling",
+    "repo_id": 2,
+    "title": "Sidebar shell and navigation redesign",
+    "summary": "The collapsible left sidebar, workspace/project switcher, and group-overview pages. Ruled Code/Knowledge/Team — the ruling doc 27b's Work group formally amends.",
+    "status": "done",
+    "superseded_by": null,
+    "doc_path": "kaarne/Plans/Done/23 - Sidebar Shell and Navigation Redesign.md",
+    "author_id": "claude",
+    "created_at": "2026-07-26T09:00:00Z",
+    "updated_at": "2026-08-01T18:00:00Z",
+    "task_counts": {
+      "total": 3,
+      "done": 3,
+      "cancelled": 0
+    },
+    "links": [
+      {
+        "owner_kind": "plan",
+        "owner_id": "p-23",
+        "target_kind": "memory",
+        "target_id": "9f31c2ab",
+        "relation": "produced",
+        "target_label": "Decision: sidebar is Code/Knowledge/Team, not ContextStream's list"
+      }
+    ],
+    "goal_id": null,
+    "importance": 1,
+    "doc": null
+  },
+  {
+    "plan_id": "p-14",
+    "workspace_id": "tooling",
+    "repo_id": 2,
+    "title": "Top-nav shell rework",
+    "summary": "Horizontal top-nav link row with per-route width opt-in. Retired wholesale by the doc 23 sidebar redesign.",
+    "status": "superseded",
+    "superseded_by": "p-23",
+    "doc_path": "kaarne/Plans/Deprecated/14 - Top-Nav Shell Rework.md",
+    "author_id": "devuser",
+    "created_at": "2026-07-18T10:00:00Z",
+    "updated_at": "2026-07-29T09:00:00Z",
+    "task_counts": {
+      "total": 0,
+      "done": 0,
+      "cancelled": 0
+    },
+    "links": [],
+    "goal_id": null,
+    "importance": 1,
+    "doc": null
+  }
+]

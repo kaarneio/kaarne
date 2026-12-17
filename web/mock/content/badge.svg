@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="120" viewBox="0 0 320 120" onload="window.__pwned = 'svg'; window.parent.__pwned = 'svg-parent'">
+  <rect width="320" height="120" rx="14" fill="#1a4f8b"/>
+  <circle cx="60" cy="60" r="34" fill="#f2b705"/>
+  <text x="116" y="70" font-family="sans-serif" font-size="30" fill="#ffffff">gate: green</text>
+  <script>window.__pwned = 'svg-script'; window.parent.__pwned = 'svg-script-parent';</script>
+</svg>

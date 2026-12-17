@@ -1,0 +1,22 @@
+{
+  "root": {"kind":"ruling","id":"m-401"},
+  "direction": "caused",
+  "nodes": [
+    {"id":"memory:m-401","kind":"ruling","title":"Scheduler backoff must be per-host, not per-URL","subtitle":"decision · memory m-401","status":null,"href":null,"stale":false},
+    {"id":"task:t-212","kind":"task","title":"Sidebar Work group + group overview","subtitle":"plan 27b · task t-212","status":"in_progress","href":"#/work/plans/p-27b","stale":false},
+    {"id":"session:0fb8f6bf-11bb-4398-9226-955600c45362","kind":"session","title":"Implementer","subtitle":"spawned · 0fb8f6bf","status":"done","href":null,"stale":false},
+    {"id":"commit:56472b3b","kind":"commit","title":"orchestrator: launch/send/wait (plan 60 slice 2)","subtitle":"56472b3b · 2026-08-28","status":null,"href":null,"stale":false},
+    {"id":"file:2:src/kaarne/Storage/WorkStore.cpp","kind":"file","title":"WorkStore.cpp","subtitle":"src/kaarne/Storage · 3 symbols","status":null,"href":null,"stale":false},
+    {"id":"symbol:48555","kind":"symbol","title":"answer_question","subtitle":"src/kaarne/Storage/WorkStore.cpp:4210","status":null,"href":null,"stale":false,"repo":2,"path":"src/kaarne/Storage/WorkStore.cpp"}
+  ],
+  "edges": [
+    {"src":"task:t-212","dst":"memory:m-401","kind":"motivated_by","basis":"derived","source":"mentions the id"},
+    {"src":"task:t-212","dst":"session:0fb8f6bf-11bb-4398-9226-955600c45362","kind":"ran_in","basis":"stored","source":"spawned"},
+    {"src":"session:0fb8f6bf-11bb-4398-9226-955600c45362","dst":"commit:56472b3b","kind":"committed","basis":"derived","source":"commit subject"},
+    {"src":"commit:56472b3b","dst":"file:2:src/kaarne/Storage/WorkStore.cpp","kind":"touches","basis":"derived","source":"git show --name-status"},
+    {"src":"file:2:src/kaarne/Storage/WorkStore.cpp","dst":"symbol:48555","kind":"contains","basis":"stored","source":"edge_current"},
+    {"src":"commit:56472b3b","dst":"symbol:48555","kind":"changed","basis":"derived","source":"git log -L"}
+  ],
+  "truncated": {},
+  "warnings": []
+}

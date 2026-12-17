@@ -1,0 +1,57 @@
+{
+  "_note": "Mock fixture for the phone page (web/m.html, plan 81 M4) and the device routes of doc 81 section 4.4. One admin member (devuser) and one non-admin member (alex, game-projects only), each with a paired device. `token` is mock-only: the real server never returns a stored token, only the one-time pair response. Pairing codes are single use inside one page load (the mock overlay is lost on refresh): type ADMIN234 to pair as the admin, MEMBER23 to pair as the member. Expiry is created + 30 days, fixed (Q6) for a real pairing. The two ACTIVE rows carry `expiresInDays` instead of a fixed instant (a fixed future instant is a date bomb): web/api.js loadMockDevices() turns it into expiresAt = load time + N days, so the admin phone is on its last day and the member phone has 8 days left whenever the page loads. The revoked and expired rows keep fixed PAST instants. S16 (task e1b3ecf3): one revoked and one expired pairing, for Settings -> Devices' Show revoked / Delete / New code.",
+  "pairingCodes": [
+    { "code": "ADMIN234", "principal": "devuser" },
+    { "code": "MEMBER23", "principal": "alex" }
+  ],
+  "devices": [
+    {
+      "deviceId": "dev-admin-phone",
+      "principal": "devuser",
+      "pairedBy": "devuser",
+      "label": "Android phone",
+      "token": "kaarne_dev_mock_admin",
+      "createdAt": "2026-09-20T08:00:00Z",
+      "expiresInDays": 1,
+      "lastUsedAt": "2026-10-04T09:30:00Z",
+      "lastRemoteAddr": "192.168.1.23",
+      "revokedAt": null
+    },
+    {
+      "deviceId": "dev-member-phone",
+      "principal": "alex",
+      "pairedBy": "devuser",
+      "label": "Alex's Sailfish phone",
+      "token": "kaarne_dev_mock_member",
+      "createdAt": "2026-09-28T12:00:00Z",
+      "expiresInDays": 8,
+      "lastUsedAt": "2026-10-03T18:05:00Z",
+      "lastRemoteAddr": "192.168.1.41",
+      "revokedAt": null
+    },
+    {
+      "deviceId": "dev-admin-old-jolla",
+      "principal": "devuser",
+      "pairedBy": "devuser",
+      "label": "Jolla (old pairing)",
+      "token": "kaarne_dev_mock_revoked_jolla",
+      "createdAt": "2026-09-08T11:02:17Z",
+      "expiresAt": "2026-10-08T11:02:17Z",
+      "lastUsedAt": "2026-09-12T22:11:30Z",
+      "lastRemoteAddr": "192.168.1.22",
+      "revokedAt": "2026-09-13T17:02:57Z"
+    },
+    {
+      "deviceId": "dev-member-expired",
+      "principal": "alex",
+      "pairedBy": "devuser",
+      "label": "Alex's old tablet",
+      "token": "kaarne_dev_mock_expired_tablet",
+      "createdAt": "2026-07-01T09:00:00Z",
+      "expiresAt": "2026-07-31T09:00:00Z",
+      "lastUsedAt": "2026-07-30T18:00:00Z",
+      "lastRemoteAddr": "192.168.1.44",
+      "revokedAt": null
+    }
+  ]
+}

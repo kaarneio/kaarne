@@ -1,0 +1,55 @@
+[
+  {
+    "threadId": "th_bd1",
+    "workspaceId": 5,
+    "workspaceSlug": "board-demo",
+    "originSessionId": "bd-ovr-m",
+    "originTaskId": null,
+    "state": "open",
+    "createdAt": "2026-10-04T15:05:00Z",
+    "lastActivityAt": "2026-10-04T15:05:00Z",
+    "unreadCount": 1,
+    "lastMessageText": "M1 wants schema v95; plan 80 T2 also claims v95. Who takes v96?",
+    "lastMessageDirection": "agent_to_user",
+    "senderDeleted": false,
+    "senderRole": "Overseer",
+    "senderTitle": "Overseer M \u2014 plan 81 mobile channel",
+    "senderStatus": "running",
+    "origin": {
+      "kind": "plan",
+      "id": "p-81",
+      "shortId": "p-81",
+      "title": "81 \u2014 The Mobile Channel",
+      "planId": null
+    },
+    "depth": 1,
+    "parentChain": [
+      {
+        "sessionId": "bd-chief",
+        "shortId": "bd-chief",
+        "role": "Chief",
+        "title": "Chief \u2014 kaarne"
+      }
+    ]
+  },
+  {
+    "threadId": "th_bd2",
+    "workspaceId": 5,
+    "workspaceSlug": "board-demo",
+    "originSessionId": "bd-chief",
+    "originTaskId": null,
+    "state": "open",
+    "createdAt": "2026-10-04T14:16:00Z",
+    "lastActivityAt": "2026-10-04T14:16:00Z",
+    "unreadCount": 1,
+    "lastMessageText": "Plan 79 is merged at 5622d9b. The daemon still runs 22ac32c \u2014 redeploy when you are ready.",
+    "lastMessageDirection": "agent_to_user",
+    "senderDeleted": false,
+    "senderRole": "Chief",
+    "senderTitle": "Chief \u2014 kaarne",
+    "senderStatus": "running",
+    "origin": null,
+    "depth": 0,
+    "parentChain": []
+  }
+]

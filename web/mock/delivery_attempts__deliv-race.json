@@ -1,0 +1,23 @@
+{
+  "sessionId": "deliv-race",
+  "queue": "agent-session:deliv-race",
+  "unresolved": 1,
+  "deliveryAttempts": [
+    {
+      "attemptId": "att-race-stale",
+      "state": "uncertain",
+      "resolvable": true,
+      "unresolved": true,
+      "generation": 1,
+      "requestId": "req-att-race-stale",
+      "threadId": "thr-1",
+      "turnId": null,
+      "priority": 0,
+      "detail": "Outcome unknown. MOCK: another tab settles this one first, so the first click answers 409 and the list is re-read.",
+      "text": "Rebase onto the tip before continuing.",
+      "textTruncated": false,
+      "imageCount": 0,
+      "bodyChars": 38
+    }
+  ]
+}

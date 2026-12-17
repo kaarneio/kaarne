@@ -1,0 +1,26 @@
+[
+  {
+    "id": "m_demo1a",
+    "text": "Schema v81 migration for the message-thread columns is ready — dry run against a copy of the tooling DB passed clean.",
+    "direction": "agent_to_user",
+    "priority": 0,
+    "createdAt": "2026-09-27T10:00:00Z",
+    "readAt": "2026-09-27T10:01:30Z"
+  },
+  {
+    "id": "m_demo1b",
+    "text": "Nice — go ahead once the gate's green.",
+    "direction": "user_to_agent",
+    "priority": 0,
+    "createdAt": "2026-09-27T10:02:00Z",
+    "readAt": null
+  },
+  {
+    "id": "m_demo1c",
+    "text": "One more thing — the migration touches a table plan 70 also owns. Want me to hold until that lane merges, or go ahead?",
+    "direction": "agent_to_user",
+    "priority": 2,
+    "createdAt": "2026-09-27T10:04:00Z",
+    "readAt": null
+  }
+]

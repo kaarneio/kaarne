@@ -1,0 +1,67 @@
+{
+  "body": {
+    "author_id": null,
+    "body": null,
+    "close_note": null,
+    "closed_at": null,
+    "closed_by_session_id": null,
+    "created_at": "2026-11-10T06:18:23Z",
+    "edit_history": [
+      {
+        "edited_at": "2026-11-10T06:18:23Z",
+        "edited_by": null,
+        "field": "status",
+        "old_value": "pending",
+        "reason": null
+      },
+      {
+        "edited_at": "2026-11-10T06:18:23Z",
+        "edited_by": "member",
+        "field": "waits_on_removed",
+        "old_value": "task:af5349f9a95b86aca329dd98f15e859d",
+        "reason": null
+      }
+    ],
+    "goal_id": null,
+    "last_attestation": null,
+    "links": [
+      {
+        "owner_id": "db9b4dba337f6bbd753913bca8c2cba3",
+        "owner_kind": "task",
+        "relation": "waits_on",
+        "target_id": "fb97f0076131076960db0ecd63b3b5b0",
+        "target_kind": "question",
+        "target_label": "fb97f0076131076960db0ecd63b3b5b0",
+        "target_resolved": false
+      },
+      {
+        "owner_id": "db9b4dba337f6bbd753913bca8c2cba3",
+        "owner_kind": "task",
+        "relation": "blocks",
+        "target_id": "af5349f9a95b86aca329dd98f15e859d",
+        "target_kind": "task",
+        "target_label": "upstream",
+        "target_plan_id": "76e2a0b5a8cf994e93a4e931e2a27e50"
+      }
+    ],
+    "ordinal": 0,
+    "plan_id": "76e2a0b5a8cf994e93a4e931e2a27e50",
+    "preferredVariant": "",
+    "priority": 1,
+    "repo_id": null,
+    "resolved_goal_id": null,
+    "resolved_stage_id": null,
+    "self_closed": false,
+    "stage_id": null,
+    "status": "blocked",
+    "task_id": "db9b4dba337f6bbd753913bca8c2cba3",
+    "title": "waiter",
+    "updated_at": "2026-11-10T06:18:23Z",
+    "workspace_id": "ws"
+  },
+  "request": {
+    "method": "DELETE",
+    "path": "/api/work/tasks/db9b4dba337f6bbd753913bca8c2cba3/links/waits_on/task/af5349f9a95b86aca329dd98f15e859d"
+  },
+  "status": 200
+}

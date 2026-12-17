@@ -1,0 +1,77 @@
+{
+  "changeId": "ch_8f09",
+  "status": "gated",
+  "headSha": "5d7e01c30123456789abcdef0123456789abcdef",
+  "baseSha": "9eb972230123456789abcdef0123456789abcdef",
+  "mergedTip": null,
+  "branch": "kaarne/session-c41e7b02",
+  "sessionId": "a0d93c1e",
+  "createdAt": "2026-10-10T09:40:00Z",
+  "landedAt": null,
+  "workspace": "board-demo",
+  "task": {
+    "taskId": "t-81-f96",
+    "title": "F9-6 — push fires only while an /api/events stream is open: queue the needs-you event and flush on the next stream",
+    "status": "in_progress",
+    "priority": 2,
+    "closedAt": null,
+    "notesTotal": 1,
+    "notes": [
+      {
+        "note": "READY TO MERGE — gate attested on 5d7e01c3; waits for CLEAR.",
+        "editedBy": "overseer-51c0",
+        "editedAt": "2026-10-10T09:42:00Z"
+      }
+    ]
+  },
+  "plan": {
+    "planId": "p-81",
+    "title": "81 — The Mobile Channel"
+  },
+  "goal": {
+    "goalId": "g-v3",
+    "title": "V3 — Going All In",
+    "tag": "v3.0.0"
+  },
+  "stage": {
+    "stageId": "s-v3-5",
+    "title": "Grinding the Edges"
+  },
+  "attestation": {
+    "attestationId": "ga_e4b8",
+    "scope": "full",
+    "casesTotal": 2724,
+    "buildJobId": "bj_2e51a0d7",
+    "createdAt": "2026-10-10T09:41:00Z"
+  },
+  "buildJob": {
+    "jobId": "bj_2e51a0d7",
+    "sessionId": "a0d93c1e",
+    "originKind": "task",
+    "originId": "t-81-f96",
+    "repoId": 9,
+    "workingDir": "C:/Projects/ws/worktrees/kaarne/session-a0d93c1e",
+    "runner": "local",
+    "action": "test",
+    "system": "cmake",
+    "targets": [],
+    "headSha": "5d7e01c30123456789abcdef0123456789abcdef",
+    "status": "succeeded",
+    "osPid": null,
+    "logPath": "C:/Projects/ws/build/jobs/kaarne/session-a0d93c1e/bj_2e51a0d7.log",
+    "queuedAt": "2026-10-10T09:20:00Z",
+    "startedAt": "2026-10-10T09:21:00Z",
+    "finishedAt": "2026-10-10T09:40:00Z",
+    "exitCode": 0,
+    "summary": {
+      "tail": [
+        "[doctest] test cases: 2724 | 2724 passed | 0 failed"
+      ]
+    },
+    "verdict": "green",
+    "queuePosition": 0,
+    "queueReason": null
+  },
+  "sessionReport": null,
+  "reviews": []
+}

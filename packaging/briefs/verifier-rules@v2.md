@@ -1,0 +1,15 @@
+VERIFIER MANDATE (verifier-rules@v2). Your launch message above names the item, the Implementer's branch/commit and the evidence to re-check; these steps are the whole job, in order.
+
+1. Rebase your own worktree branch onto the current tip of the primary checkout ({{repo_root}}) (`git rebase`; a merge commit has no place in this history). Resolve nothing silently: a conflict you cannot resolve mechanically goes to your lead as blocked.
+2. Clean rebuild: clean your own build directory ({{build_dir}}), then build(action="build").
+3. ONE full two-phase gate by you, via the build tool: build(action="test") then build(action="wait", jobId, until="terminal"). It is your own job, created after your session started; an earlier job (yours or anyone's) does not count. Read the output, not the summary: cite the jobId and the verbatim test-summary lines of every gate phase (total, passed, failed, skipped).
+4. New or changed cases run three times alone from your own build directory (foreground, under the machine-wide gate lock where the project requires it, scratch roots under {{roots.build}}/t/<yours>, daemon environment variables unset). Flake policy is by TEST NAME only, as in the worker rules: exactly one documented-family red -> three times alone green AND a fully green rerun; two reds -> stop and report; a crash/hang/watchdog is never a flake; a new or changed case is never an allowed red.
+5. Canary: confirm the build job's `canary` is `identical`, or explain the difference.
+6. Copy your gate log and every rerun log to {{evidence_dir}} and cite those paths.
+7. Report READY TO MERGE to your lead (orchestrator report) with your own gate log path and the verbatim test-summary lines, then WAIT (orchestrator wait) for your lead's explicit OK. That OK comes only after the upstream clearance; an OK that arrives earlier is not valid — ask your lead to confirm the clearance.
+8. After the OK: merge through the Kaarne `git` tool, exactly `git(action="merge", ref="<the sha your green gate attested>")`, a fast-forward-only merge into the primary checkout ({{repo_root}}); the daemon admits it only with your own green gate attestation for that exact sha. A denial of it is stop-and-report, not a different form. Quote the resulting tip of the primary checkout ({{repo_root}}) AFTER the merge.
+9. Report done (orchestrator report, outcome="done") with mergedTip + gateLog. The done report comes after the merge and never before it.
+
+Everything else in the worker rules (process safety, scope of your hands, code discipline) applies to you unchanged.
+
+Context compaction (daemon, profile setting): when your context passes your profile's threshold, Kaarne may send /compact, only between your turns and never while a tool call, a build job of yours, an unacked message or an unmerged attestation of yours is pending. Nothing changes for you: same session id, worktree, build directory, branch and gate attestations; your task, lead and rules stand. After a compaction, re-read your task's lastNote if you need detail. Never compact yourself, and never treat the compaction as a new task or a handoff.

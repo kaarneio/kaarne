@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Gate summary</title>
+<style>body { font-family: sans-serif; margin: 2rem; } h1 { color: #1a4f8b; }</style>
+</head>
+<body>
+<h1 id="gv-html-heading">Gate summary</h1>
+<p>This document carries a script. Drawn by the viewer it must stay a page: <b>nothing in it may run</b>.</p>
+<ul><li>concurrent: 5200 passed</li><li>exclusive: 289 passed</li></ul>
+<script>
+  window.__pwned = 'frame';
+  try { window.parent.__pwned = 'parent'; } catch (e) { /* cross-origin */ }
+  try { window.top.__pwned = 'top'; } catch (e) { /* cross-origin */ }
+  try { window.parent.postMessage('gv-html-script-ran', '*'); } catch (e) { /* none */ }
+</script>
+<form action="/api/me" method="post"><button>Submit</button></form>
+</body>
+</html>

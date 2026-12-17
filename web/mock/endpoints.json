@@ -1,0 +1,366 @@
+[
+  {
+    "endpointId": "ep-ollama-local",
+    "label": "Local Ollama",
+    "baseUrl": "http://localhost:11434",
+    "protocols": ["anthropic-messages", "openai-chat", "ollama-native"],
+    "canAgent": true,
+    "canRaw": true,
+    "dimensions": null,
+    "defaultModel": "llama3",
+    "systemPrompt": null,
+    "extraEnv": null,
+    "allowRemote": false,
+    "serverKind": "ollama",
+    "contextTokens": null,
+    "runtime": null,
+    "tokenSet": false,
+    "lastProbeAt": "2026-08-21T09:12:00Z",
+    "lastProbeOk": true,
+    "lastProbeMessage": "Ollama 0.12.3 - 2 model(s); llama3: effective context 4096 tokens (loaded), tool calling supported - below the recommended 32768: set OLLAMA_CONTEXT_LENGTH (e.g. 32768) in the Ollama server's environment and restart it, or pin the model's context with `PARAMETER num_ctx 32768` in a Modelfile and `ollama create` it",
+    "lastProbeModels": ["llama3", "nomic-embed-text"],
+    "lastProbeDetail": {
+      "serverKind": "ollama",
+      "state": "ok",
+      "version": "0.12.3",
+      "models": [
+        {
+          "name": "llama3", "loaded": true, "loadedContext": 4096, "contextLength": 8192,
+          "capabilities": ["completion", "tools"], "tools": true,
+          "effectiveContext": 4096, "effectiveContextSource": "loaded"
+        },
+        {
+          "name": "nomic-embed-text", "loaded": false, "contextLength": 2048,
+          "capabilities": ["embedding"], "tools": false,
+          "effectiveContextSource": "unknown"
+        }
+      ],
+      "effectiveContext": 4096,
+      "contextBelowThreshold": true,
+      "thresholdTokens": 32768,
+      "remedy": "set OLLAMA_CONTEXT_LENGTH (e.g. 32768) in the Ollama server's environment and restart it, or pin the model's context with `PARAMETER num_ctx 32768` in a Modelfile and `ollama create` it",
+      "focusModel": "llama3"
+    },
+    "managed": false,
+
+    "modelHostRunnerId": null,
+
+    "modelHostServer": null,
+
+    "modelHost": null,
+
+    "presets": [],
+    "createdAt": "2026-08-18T10:00:00Z",
+    "updatedAt": "2026-08-21T09:12:00Z"
+  },
+  {
+    "endpointId": "ep-llama-server",
+    "label": "Local llama-server",
+    "baseUrl": "http://localhost:8080",
+    "protocols": ["anthropic-messages", "openai-chat"],
+    "canAgent": true,
+    "canRaw": true,
+    "dimensions": null,
+    "defaultModel": "qwen3-coder-30b",
+    "systemPrompt": null,
+    "extraEnv": null,
+    "allowRemote": false,
+    "serverKind": "llama_server",
+    "contextTokens": null,
+    "runtime": null,
+    "tokenSet": false,
+    "lastProbeAt": "2026-10-03T08:30:00Z",
+    "lastProbeOk": true,
+    "lastProbeMessage": "llama-server reachable - effective context 65536 tokens per slot (1 slot)",
+    "lastProbeModels": ["qwen3-coder-30b"],
+    "lastProbeDetail": {
+      "serverKind": "llama_server",
+      "state": "ok",
+      "props": {
+        "nCtxPerSlot": 65536, "totalSlots": 1, "totalSlotsReported": true,
+        "modelAlias": "qwen3-coder-30b", "modelPath": "models/qwen3-coder-30b-q4.gguf", "buildInfo": "b6789-abcdef0"
+      },
+      "effectiveContext": 65536,
+      "models": ["qwen3-coder-30b"]
+    },
+    "managed": false,
+
+    "modelHostRunnerId": null,
+
+    "modelHostServer": null,
+
+    "modelHost": null,
+
+    "presets": [],
+    "createdAt": "2026-10-01T10:00:00Z",
+    "updatedAt": "2026-10-03T08:30:00Z"
+  },
+  {
+    "endpointId": "ep-anthropic-api",
+    "label": "Anthropic API (team key)",
+    "baseUrl": null,
+    "protocols": ["anthropic-messages"],
+    "canAgent": true,
+    "canRaw": true,
+    "dimensions": null,
+    "defaultModel": "claude-sonnet-5",
+    "systemPrompt": null,
+    "extraEnv": null,
+    "allowRemote": false,
+    "serverKind": "generic",
+    "contextTokens": 200000,
+    "runtime": null,
+    "tokenSet": true,
+    "lastProbeAt": null,
+    "lastProbeOk": null,
+    "lastProbeMessage": null,
+    "lastProbeModels": [],
+    "lastProbeDetail": null,
+    "managed": false,
+
+    "modelHostRunnerId": null,
+
+    "modelHostServer": null,
+
+    "modelHost": null,
+
+    "presets": [],
+    "createdAt": "2026-08-18T10:01:00Z",
+    "updatedAt": "2026-08-27T09:00:00Z"
+  },
+  {
+    "endpointId": "ep-openai-compat",
+    "label": "vLLM box (OpenAI-compatible)",
+    "baseUrl": "http://10.0.1.50:8000",
+    "protocols": ["openai-chat", "openai-responses"],
+    "canAgent": false,
+    "canRaw": true,
+    "dimensions": null,
+    "defaultModel": "mistral-small",
+    "systemPrompt": null,
+    "extraEnv": null,
+    "allowRemote": true,
+    "serverKind": "generic",
+    "contextTokens": 16384,
+    "runtime": null,
+    "tokenSet": true,
+    "lastProbeAt": "2026-10-03T08:31:00Z",
+    "lastProbeOk": true,
+    "lastProbeMessage": "1 model(s) available (OpenAI-compatible /v1/models); configured context 16384 tokens - below the recommended 32768: raise the server's context window (see its documentation) and update this endpoint's context",
+    "lastProbeModels": ["mistral-small"],
+    "lastProbeDetail": {
+      "serverKind": "generic",
+      "state": "ok",
+      "models": ["mistral-small"],
+      "effectiveContext": 16384,
+      "contextBelowThreshold": true,
+      "thresholdTokens": 32768,
+      "remedy": "raise the server's context window (see its documentation) and update this endpoint's context"
+    },
+    "managed": false,
+
+    "modelHostRunnerId": null,
+
+    "modelHostServer": null,
+
+    "modelHost": null,
+
+    "presets": [],
+    "createdAt": "2026-10-02T10:00:00Z",
+    "updatedAt": "2026-10-03T08:31:00Z"
+  },
+  {
+    "endpointId": "ep-remote-gpu",
+    "label": "GPU box (shared)",
+    "baseUrl": "http://10.0.1.42:11434",
+    "protocols": ["anthropic-messages", "openai-chat", "ollama-native"],
+    "canAgent": true,
+    "canRaw": true,
+    "dimensions": null,
+    "defaultModel": "qwen2.5:32b",
+    "systemPrompt": null,
+    "extraEnv": null,
+    "allowRemote": true,
+    "serverKind": "ollama",
+    "contextTokens": null,
+    "runtime": null,
+    "tokenSet": false,
+    "lastProbeAt": "2026-08-15T08:00:00Z",
+    "lastProbeOk": false,
+    "lastProbeMessage": "Ollama is not reachable: ollama /api/tags request failed: connection refused",
+    "lastProbeModels": [],
+    "lastProbeDetail": {
+      "serverKind": "ollama",
+      "state": "down",
+      "error": "ollama /api/tags request failed: connection refused"
+    },
+    "managed": false,
+
+    "modelHostRunnerId": null,
+
+    "modelHostServer": null,
+
+    "modelHost": null,
+
+    "presets": [],
+    "createdAt": "2026-08-14T11:00:00Z",
+    "updatedAt": "2026-08-15T08:00:00Z"
+  },
+  {
+    "endpointId": "ep-ollama-managed",
+    "label": "Managed Ollama (GPU box)",
+    "baseUrl": "http://gpu-box:11434",
+    "protocols": ["anthropic-messages", "openai-chat", "ollama-native"],
+    "canAgent": true,
+    "canRaw": true,
+    "dimensions": null,
+    "defaultModel": "qwen3-coder",
+    "systemPrompt": null,
+    "extraEnv": null,
+    "allowRemote": true,
+    "serverKind": "ollama",
+    "contextTokens": 32768,
+    "runtime": { "temperature": 0.6, "kvCacheType": "q8_0", "flashAttention": true, "keepAlive": "30m" },
+    "tokenSet": false,
+    "lastProbeAt": "2026-10-22T14:05:00Z",
+    "lastProbeOk": true,
+    "lastProbeMessage": "Ollama 0.12.3 - 1 model(s); qwen3-coder: effective context 4096 tokens (loaded), tool calling supported",
+    "lastProbeModels": ["qwen3-coder"],
+    "lastProbeDetail": {
+      "serverKind": "ollama",
+      "state": "ok",
+      "version": "0.12.3",
+      "models": [
+        {
+          "name": "qwen3-coder", "loaded": true, "loadedContext": 4096, "contextLength": 262144,
+          "capabilities": ["completion", "tools"], "tools": true,
+          "effectiveContext": 4096, "effectiveContextSource": "loaded"
+        }
+      ],
+      "effectiveContext": 4096,
+      "contextBelowThreshold": true,
+      "thresholdTokens": 32768,
+      "remedy": "set OLLAMA_CONTEXT_LENGTH (e.g. 32768) in the Ollama server's environment and restart it",
+      "focusModel": "qwen3-coder"
+    },
+    "managed": true,
+    "modelHostRunnerId": "rn-gpu-box",
+    "modelHostServer": "ollama-main",
+    "modelHost": {
+      "runnerId": "rn-gpu-box",
+      "server": "ollama-main",
+      "label": "GPU box",
+      "revoked": false,
+      "lastSeenAt": "2026-10-22T14:06:00Z",
+      "stale": false,
+      "statusReportedAt": "2026-10-22T14:06:00Z",
+      "hostState": "running",
+      "serverReported": true,
+      "state": "ready",
+      "effectiveContextTokens": 4096,
+      "status": {
+        "name": "ollama-main", "kind": "ollama", "state": "ready", "reason": "", "pid": 4120, "startToken": "tok-4120",
+        "contextTokens": 4096, "effectiveContextTokens": 4096, "parallel": 1, "bind": "127.0.0.1", "port": 11434,
+        "restarts": 2, "configRestarts": 1, "spawns": 3, "consecutiveFailures": 0, "lastExitCode": 1,
+        "lastError": "health probe timed out after 30 s", "foreign": false,
+        "commandLine": "ollama serve", "healthUrl": "http://127.0.0.1:11434", "apiKeyRef": null,
+        "runtime": {
+          "configured": { "temperature": 0.6 },
+          "applied": { "temperature": { "value": 0.6, "via": "modelfile", "effective": 0.6 } },
+          "derivedModel": "qwen3-coder-kaarne"
+        }
+      }
+    },
+    "presets": [],
+    "createdAt": "2026-10-20T10:00:00Z",
+    "updatedAt": "2026-10-22T14:06:00Z"
+  },
+  {
+    "endpointId": "ep_wsl_ollama",
+    "label": "WSL Ollama",
+    "baseUrl": "http://127.0.0.1:11434",
+    "protocols": ["anthropic-messages", "openai-chat", "ollama-native"],
+    "canAgent": true,
+    "canRaw": true,
+    "dimensions": null,
+    "defaultModel": "qwen3.6:27b",
+    "systemPrompt": null,
+    "extraEnv": null,
+    "allowRemote": false,
+    "serverKind": "ollama",
+    "contextTokens": 150000,
+    "runtime": { "temperature": 0.6, "topP": 0.95, "topK": 20, "minP": 0, "repeatPenalty": 1.05, "numPredict": -1, "gpuLayers": 24, "threads": 20, "kvCacheType": "q8_0", "flashAttention": true, "keepAlive": "30m" },
+    "tokenSet": false,
+    "lastProbeAt": "2026-10-26T12:41:07Z",
+    "lastProbeOk": true,
+    "lastProbeMessage": "Ollama 0.12.6 - 3 model(s); qwen3.6:27b: effective context 4096 tokens (loaded)",
+    "lastProbeModels": ["qwen3.6:27b", "qwen3.8", "nomic-embed-text:v1.5"],
+    "lastProbeDetail": null,
+    "managed": false,
+    "modelHostRunnerId": null,
+    "modelHostServer": null,
+    "modelHost": null,
+    "presets": [],
+    "createdAt": "2026-10-25T10:00:00Z",
+    "updatedAt": "2026-10-26T12:41:07Z"
+  },
+  {
+    "endpointId": "ep_llama_local",
+    "label": "Local llama-server",
+    "baseUrl": "http://127.0.0.1:8080",
+    "protocols": ["anthropic-messages", "openai-chat"],
+    "canAgent": true,
+    "canRaw": true,
+    "dimensions": null,
+    "defaultModel": "Qwen3-Coder-30B-A3B",
+    "systemPrompt": null,
+    "extraEnv": null,
+    "allowRemote": false,
+    "serverKind": "llama_server",
+    "contextTokens": 131072,
+    "runtime": { "temperature": 0.7, "topP": 0.8, "topK": 40, "flashAttention": true },
+    "tokenSet": false,
+    "lastProbeAt": "2026-10-26T12:41:07Z",
+    "lastProbeOk": false,
+    "lastProbeMessage": "nothing answered on :8080",
+    "lastProbeModels": [],
+    "lastProbeDetail": null,
+    "managed": true,
+    "modelHostRunnerId": "run_dev_pc",
+    "modelHostServer": "llama-local",
+    "modelHost": {
+      "runnerId": "run_dev_pc",
+      "server": "llama-local",
+      "label": "DEV-PC",
+      "revoked": false,
+      "lastSeenAt": "2026-10-26T12:41:07Z",
+      "stale": false,
+      "statusReportedAt": "2026-10-26T12:41:07Z",
+      "hostState": "running",
+      "serverReported": true,
+      "state": "ready",
+      "effectiveContextTokens": 131072,
+      "status": {
+        "name": "llama-local", "kind": "llama_server", "state": "ready", "reason": "", "pid": 9120, "startToken": "tok-9120",
+        "contextTokens": 131072, "effectiveContextTokens": 131072, "parallel": 1, "bind": "127.0.0.1", "port": 8080,
+        "restarts": 0, "configRestarts": 0, "spawns": 1, "consecutiveFailures": 0, "lastExitCode": null,
+        "lastError": null, "foreign": false,
+        "commandLine": "llama-server -m /models/blobs/sha256-91be --ctx-size 131072 --parallel 1 --host 127.0.0.1 --port 8080 --jinja --temp 0.7 --top-p 0.8 --top-k 40 --flash-attn",
+        "healthUrl": "http://127.0.0.1:8080", "apiKeyRef": null,
+        "runtime": {
+          "configured": { "temperature": 0.7, "topP": 0.8, "topK": 40, "flashAttention": true },
+          "applied": {
+            "temperature": { "value": 0.7, "via": "flag", "effective": 0.7 },
+            "topP": { "value": 0.8, "via": "flag", "effective": 0.8 },
+            "topK": { "value": 40, "via": "flag", "effective": 20 },
+            "flashAttention": { "value": true, "via": "flag", "effective": null }
+          },
+          "derivedModel": null
+        }
+      }
+    },
+    "presets": [],
+    "createdAt": "2026-10-25T10:00:00Z",
+    "updatedAt": "2026-10-26T12:41:07Z"
+  }
+]

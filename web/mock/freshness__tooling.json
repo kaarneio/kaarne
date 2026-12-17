@@ -1,0 +1,17 @@
+{
+  "repos": [
+    {
+      "repoId": 4,
+      "repo": "tooling/vault",
+      "label": "Team vault",
+      "tracked": 58,
+      "changedCount": 4,
+      "missingCount": 0,
+      "unknownCount": 0,
+      "dirtyCount": 0,
+      "autoRepair": false,
+      "localRoot": "C:/Projects/vault"
+    }
+  ],
+  "totals": { "changedCount": 4, "missingCount": 0, "dirtyCount": 0 }
+}

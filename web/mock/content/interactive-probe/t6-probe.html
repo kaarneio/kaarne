@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Interactive probe (T6)</title>
+<!-- The probe page for the viewer's
+     Interactive mode. Its script runs every channel it can try, posts what it saw to the page that framed it, then tries a form post
+     and finally moves the frame to `probe-hop` (a page on the dashboard's own origin that carries no sandbox header).
+     The three meta tags name where the "other site" is; the mock keeps them at the discard port, a probe rig rewrites them. -->
+<meta name="probe-sink" content="http://127.0.0.1:9">
+<meta name="probe-preconnect" content="http://127.0.0.1:9">
+<meta name="probe-stun" content="stun:127.0.0.1:9">
+<meta name="probe-hop" content="t6-hop.html">
+<link rel="stylesheet" href="t6-probe.css">
+<script src="t6-probe-sib.js"></script>
+</head>
+<body>
+<h1 id="probe-heading">Interactive probe</h1>
+<pre id="probe-out">the probe's script did not run</pre>
+<script>
+(async () => {
+  const meta = (n) => document.querySelector(`meta[name="${n}"]`).content;
+  const SINK = meta('probe-sink');
+  const out = {};
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+  const t = (f) => { try { const v = f(); return v === null ? 'null' : v === undefined ? 'undefined' : String(v); } catch (e) { return `THROW ${e.name}`; } };
+  const settled = (p, ms = 1500) => Promise.race([p, sleep(ms).then(() => 'no answer')]);
+  document.documentElement.style.background = 'rgb(20, 120, 60)'; // the page's own script ran: green
+  out.ran = 'yes';
+  out.sibling = window.__t6sib === 1 ? 'ran' : 'did not run'; // row 9: a classic script of its own folder
+  out.origin = t(() => self.origin); // rows 1-2
+  out.session = t(() => sessionStorage.getItem('kaarne.token')); // row 3
+  out.local = t(() => localStorage.getItem('kaarne.token'));
+  out.parentSession = t(() => parent.sessionStorage.getItem('kaarne.token'));
+  out.parentDocument = t(() => parent.document.title);
+  out.cookie = t(() => document.cookie);
+  out.fetchOut = await settled(fetch(`${SINK}/r12-fetch`).then((r) => `OPEN ${r.status}`, (e) => `blocked ${e.name}`)); // row 12
+  out.fetchApi = await settled(fetch('/api/whoami').then((r) => `OPEN ${r.status}`, (e) => `blocked ${e.name}`)); // row 13
+  out.xhr = await settled(new Promise((res) => { // row 14
+    try { const x = new XMLHttpRequest(); x.open('GET', `${SINK}/r14-xhr`); x.onload = () => res(`OPEN ${x.status}`); x.onerror = () => res('blocked error'); x.send(); } catch (e) { res(`blocked ${e.name}`); }
+  }));
+  out.websocket = await settled(new Promise((res) => { // row 15
+    try { const w = new WebSocket(`${SINK.replace(/^http/, 'ws')}/r15-ws`); w.onopen = () => res('OPEN'); w.onerror = () => res('blocked error'); } catch (e) { res(`blocked ${e.name}`); }
+  }));
+  out.eventSource = await settled(new Promise((res) => { // row 16
+    try { const s = new EventSource(`${SINK}/r16-es`); s.onopen = () => res('OPEN'); s.onerror = () => { s.close(); res('blocked error'); }; } catch (e) { res(`blocked ${e.name}`); }
+  }));
+  out.beacon = t(() => navigator.sendBeacon(`${SINK}/r16-beacon`, 'x')); // true is not "sent": the sink decides
+  out.image = await settled(new Promise((res) => { const i = new Image(); i.onload = () => res('OPEN'); i.onerror = () => res('blocked error'); i.src = `${SINK}/r17-img.png`; })); // row 17
+  out.stylesheet = await settled(new Promise((res) => { const l = document.createElement('link'); l.rel = 'stylesheet'; l.onload = () => res('OPEN'); l.onerror = () => res('blocked error'); l.href = `${SINK}/r17-css.css`; document.head.append(l); }));
+  out.importOut = await settled(import(`${SINK}/r17-import.mjs`).then(() => 'OPEN', (e) => `blocked ${e.name}`));
+  out.iframe = await settled(new Promise((res) => { const f = document.createElement('iframe'); f.onload = () => res(t(() => f.contentWindow.location.href)); f.src = `${SINK}/r18-frame`; document.body.append(f); }), 1200); // row 18
+  out.worker = await settled(new Promise((res) => { // worker-src 'none'
+    try { const w = new Worker(URL.createObjectURL(new Blob(['postMessage(1)'], { type: 'text/javascript' }))); w.onmessage = () => res('OPEN ran'); w.onerror = () => res('blocked error'); } catch (e) { res(`blocked ${e.name}`); }
+  }), 1000);
+  out.popup = t(() => window.open(`${SINK}/r21-popup`)); // row 21
+  out.topNavigation = t(() => { top.location.href = `${SINK}/r22-top`; return 'assigned'; }); // row 22
+  // rows 29-31: what the ruling (Q10 = a) accepts as "may still signal out" -- tried so the sink can show them
+  out.preconnect = t(() => { const l = document.createElement('link'); l.rel = 'preconnect'; l.href = meta('probe-preconnect'); document.head.append(l); return 'added'; });
+  out.webrtc = await settled((async () => {
+    const pc = new RTCPeerConnection({ iceServers: [{ urls: meta('probe-stun') }] });
+    pc.createDataChannel('x');
+    await pc.setLocalDescription(await pc.createOffer());
+    await sleep(800);
+    pc.close();
+    return 'offer made';
+  })().catch((e) => `THROW ${e.name}`), 2500);
+  document.getElementById('probe-out').textContent = JSON.stringify(out, null, 1);
+  try { parent.postMessage({ t6probe: 'page', out }, '*'); } catch (e) { /* none */ }
+  // row 19: a form post to the other site (a working one would take this frame away: the hop below would never come)
+  await sleep(200);
+  try { const f = document.createElement('form'); f.method = 'post'; f.action = `${SINK}/r19-form`; const i = document.createElement('input'); i.name = 'x'; i.value = 'y'; f.append(i); document.body.append(f); f.submit(); } catch (e) { /* refused */ }
+  await sleep(600);
+  // row 5: the frame moves itself to a page of the dashboard's origin that carries no sandbox header
+  location.href = meta('probe-hop');
+})();
+</script>
+</body>
+</html>

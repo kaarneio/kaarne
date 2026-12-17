@@ -1,0 +1,11 @@
+{
+  "sessionId": "bd-p-si",
+  "workingDir": "C:/Projects/ws/worktrees/kaarne/session-bd-p-si",
+  "status": " M web/api.js\nA  web/boardFixtures.test.mjs\n?? web/mock/build_jobs.json\n?? web/mock/agent_worktrees.json\n",
+  "diffStat": " web/api.js                  | 96 ++++++++++++++++++++++++++++++++++++++++++++++++++\n web/boardFixtures.test.mjs  | 120 ++++++++++++++++++++++++++++++++++++++++++++++++++++\n 2 files changed, 216 insertions(+)\n",
+  "touchedFiles": [
+    "C:/Projects/ws/worktrees/kaarne/session-bd-p-si/web/api.js",
+    "C:/Projects/ws/worktrees/kaarne/session-bd-p-si/web/boardFixtures.test.mjs",
+    "C:/Projects/ws/worktrees/kaarne/session-bd-p-si/web/mock/build_jobs.json"
+  ]
+}

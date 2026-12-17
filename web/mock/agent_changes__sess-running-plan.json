@@ -1,0 +1,11 @@
+{
+  "sessionId": "sess-running-plan",
+  "workingDir": "C:/Projects/ws/worktrees/kaarne/session-mock-running",
+  "status": " M src/kaarne/Mcp/WorkStore.cpp\nM  web/views/sessionGit.js\nA  web/sessionGit.test.mjs\n D docs/old-notes.md\nR  web/old name.js -> web/new name.js\n?? \"web/mock/new file.json\"\n?? scratch/notes.txt\n",
+  "diffStat": " docs/old-notes.md                 | 12 ------------\n src/kaarne/Mcp/WorkStore.cpp       | 24 ++++++++++++++++++------\n web/sessionGit.test.mjs           | 80 +++++++++++++++++++++++++++++++++++++\n web/views/sessionGit.js           | 61 +++++++++++++++++++++++++++++++++++++++++++++++++++++++\n web/{old name.js => new name.js}  |  0\n 5 files changed, 165 insertions(+), 18 deletions(-)\n",
+  "touchedFiles": [
+    "C:/Projects/ws/worktrees/kaarne/session-mock-running/src/kaarne/Mcp/WorkStore.cpp",
+    "C:/Projects/ws/worktrees/kaarne/session-mock-running/web/views/sessionGit.js",
+    "C:/Projects/ws/worktrees/kaarne/session-mock-running/tests/work_store_test.cpp"
+  ]
+}

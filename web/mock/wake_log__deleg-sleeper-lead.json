@@ -1,0 +1,54 @@
+{
+  "events": [
+    {
+      "eventId": 4,
+      "kind": "poke",
+      "subject": "poke:devuser",
+      "payload": "poked by devuser",
+      "repeatCount": 1,
+      "created": "2026-09-09T07:31:00Z",
+      "updated": "2026-09-09T07:31:00Z",
+      "delivered": null,
+      "attempts": 0,
+      "form": null
+    },
+    {
+      "eventId": 3,
+      "kind": "report",
+      "subject": "deleg-lead-alpha1",
+      "payload": "report outcome=done",
+      "repeatCount": 3,
+      "created": "2026-09-09T07:29:00Z",
+      "updated": "2026-09-09T07:30:30Z",
+      "delivered": null,
+      "attempts": 2,
+      "refusalReason": "max_live",
+      "refusalDetail": "node overseer: 2 live besides this lineage, of maxLive 2",
+      "form": null
+    },
+    {
+      "eventId": 2,
+      "kind": "question",
+      "subject": "q-4c1f9a",
+      "payload": "question opened",
+      "repeatCount": 1,
+      "created": "2026-09-09T06:55:00Z",
+      "updated": "2026-09-09T06:55:00Z",
+      "delivered": "2026-09-09T06:56:10Z",
+      "attempts": 1,
+      "form": "resume"
+    },
+    {
+      "eventId": 1,
+      "kind": "child",
+      "subject": "deleg-worker-alpha1a1",
+      "payload": "idle 5m, nothing reported",
+      "repeatCount": 1,
+      "created": "2026-09-09T06:20:00Z",
+      "updated": "2026-09-09T06:20:00Z",
+      "delivered": "2026-09-09T06:21:02Z",
+      "attempts": 1,
+      "form": "successor"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "totalFiles": 1110,
+  "healthyFiles": 1084,
+  "byLanguage": [
+    { "language": "cpp", "files": 812 },
+    { "language": "gdscript", "files": 201 },
+    { "language": "markdown", "files": 68 },
+    { "language": null, "files": 29 }
+  ]
+}

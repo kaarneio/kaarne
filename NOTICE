@@ -2,6 +2,9 @@ kaarne
 
 Copyright (C) 2026 Juri Malinen and kaarne contributors
 
+The software was developed with substantial AI assistance, using agentic coding tools orchestrated by kaarne itself.
+The architecture and design were directed by the author, who is responsible for what is released.
+
 This program is free software: you can redistribute it and/or modify it under
 the terms of the GNU Affero General Public License as published by the Free
 Software Foundation, either version 3 of the License, or (at your option) any
@@ -23,3 +26,8 @@ trademark law for use of some trade names, trademarks, or service marks), the
 copyright holders decline to grant rights under trademark law for use of the
 kaarne name, logo and other trade names, trademarks and service marks, except as
 permitted by the trademark policy in TRADEMARK.md.
+
+Third-party components bundled with or fetched at build time by this program
+keep their own licences; see THIRD_PARTY_NOTICES.md.
+
+How to contribute, and the per-file SPDX header rule: CONTRIBUTING.md.

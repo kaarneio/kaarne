@@ -1,0 +1,47 @@
+{
+  "accepted_proposal_id": null,
+  "anchor": null,
+  "answer": null,
+  "answer_attachments": [],
+  "answered_at": null,
+  "answered_by": null,
+  "attachments": [
+    {
+      "bytes": 42,
+      "mediaType": "image/gif",
+      "n": 0,
+      "name": "mockup-a.gif",
+      "url": "/api/work/questions/c97a9fa9955da46187eab81d13aaa801/attachments/0"
+    }
+  ],
+  "body": "Three attached; pick one.\n[attachment not delivered: mockup-b-4k.png (too large)]\n[attachment not delivered: notes.txt (not an image type: png, jpeg, gif or webp only)]",
+  "chosen_option": null,
+  "created_at": "2026-11-10T07:14:19Z",
+  "droppedAttachments": [
+    {
+      "mediaType": "image/png",
+      "name": "mockup-b-4k.png",
+      "reason": "too large"
+    },
+    {
+      "mediaType": "text/plain",
+      "name": "notes.txt",
+      "reason": "not an image type: png, jpeg, gif or webp only"
+    }
+  ],
+  "edit_history": [],
+  "links": [],
+  "options": [],
+  "ordinal": 3,
+  "plan_id": "bdf459b7af95047758951caa1874479a",
+  "priority": 1,
+  "proposals": [],
+  "question_id": "c97a9fa9955da46187eab81d13aaa801",
+  "ruled_by": "user",
+  "status": "open",
+  "tier": 2,
+  "tier_source": "asker",
+  "title": "Which of the three mockups is the task card?",
+  "updated_at": "2026-11-10T07:14:19Z",
+  "workspace_id": "ws-a"
+}

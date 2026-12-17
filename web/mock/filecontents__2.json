@@ -1,0 +1,64 @@
+{
+  "src/kaarne/Storage/WorkStore.cpp": {
+    "blobId": "c04e19a7d3b2", "byteLen": 214, "language": "cpp", "indexedAt": "2026-08-03 22:40:00",
+    "content": "// WorkStore.cpp (mock excerpt)\n\nstd::vector<Backlink> WorkStore::list_backlinks(TargetKind kind, std::string_view id) {\n  // ...\n}\n\nstd::optional<TaskId> origin_task_for_session(SessionId id);\n",
+    "symbols": [
+      { "symbolId": 48210, "name": "list_backlinks", "kind": "function", "startLine": 3534, "backlinkCount": 0 },
+      { "symbolId": 48377, "name": "origin_task_for_session", "kind": "function", "startLine": 5120, "backlinkCount": 0 },
+      { "symbolId": 48555, "name": "answer_question", "kind": "function", "startLine": 4210, "backlinkCount": 0 },
+      { "symbolId": 90001, "name": "fan_out_symbol", "kind": "function", "startLine": 100, "backlinkCount": 0 }
+    ],
+    "history": []
+  },
+  "src/kaarne/Storage/WorkStore.hpp": {
+    "blobId": "5be1a09c77d4", "byteLen": 118, "language": "cpp", "indexedAt": "2026-08-03 22:40:00",
+    "content": "// WorkStore.hpp (mock)\nclass WorkStore {};\nclass SqliteWorkStore : public WorkStore {};\n",
+    "symbols": [
+      { "symbolId": 60001, "name": "WorkStore", "kind": "class", "startLine": 2, "backlinkCount": 2 },
+      { "symbolId": 60002, "name": "SqliteWorkStore", "kind": "class", "startLine": 3, "backlinkCount": 0 }
+    ],
+    "history": []
+  },
+  "src/kaarne/Storage/Provenance.cpp": {
+    "blobId": "a41d9be6c3f0", "byteLen": 160, "language": "cpp", "indexedAt": "2026-08-03 22:40:00",
+    "content": "// Provenance.cpp (mock)\nprovenance_overlay(...) {}\nwhy_trail(...) {}\ncaused_trail(...) {}\n",
+    "symbols": [
+      { "symbolId": 52001, "name": "provenance_overlay", "kind": "function", "startLine": 2826, "backlinkCount": 3 },
+      { "symbolId": 52002, "name": "why_trail", "kind": "function", "startLine": 1204, "backlinkCount": 5 },
+      { "symbolId": 52003, "name": "caused_trail", "kind": "function", "startLine": 1890, "backlinkCount": 0 },
+      { "symbolId": 52004, "name": "provenance_changes", "kind": "function", "startLine": 4120, "backlinkCount": 0 }
+    ],
+    "history": []
+  },
+  "src/kaarne/Mcp/ApiRoutes.cpp": {
+    "blobId": "e7a2d6c1f093", "byteLen": 48, "language": "cpp", "indexedAt": "2026-08-03 22:40:00",
+    "content": "// ApiRoutes.cpp (mock)\n",
+    "symbols": [{ "symbolId": 53001, "name": "register_api_routes", "kind": "function", "startLine": 3729, "backlinkCount": 0 }], "history": []
+  },
+  "src/kaarne/Storage/Provenance.hpp": {
+    "blobId": "b7d20c4e91a3", "byteLen": 73, "language": "cpp", "indexedAt": "2026-08-03 22:40:00",
+    "content": "// Provenance.hpp (mock)\nstruct ChangedSymbol {};\nstruct ChangedFile {};\n",
+    "symbols": [
+      { "symbolId": 52010, "name": "ChangedSymbol", "kind": "struct", "startLine": 397, "backlinkCount": 0 },
+      { "symbolId": 52011, "name": "ChangedFile", "kind": "struct", "startLine": 424, "backlinkCount": 0 }
+    ],
+    "history": []
+  },
+  "src/kaarne/Mcp/Tools/Tool001.cpp": {
+    "blobId": "c19e3a07d5b2", "byteLen": 54, "language": "cpp", "indexedAt": "2026-08-03 22:40:00",
+    "content": "// Tool001.cpp (mock)\nprovenance_changes_json(...) {}\n",
+    "symbols": [
+      { "symbolId": 61001, "name": "provenance_changes_json", "kind": "function", "startLine": 1085, "backlinkCount": 0 }
+    ],
+    "history": []
+  },
+  "src/kaarne/Mcp/Tools/Tool002.cpp": {
+    "blobId": "d62f8b15c7e4", "byteLen": 46, "language": "cpp", "indexedAt": "2026-08-03 22:40:00",
+    "content": "// Tool002.cpp (mock)\ntest_changes_route() {}\n",
+    "symbols": [
+      { "symbolId": 61002, "name": "test_changes_route", "kind": "function", "startLine": 12, "backlinkCount": 0 },
+      { "symbolId": 61003, "name": "test_other_route", "kind": "function", "startLine": 90, "backlinkCount": 0 }
+    ],
+    "history": []
+  }
+}

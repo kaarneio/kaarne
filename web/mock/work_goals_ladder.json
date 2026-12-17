@@ -1,0 +1,1135 @@
+[
+  {
+    "goal_id": "g-pld1",
+    "workspace_id": "plans-demo",
+    "title": "V1 — Proof of Concept",
+    "summary": "Stand up the indexer and storage layer before anything else could be built on top.",
+    "status": "reached",
+    "ordinal": 1,
+    "created_at": "2026-07-01T09:00:00Z",
+    "updated_at": "2026-07-20T09:00:00Z",
+    "closed_at": "2026-07-20T09:00:00Z",
+    "close_note": "Indexer + storage layer landed end-to-end; V1 work built on top of it.",
+    "plan_counts": {
+      "total": 8,
+      "done": 8
+    },
+    "frozen_at": null,
+    "released_sha": "2c9e41b7a0d3e5f6978a1b2c3d4e5f60718293a4",
+    "release_note": "## v0.1.0 — Bootstrap\n\nThe indexer and the storage layer, end to end.",
+    "tag": "v1.0.0",
+    "lifecycle": "released",
+    "stages": []
+  },
+  {
+    "goal_id": "g-pld2",
+    "workspace_id": "plans-demo",
+    "title": "V2 — Polishing the Edges",
+    "summary": "Stand up the indexer and storage layer before anything else could be built on top.",
+    "status": "reached",
+    "ordinal": 2,
+    "created_at": "2026-07-01T09:00:00Z",
+    "updated_at": "2026-07-20T09:00:00Z",
+    "closed_at": "2026-07-20T09:00:00Z",
+    "close_note": "Indexer + storage layer landed end-to-end; V1 work built on top of it.",
+    "plan_counts": {
+      "total": 7,
+      "done": 7
+    },
+    "frozen_at": null,
+    "released_sha": "2c9e41b7a0d3e5f6978a1b2c3d4e5f60718293a4",
+    "release_note": "## v0.1.0 — Bootstrap\n\nThe indexer and the storage layer, end to end.",
+    "tag": "v2.0.0",
+    "lifecycle": "released",
+    "stages": []
+  },
+  {
+    "goal_id": "g-pld3",
+    "workspace_id": "plans-demo",
+    "title": "V3 — Going All In",
+    "summary": "Kaarne Desktop evolves from a thin dashboard shell into a full agentic orchestrator — the SaaS layer replaced, official harnesses run through Kaarne, local models plug in.",
+    "status": "current",
+    "ordinal": 3,
+    "created_at": "2026-08-17T09:00:00Z",
+    "updated_at": "2026-10-10T09:00:00Z",
+    "closed_at": null,
+    "close_note": null,
+    "plan_counts": {
+      "total": 41,
+      "done": 34
+    },
+    "loose_task_counts": {
+      "total": 19,
+      "done": 19
+    },
+    "tag": "v3.0.0",
+    "frozen_at": null,
+    "released_sha": null,
+    "release_note": "## v3.0.0 — Going All In\n\nKaarne runs the harness. Claude Code and Codex sessions launch, rotate and report through Kaarne; worktrees are provisioned per session; the merge chain is attested (full and web gates) and guarded ff-only.\n\n### Landed\n- Orchestrator: launch / handoff / fanout / wait / report, role profiles and policy, context rotation lineage\n- Build: Kaarne owns the build — build jobs, gate attestations, the web lane\n- Codex re-port: harness-agnostic storage and process layer\n- Local models: Ollama / llama.cpp providers, context preflight\n\n### Not in this release\n- Shared build cache (→ V4), Provenance Map (→ V4)",
+    "lifecycle": "open",
+    "gates": [
+      {
+        "gateId": "gg-pld3-r1",
+        "kind": "members_done",
+        "stageId": null,
+        "title": "All member plans done",
+        "state": "red",
+        "detail": "33 / 38 — open: 75, 76, 81, 83, 68",
+        "tickedBy": null,
+        "tickedAt": null,
+        "note": null
+      },
+      {
+        "gateId": "gg-pld3-r2",
+        "kind": "questions_closed",
+        "stageId": null,
+        "title": "No open questions on member plans",
+        "state": "red",
+        "detail": "2 open — Q8, Q9 of REPO-STRUCTURE-DIRECTION",
+        "tickedBy": null,
+        "tickedAt": null,
+        "note": null
+      },
+      {
+        "gateId": "gg-pld3-r3",
+        "kind": "tip_attested_full",
+        "stageId": null,
+        "title": "Tip attested — full suite",
+        "state": "green",
+        "detail": "tip 9eb97223 · ga_5a7c · 2,721 cases · bj_0c41d9e2",
+        "tickedBy": null,
+        "tickedAt": null,
+        "note": null
+      },
+      {
+        "gateId": "gg-pld3-r4",
+        "kind": "tip_attested_web",
+        "stageId": null,
+        "title": "Tip attested — web suite",
+        "state": "green",
+        "detail": "tip 9eb97223 · scope=web attestation ga_1d83 · 1,632 cases",
+        "tickedBy": null,
+        "tickedAt": null,
+        "note": null
+      },
+      {
+        "gateId": "gg-pld3-r5",
+        "kind": "manual",
+        "stageId": null,
+        "title": "Codex branch stays out",
+        "state": "ticked",
+        "detail": "ticked by devuser",
+        "tickedBy": "devuser",
+        "tickedAt": "2026-10-05T10:00:00Z",
+        "note": "the branch is never merged (decision e89bf05f)"
+      },
+      {
+        "gateId": "gg-pld3-r6",
+        "kind": "manual",
+        "stageId": null,
+        "title": "Release note reviewed by the owner",
+        "state": "unticked",
+        "detail": "not ticked",
+        "tickedBy": null,
+        "tickedAt": null,
+        "note": null
+      }
+    ],
+    "stagePassed": [
+      {
+        "stageId": "s-pld3-1",
+        "title": "Runner Core",
+        "state": "green",
+        "detail": "passed 2026-08-29T16:00:00Z"
+      },
+      {
+        "stageId": "s-pld3-2",
+        "title": "Renderer & Provider Surfaces",
+        "state": "green",
+        "detail": "passed 2026-09-08T17:30:00Z"
+      },
+      {
+        "stageId": "s-pld3-3",
+        "title": "Orchestrator Assembly",
+        "state": "green",
+        "detail": "passed 2026-09-30T18:00:00Z"
+      },
+      {
+        "stageId": "s-pld3-4",
+        "title": "Worktree Isolation",
+        "state": "red",
+        "detail": "open — not passed yet"
+      },
+      {
+        "stageId": "s-pld3-5",
+        "title": "Grinding the Edges",
+        "state": "red",
+        "detail": "open — not passed yet"
+      }
+    ],
+    "reviews": [
+      {
+        "reviewId": "rv-v3-1",
+        "subjectKind": "stage",
+        "subjectId": "s-pld3-3",
+        "reviewer": "devuser",
+        "verdict": "approve",
+        "note": "redeploy #25 ran the merge train for a day",
+        "createdAt": "2026-09-30T17:58:00Z"
+      },
+      {
+        "reviewId": "rv-v3-2",
+        "subjectKind": "task",
+        "subjectId": "t-82-2",
+        "reviewer": "verifier-3b8e",
+        "verdict": "approve",
+        "note": null,
+        "createdAt": "2026-10-10T08:40:00Z"
+      }
+    ],
+    "changeCounts": {
+      "gated": 3,
+      "landed": 212
+    },
+    "stages": [
+      {
+        "stage_id": "s-pld3-1",
+        "goal_id": "g-pld3",
+        "title": "Runner Core",
+        "body": null,
+        "ordinal": 1,
+        "status": "passed",
+        "created_at": "2026-08-17T09:05:00Z",
+        "updated_at": "2026-08-29T16:00:00Z",
+        "closed_at": "2026-08-29T16:00:00Z",
+        "close_note": null,
+        "openedAt": "2026-08-17T09:10:00Z",
+        "passedAt": "2026-08-29T16:00:00Z",
+        "gates": [
+          {
+            "gateId": "gg-pld3-1-a",
+            "kind": "members_done",
+            "stageId": "s-pld3-1",
+            "title": "All plans of this stage done",
+            "state": "green",
+            "detail": "3 / 3",
+            "tickedBy": null,
+            "tickedAt": null,
+            "note": null
+          },
+          {
+            "gateId": "gg-pld3-1-b",
+            "kind": "questions_closed",
+            "stageId": "s-pld3-1",
+            "title": "No open questions on them",
+            "state": "green",
+            "detail": "0 open",
+            "tickedBy": null,
+            "tickedAt": null,
+            "note": null
+          },
+          {
+            "gateId": "gg-pld3-1-c",
+            "kind": "last_landed_attested",
+            "stageId": "s-pld3-1",
+            "title": "Last landed change attested",
+            "state": "green",
+            "detail": "c4e2a01b · ga_0b3d · full",
+            "tickedBy": null,
+            "tickedAt": null,
+            "note": null
+          },
+          {
+            "gateId": "gg-pld3-1-d",
+            "kind": "manual",
+            "stageId": "s-pld3-1",
+            "title": "Owner: a Chief launches a Claude session end to end",
+            "state": "ticked",
+            "detail": "ticked by devuser",
+            "tickedBy": "devuser",
+            "tickedAt": "2026-08-29T15:55:00Z",
+            "note": "launched, rotated, reported — end to end"
+          }
+        ],
+        "review": {
+          "approved": true,
+          "by": "devuser",
+          "at": "2026-08-29T15:58:00Z"
+        },
+        "plans": {
+          "done": 3,
+          "total": 3,
+          "open": []
+        },
+        "landed": 41,
+        "redAfterPass": false
+      },
+      {
+        "stage_id": "s-pld3-2",
+        "goal_id": "g-pld3",
+        "title": "Renderer & Provider Surfaces",
+        "body": null,
+        "ordinal": 2,
+        "status": "passed",
+        "created_at": "2026-08-17T09:05:00Z",
+        "updated_at": "2026-09-08T17:30:00Z",
+        "closed_at": "2026-09-08T17:30:00Z",
+        "close_note": null,
+        "openedAt": "2026-08-29T16:01:00Z",
+        "passedAt": "2026-09-08T17:30:00Z",
+        "gates": [
+          {
+            "gateId": "gg-pld3-2-a",
+            "kind": "members_done",
+            "stageId": "s-pld3-2",
+            "title": "All plans of this stage done",
+            "state": "green",
+            "detail": "3 / 3",
+            "tickedBy": null,
+            "tickedAt": null,
+            "note": null
+          },
+          {
+            "gateId": "gg-pld3-2-b",
+            "kind": "questions_closed",
+            "stageId": "s-pld3-2",
+            "title": "No open questions on them",
+            "state": "green",
+            "detail": "0 open",
+            "tickedBy": null,
+            "tickedAt": null,
+            "note": null
+          },
+          {
+            "gateId": "gg-pld3-2-c",
+            "kind": "last_landed_attested",
+            "stageId": "s-pld3-2",
+            "title": "Last landed change attested",
+            "state": "green",
+            "detail": "7a1d93e0 · ga_44c1 · full",
+            "tickedBy": null,
+            "tickedAt": null,
+            "note": null
+          },
+          {
+            "gateId": "gg-pld3-2-d",
+            "kind": "manual",
+            "stageId": "s-pld3-2",
+            "title": "Owner: transcripts render on the live dashboard",
+            "state": "ticked",
+            "detail": "ticked by devuser",
+            "tickedBy": "devuser",
+            "tickedAt": "2026-09-08T17:20:00Z",
+            "note": null
+          }
+        ],
+        "review": {
+          "approved": true,
+          "by": "devuser",
+          "at": "2026-09-08T17:28:00Z"
+        },
+        "plans": {
+          "done": 3,
+          "total": 3,
+          "open": []
+        },
+        "landed": 38,
+        "redAfterPass": false
+      },
+      {
+        "stage_id": "s-pld3-3",
+        "goal_id": "g-pld3",
+        "title": "Orchestrator Assembly",
+        "body": null,
+        "ordinal": 3,
+        "status": "passed",
+        "created_at": "2026-08-17T09:05:00Z",
+        "updated_at": "2026-09-30T18:00:00Z",
+        "closed_at": "2026-09-30T18:00:00Z",
+        "close_note": null,
+        "openedAt": "2026-09-08T17:31:00Z",
+        "passedAt": "2026-09-30T18:00:00Z",
+        "gates": [
+          {
+            "gateId": "gg-pld3-3-a",
+            "kind": "members_done",
+            "stageId": "s-pld3-3",
+            "title": "All plans of this stage done",
+            "state": "green",
+            "detail": "6 / 6",
+            "tickedBy": null,
+            "tickedAt": null,
+            "note": null
+          },
+          {
+            "gateId": "gg-pld3-3-b",
+            "kind": "questions_closed",
+            "stageId": "s-pld3-3",
+            "title": "No open questions on them",
+            "state": "green",
+            "detail": "0 open",
+            "tickedBy": null,
+            "tickedAt": null,
+            "note": null
+          },
+          {
+            "gateId": "gg-pld3-3-c",
+            "kind": "last_landed_attested",
+            "stageId": "s-pld3-3",
+            "title": "Last landed change attested",
+            "state": "green",
+            "detail": "6235b83e · ga_0b3d · full",
+            "tickedBy": null,
+            "tickedAt": null,
+            "note": null
+          },
+          {
+            "gateId": "gg-pld3-3-d",
+            "kind": "manual",
+            "stageId": "s-pld3-3",
+            "title": "Owner: redeploy #25 runs the merge train for a day",
+            "state": "ticked",
+            "detail": "ticked by devuser",
+            "tickedBy": "devuser",
+            "tickedAt": "2026-09-30T17:50:00Z",
+            "note": null
+          }
+        ],
+        "review": {
+          "approved": true,
+          "by": "devuser",
+          "at": "2026-09-30T17:58:00Z"
+        },
+        "plans": {
+          "done": 6,
+          "total": 6,
+          "open": []
+        },
+        "landed": 97,
+        "redAfterPass": false
+      },
+      {
+        "stage_id": "s-pld3-4",
+        "goal_id": "g-pld3",
+        "title": "Worktree Isolation",
+        "body": "Every lane builds in its **own** worktree and build dir; the shared cache is read-mostly.\n\n- three lanes build on one shared cache without a rebuild\n- a reaped worktree leaves no build dir behind",
+        "ordinal": 4,
+        "status": "open",
+        "created_at": "2026-08-17T09:05:00Z",
+        "updated_at": "2026-10-10T09:00:00Z",
+        "closed_at": null,
+        "close_note": null,
+        "openedAt": "2026-09-30T18:01:00Z",
+        "passedAt": null,
+        "gates": [
+          {
+            "gateId": "gg-pld3-4-a",
+            "kind": "members_done",
+            "stageId": "s-pld3-4",
+            "title": "All plans of this stage done",
+            "state": "red",
+            "detail": "0 / 3 — open: 68, 80, SQLite and server-side latency",
+            "tickedBy": null,
+            "tickedAt": null,
+            "note": null
+          },
+          {
+            "gateId": "gg-pld3-4-b",
+            "kind": "questions_closed",
+            "stageId": "s-pld3-4",
+            "title": "No open questions on them",
+            "state": "green",
+            "detail": "0 open",
+            "tickedBy": null,
+            "tickedAt": null,
+            "note": null
+          },
+          {
+            "gateId": "gg-pld3-4-c",
+            "kind": "last_landed_attested",
+            "stageId": "s-pld3-4",
+            "title": "Last landed change attested",
+            "state": "green",
+            "detail": "74dea4fd · ga_8f6e · full · bj_8f6ed82e",
+            "tickedBy": null,
+            "tickedAt": null,
+            "note": null
+          },
+          {
+            "gateId": "gg-pld3-4-d",
+            "kind": "manual",
+            "stageId": "s-pld3-4",
+            "title": "Owner: three lanes build on one shared cache (S2.5 acceptance, seen live)",
+            "state": "unticked",
+            "detail": "not ticked",
+            "tickedBy": null,
+            "tickedAt": null,
+            "note": null
+          },
+          {
+            "gateId": "gg-pld3-4-e",
+            "kind": "manual",
+            "stageId": "s-pld3-4",
+            "title": "Owner: a worktree reaped with its build dir gone leaves no orphan",
+            "state": "unticked",
+            "detail": "not ticked",
+            "tickedBy": null,
+            "tickedAt": null,
+            "note": null
+          }
+        ],
+        "review": {
+          "approved": false,
+          "by": null,
+          "at": null
+        },
+        "plans": {
+          "done": 0,
+          "total": 3,
+          "open": [
+            {
+              "planId": "p-68",
+              "title": "68 — Shared Build Cache and Lean Worktrees: One Build for a Hundred Agents"
+            },
+            {
+              "planId": "p-80",
+              "title": "80 — The Web Lane: a web test job without the gate lock, and a guarded merge for web-only changes"
+            },
+            {
+              "planId": "p-sqlite",
+              "title": "SQLite and server-side latency: cross-process contention, write batching, and 5–20-project readiness"
+            }
+          ]
+        },
+        "landed": 23,
+        "redAfterPass": false
+      },
+      {
+        "stage_id": "s-pld3-5",
+        "goal_id": "g-pld3",
+        "title": "Grinding the Edges",
+        "body": "The rough edges the owner keeps hitting, in no order: local models end to end, the phone landing page.",
+        "ordinal": null,
+        "status": "open",
+        "created_at": "2026-08-17T09:05:00Z",
+        "updated_at": "2026-10-10T09:00:00Z",
+        "closed_at": null,
+        "close_note": null,
+        "openedAt": "2026-08-17T09:10:00Z",
+        "passedAt": null,
+        "gates": [
+          {
+            "gateId": "gg-pld3-5-a",
+            "kind": "members_done",
+            "stageId": "s-pld3-5",
+            "title": "All plans of this lane done",
+            "state": "red",
+            "detail": "2 / 6 — open: 75, 76, 81, 83",
+            "tickedBy": null,
+            "tickedAt": null,
+            "note": null
+          },
+          {
+            "gateId": "gg-pld3-5-b",
+            "kind": "questions_closed",
+            "stageId": "s-pld3-5",
+            "title": "No open questions on them",
+            "state": "red",
+            "detail": "2 open — Q8, Q9 of REPO-STRUCTURE-DIRECTION",
+            "tickedBy": null,
+            "tickedAt": null,
+            "note": null
+          },
+          {
+            "gateId": "gg-pld3-5-c",
+            "kind": "last_landed_attested",
+            "stageId": "s-pld3-5",
+            "title": "Last landed change attested",
+            "state": "green",
+            "detail": "9eb97223 · ga_5a7c · full · bj_0c41d9e2",
+            "tickedBy": null,
+            "tickedAt": null,
+            "note": null
+          },
+          {
+            "gateId": "gg-pld3-5-d",
+            "kind": "manual",
+            "stageId": "s-pld3-5",
+            "title": "Owner: L7c embeddings live acceptance (user present)",
+            "state": "unticked",
+            "detail": "not ticked",
+            "tickedBy": null,
+            "tickedAt": null,
+            "note": null
+          },
+          {
+            "gateId": "gg-pld3-5-e",
+            "kind": "manual",
+            "stageId": "s-pld3-5",
+            "title": "Owner: phone landing page walk-through",
+            "state": "unticked",
+            "detail": "not ticked",
+            "tickedBy": null,
+            "tickedAt": null,
+            "note": null
+          }
+        ],
+        "review": {
+          "approved": false,
+          "by": null,
+          "at": null
+        },
+        "plans": {
+          "done": 2,
+          "total": 6,
+          "open": [
+            {
+              "planId": "p-75",
+              "title": "75 — Codex Re-Port: harness-agnostic storage, process layer and session adapters landed on the tip slice by slice"
+            },
+            {
+              "planId": "p-76",
+              "title": "76 — Local Models for Good: Ollama and llama.cpp as separate providers, agent sessions on local endpoints, context preflight, and real embeddings/generation"
+            },
+            {
+              "planId": "p-81",
+              "title": "81 — The Mobile Channel: a minimal phone interface on the local network for questions, plans, Ask AI and the Inbox"
+            },
+            {
+              "planId": "p-83",
+              "title": "83 — The Whole Window in the Card and Panel Style"
+            }
+          ]
+        },
+        "landed": 13,
+        "redAfterPass": false
+      }
+    ],
+    "tipSha": "9eb972230123456789abcdef0123456789abcdef",
+    "tipNote": null
+  },
+  {
+    "goal_id": "g-pld4",
+    "workspace_id": "plans-demo",
+    "title": "V4 — Installer, Config, Full Package",
+    "summary": "The installer, config and full-package story running easily, with real testing from the user's perspective.",
+    "status": "planned",
+    "ordinal": 4,
+    "created_at": "2026-08-17T09:01:00Z",
+    "updated_at": "2026-10-05T09:00:00Z",
+    "closed_at": null,
+    "close_note": null,
+    "plan_counts": {
+      "total": 5,
+      "done": 0
+    },
+    "loose_task_counts": {
+      "total": 0,
+      "done": 0
+    },
+    "tag": "v4.0.0",
+    "frozen_at": null,
+    "released_sha": null,
+    "release_note": null,
+    "lifecycle": "planned",
+    "gates": [
+      {
+        "gateId": "gg-pld4-r1",
+        "kind": "members_done",
+        "stageId": null,
+        "title": "All member plans done",
+        "state": "red",
+        "detail": "0 / 5 — open: all five",
+        "tickedBy": null,
+        "tickedAt": null,
+        "note": null
+      },
+      {
+        "gateId": "gg-pld4-r2",
+        "kind": "questions_closed",
+        "stageId": null,
+        "title": "No open questions on member plans",
+        "state": "green",
+        "detail": "0 open",
+        "tickedBy": null,
+        "tickedAt": null,
+        "note": null
+      },
+      {
+        "gateId": "gg-pld4-r3",
+        "kind": "tip_attested_full",
+        "stageId": null,
+        "title": "Tip attested — full suite",
+        "state": "green",
+        "detail": "tip 9eb97223 · ga_5a7c · 2,721 cases · bj_0c41d9e2",
+        "tickedBy": null,
+        "tickedAt": null,
+        "note": null
+      },
+      {
+        "gateId": "gg-pld4-r4",
+        "kind": "tip_attested_web",
+        "stageId": null,
+        "title": "Tip attested — web suite",
+        "state": "green",
+        "detail": "tip 9eb97223 · scope=web attestation ga_1d83 · 1,632 cases",
+        "tickedBy": null,
+        "tickedAt": null,
+        "note": null
+      }
+    ],
+    "stagePassed": [
+      {
+        "stageId": "s-pld4-arc",
+        "title": "Install Arc",
+        "state": "red",
+        "detail": "planned — not passed yet"
+      }
+    ],
+    "reviews": [],
+    "changeCounts": {
+      "gated": 0,
+      "landed": 0
+    },
+    "stages": [
+      {
+        "stage_id": "s-pld4-arc",
+        "goal_id": "g-pld4",
+        "title": "Install Arc",
+        "body": null,
+        "ordinal": null,
+        "status": "planned",
+        "created_at": "2026-08-17T09:06:00Z",
+        "updated_at": "2026-08-17T09:06:00Z",
+        "closed_at": null,
+        "close_note": null,
+        "openedAt": null,
+        "passedAt": null,
+        "gates": [
+          {
+            "gateId": "gg-pld4-a-1",
+            "kind": "members_done",
+            "stageId": "s-pld4-arc",
+            "title": "All plans of this lane done",
+            "state": "red",
+            "detail": "0 / 5",
+            "tickedBy": null,
+            "tickedAt": null,
+            "note": null
+          },
+          {
+            "gateId": "gg-pld4-a-2",
+            "kind": "questions_closed",
+            "stageId": "s-pld4-arc",
+            "title": "No open questions on them",
+            "state": "green",
+            "detail": "0 open",
+            "tickedBy": null,
+            "tickedAt": null,
+            "note": null
+          },
+          {
+            "gateId": "gg-pld4-a-3",
+            "kind": "last_landed_attested",
+            "stageId": "s-pld4-arc",
+            "title": "Last landed change attested",
+            "state": "unknown",
+            "detail": "nothing landed in this lane yet",
+            "tickedBy": null,
+            "tickedAt": null,
+            "note": null
+          }
+        ],
+        "review": {
+          "approved": false,
+          "by": null,
+          "at": null
+        },
+        "plans": {
+          "done": 0,
+          "total": 5,
+          "open": [
+            {
+              "planId": "p-installer",
+              "title": "Installer and first-run config"
+            }
+          ]
+        },
+        "landed": 0,
+        "redAfterPass": false
+      }
+    ],
+    "tipSha": "9eb972230123456789abcdef0123456789abcdef",
+    "tipNote": null
+  },
+  {
+    "goal_id": "g-pld5",
+    "workspace_id": "plans-demo",
+    "title": "V5 — Git Integration",
+    "summary": "Git as a first-class surface: backend core, the Git page, commit and compose, the release flow.",
+    "status": "planned",
+    "ordinal": 5,
+    "created_at": "2026-08-17T09:01:00Z",
+    "updated_at": "2026-10-05T09:00:00Z",
+    "closed_at": null,
+    "close_note": null,
+    "plan_counts": {
+      "total": 7,
+      "done": 0
+    },
+    "loose_task_counts": {
+      "total": 0,
+      "done": 0
+    },
+    "tag": "v5.0.0",
+    "frozen_at": null,
+    "released_sha": null,
+    "release_note": null,
+    "lifecycle": "planned",
+    "gates": [
+      {
+        "gateId": "gg-pld5-r1",
+        "kind": "members_done",
+        "stageId": null,
+        "title": "All member plans done",
+        "state": "red",
+        "detail": "0 / 5 — open: all five",
+        "tickedBy": null,
+        "tickedAt": null,
+        "note": null
+      },
+      {
+        "gateId": "gg-pld5-r2",
+        "kind": "questions_closed",
+        "stageId": null,
+        "title": "No open questions on member plans",
+        "state": "green",
+        "detail": "0 open",
+        "tickedBy": null,
+        "tickedAt": null,
+        "note": null
+      },
+      {
+        "gateId": "gg-pld5-r3",
+        "kind": "tip_attested_full",
+        "stageId": null,
+        "title": "Tip attested — full suite",
+        "state": "green",
+        "detail": "tip 9eb97223 · ga_5a7c · 2,721 cases · bj_0c41d9e2",
+        "tickedBy": null,
+        "tickedAt": null,
+        "note": null
+      },
+      {
+        "gateId": "gg-pld5-r4",
+        "kind": "tip_attested_web",
+        "stageId": null,
+        "title": "Tip attested — web suite",
+        "state": "green",
+        "detail": "tip 9eb97223 · scope=web attestation ga_1d83 · 1,632 cases",
+        "tickedBy": null,
+        "tickedAt": null,
+        "note": null
+      }
+    ],
+    "stagePassed": [
+      {
+        "stageId": "s-pld5-g1",
+        "title": "Backend Core",
+        "state": "red",
+        "detail": "planned — not passed yet"
+      },
+      {
+        "stageId": "s-pld5-g2",
+        "title": "Git Page",
+        "state": "red",
+        "detail": "planned — not passed yet"
+      },
+      {
+        "stageId": "s-pld5-g3",
+        "title": "Commit & Compose",
+        "state": "red",
+        "detail": "planned — not passed yet"
+      },
+      {
+        "stageId": "s-pld5-g4",
+        "title": "Release Flow",
+        "state": "red",
+        "detail": "planned — not passed yet"
+      }
+    ],
+    "reviews": [],
+    "changeCounts": {
+      "gated": 0,
+      "landed": 0
+    },
+    "stages": [
+      {
+        "stage_id": "s-pld5-g1",
+        "goal_id": "g-pld5",
+        "title": "Backend Core",
+        "body": null,
+        "ordinal": 1,
+        "status": "planned",
+        "created_at": "2026-08-17T09:06:00Z",
+        "updated_at": "2026-08-17T09:06:00Z",
+        "closed_at": null,
+        "close_note": null,
+        "openedAt": null,
+        "passedAt": null,
+        "gates": [
+          {
+            "gateId": "gg-pld5-g1-1",
+            "kind": "members_done",
+            "stageId": "s-pld5-g1",
+            "title": "All plans of this lane done",
+            "state": "red",
+            "detail": "0 / 5",
+            "tickedBy": null,
+            "tickedAt": null,
+            "note": null
+          },
+          {
+            "gateId": "gg-pld5-g1-2",
+            "kind": "questions_closed",
+            "stageId": "s-pld5-g1",
+            "title": "No open questions on them",
+            "state": "green",
+            "detail": "0 open",
+            "tickedBy": null,
+            "tickedAt": null,
+            "note": null
+          },
+          {
+            "gateId": "gg-pld5-g1-3",
+            "kind": "last_landed_attested",
+            "stageId": "s-pld5-g1",
+            "title": "Last landed change attested",
+            "state": "unknown",
+            "detail": "nothing landed in this lane yet",
+            "tickedBy": null,
+            "tickedAt": null,
+            "note": null
+          }
+        ],
+        "review": {
+          "approved": false,
+          "by": null,
+          "at": null
+        },
+        "plans": {
+          "done": 0,
+          "total": 5,
+          "open": [
+            {
+              "planId": "p-installer",
+              "title": "Installer and first-run config"
+            }
+          ]
+        },
+        "landed": 0,
+        "redAfterPass": false
+      },
+      {
+        "stage_id": "s-pld5-g2",
+        "goal_id": "g-pld5",
+        "title": "Git Page",
+        "body": null,
+        "ordinal": 2,
+        "status": "planned",
+        "created_at": "2026-08-17T09:06:00Z",
+        "updated_at": "2026-08-17T09:06:00Z",
+        "closed_at": null,
+        "close_note": null,
+        "openedAt": null,
+        "passedAt": null,
+        "gates": [
+          {
+            "gateId": "gg-pld5-g2-1",
+            "kind": "members_done",
+            "stageId": "s-pld5-g2",
+            "title": "All plans of this lane done",
+            "state": "red",
+            "detail": "0 / 5",
+            "tickedBy": null,
+            "tickedAt": null,
+            "note": null
+          },
+          {
+            "gateId": "gg-pld5-g2-2",
+            "kind": "questions_closed",
+            "stageId": "s-pld5-g2",
+            "title": "No open questions on them",
+            "state": "green",
+            "detail": "0 open",
+            "tickedBy": null,
+            "tickedAt": null,
+            "note": null
+          },
+          {
+            "gateId": "gg-pld5-g2-3",
+            "kind": "last_landed_attested",
+            "stageId": "s-pld5-g2",
+            "title": "Last landed change attested",
+            "state": "unknown",
+            "detail": "nothing landed in this lane yet",
+            "tickedBy": null,
+            "tickedAt": null,
+            "note": null
+          }
+        ],
+        "review": {
+          "approved": false,
+          "by": null,
+          "at": null
+        },
+        "plans": {
+          "done": 0,
+          "total": 5,
+          "open": [
+            {
+              "planId": "p-installer",
+              "title": "Installer and first-run config"
+            }
+          ]
+        },
+        "landed": 0,
+        "redAfterPass": false
+      },
+      {
+        "stage_id": "s-pld5-g3",
+        "goal_id": "g-pld5",
+        "title": "Commit & Compose",
+        "body": null,
+        "ordinal": 3,
+        "status": "planned",
+        "created_at": "2026-08-17T09:06:00Z",
+        "updated_at": "2026-08-17T09:06:00Z",
+        "closed_at": null,
+        "close_note": null,
+        "openedAt": null,
+        "passedAt": null,
+        "gates": [
+          {
+            "gateId": "gg-pld5-g3-1",
+            "kind": "members_done",
+            "stageId": "s-pld5-g3",
+            "title": "All plans of this lane done",
+            "state": "red",
+            "detail": "0 / 5",
+            "tickedBy": null,
+            "tickedAt": null,
+            "note": null
+          },
+          {
+            "gateId": "gg-pld5-g3-2",
+            "kind": "questions_closed",
+            "stageId": "s-pld5-g3",
+            "title": "No open questions on them",
+            "state": "green",
+            "detail": "0 open",
+            "tickedBy": null,
+            "tickedAt": null,
+            "note": null
+          },
+          {
+            "gateId": "gg-pld5-g3-3",
+            "kind": "last_landed_attested",
+            "stageId": "s-pld5-g3",
+            "title": "Last landed change attested",
+            "state": "unknown",
+            "detail": "nothing landed in this lane yet",
+            "tickedBy": null,
+            "tickedAt": null,
+            "note": null
+          }
+        ],
+        "review": {
+          "approved": false,
+          "by": null,
+          "at": null
+        },
+        "plans": {
+          "done": 0,
+          "total": 5,
+          "open": [
+            {
+              "planId": "p-installer",
+              "title": "Installer and first-run config"
+            }
+          ]
+        },
+        "landed": 0,
+        "redAfterPass": false
+      },
+      {
+        "stage_id": "s-pld5-g4",
+        "goal_id": "g-pld5",
+        "title": "Release Flow",
+        "body": null,
+        "ordinal": 4,
+        "status": "planned",
+        "created_at": "2026-08-17T09:06:00Z",
+        "updated_at": "2026-08-17T09:06:00Z",
+        "closed_at": null,
+        "close_note": null,
+        "openedAt": null,
+        "passedAt": null,
+        "gates": [
+          {
+            "gateId": "gg-pld5-g4-1",
+            "kind": "members_done",
+            "stageId": "s-pld5-g4",
+            "title": "All plans of this lane done",
+            "state": "red",
+            "detail": "0 / 5",
+            "tickedBy": null,
+            "tickedAt": null,
+            "note": null
+          },
+          {
+            "gateId": "gg-pld5-g4-2",
+            "kind": "questions_closed",
+            "stageId": "s-pld5-g4",
+            "title": "No open questions on them",
+            "state": "green",
+            "detail": "0 open",
+            "tickedBy": null,
+            "tickedAt": null,
+            "note": null
+          },
+          {
+            "gateId": "gg-pld5-g4-3",
+            "kind": "last_landed_attested",
+            "stageId": "s-pld5-g4",
+            "title": "Last landed change attested",
+            "state": "unknown",
+            "detail": "nothing landed in this lane yet",
+            "tickedBy": null,
+            "tickedAt": null,
+            "note": null
+          }
+        ],
+        "review": {
+          "approved": false,
+          "by": null,
+          "at": null
+        },
+        "plans": {
+          "done": 0,
+          "total": 5,
+          "open": [
+            {
+              "planId": "p-installer",
+              "title": "Installer and first-run config"
+            }
+          ]
+        },
+        "landed": 0,
+        "redAfterPass": false
+      }
+    ],
+    "tipSha": "9eb972230123456789abcdef0123456789abcdef",
+    "tipNote": null
+  }
+]

@@ -1,0 +1,50 @@
+{
+  "kaarneOrgChart": 1,
+  "name": "engineering-v1",
+  "kind": "engineering",
+  "enforcement": "enforce",
+  "workspaceDefault": false,
+  "user": { "id": "owner", "principal": "owner", "rules": ["tier3"], "reach": "inbox" },
+  "questionClasses": [
+    { "tier": 1, "name": "routine",
+      "matches": ["next task", "relaunch", "retry gate once", "codex read-only approval"],
+      "ruledBy": "chief", "tell": [] },
+    { "tier": 2, "name": "design within the plan",
+      "matches": ["option pick inside plan scope", "split tasks", "merge tasks", "variant choice"],
+      "ruledBy": "owner", "tell": [] },
+    { "tier": 3, "name": "high risk",
+      "matches": ["deploy", "delete", "force-push", "migrate", "money", "external service", "credential", "org chart"],
+      "ruledBy": "owner", "tell": [] }
+  ],
+  "nodes": [
+    { "id": "chief", "title": "Chief", "policy": "chief", "variants": ["claude"], "reportsTo": "owner",
+      "residency": "resident",
+      "maxLive": 1, "stopLaunchingAt": 1,
+      "mayLaunch": ["overseer", "planner"],
+      "rules": ["tier1"], "mayRedirectUp": true },
+    { "id": "planner", "title": "Planner", "policy": "planner", "variants": ["claude", "codex"], "reportsTo": "chief",
+      "maxLive": 2, "rules": [] },
+    { "id": "overseer", "title": "Overseer", "policy": "overseer",
+      "variants": ["claude", { "key": "codex", "maxShare": 0.5 }], "reportsTo": "chief",
+      "residency": "heartbeat",
+      "run": { "maxTurns": 40, "maxMinutes": 60, "maxTokensW": 0 },
+      "maxLive": 6, "stopLaunchingAt": 5, "maxChildren": 4,
+      "mayLaunch": ["implementer", "senior-implementer", "verifier", "investigator"],
+      "rules": [] },
+    { "id": "implementer", "title": "Implementer", "policy": "implementer",
+      "variants": ["claude", "claude-api", "codex"], "reportsTo": "overseer",
+      "maxLive": 12, "maxPerParent": 3 },
+    { "id": "senior-implementer", "title": "Senior Implementer", "policy": "senior-implementer",
+      "variants": ["claude"], "reportsTo": "overseer",
+      "maxLive": 2, "launchNeedsOkFrom": "chief" },
+    { "id": "verifier", "title": "Verifier", "policy": "verifier", "variants": ["claude"], "reportsTo": "overseer",
+      "maxLive": 6, "maxPerParent": 1 },
+    { "id": "investigator", "title": "Investigator", "policy": "investigator",
+      "variants": ["claude", "codex"], "reportsTo": "overseer", "maxLive": 4 }
+  ],
+  "flows": [
+    { "at": "overseer", "kind": "engineering",
+      "steps": ["implement", "verify", "lane_merge", "merge"],
+      "daemonAdvances": true }
+  ]
+}

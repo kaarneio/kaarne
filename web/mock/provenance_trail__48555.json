@@ -1,0 +1,19 @@
+{
+  "root": {"kind":"symbol","id":"48555"},
+  "direction": "why",
+  "nodes": [
+    {"id":"symbol:48555","kind":"symbol","title":"answer_question","subtitle":"src/kaarne/Storage/WorkStore.cpp:4210","status":null,"href":null,"stale":false},
+    {"id":"commit:56472b3b","kind":"commit","title":"orchestrator: launch/send/wait (plan 60 slice 2)","subtitle":"56472b3b · 2026-08-28","status":null,"href":null,"stale":false},
+    {"id":"plan:p-27b","kind":"plan","title":"27b — Work tracking implementation (dashboard)","subtitle":"done 1/6","status":"in_progress","href":"#/work/plans/p-27b","stale":false},
+    {"id":"question:q-502","kind":"question","title":"Who may close a question?","subtitle":"plan 27b · Q2","status":"answered","href":"#/work/plans/p-27b","stale":false},
+    {"id":"memory:9a1b2c3d","kind":"ruling","title":"Ruled: Who may close a question?","subtitle":"memory 9a1b2c3d","status":null,"href":null,"stale":false}
+  ],
+  "edges": [
+    {"src":"symbol:48555","dst":"commit:56472b3b","kind":"written_by","basis":"derived","source":"git log -L"},
+    {"src":"commit:56472b3b","dst":"plan:p-27b","kind":"for","basis":"derived","source":"commit subject"},
+    {"src":"question:q-502","dst":"plan:p-27b","kind":"asked_on","basis":"stored","source":"question.plan_id"},
+    {"src":"question:q-502","dst":"memory:9a1b2c3d","kind":"ruled","basis":"stored","source":"produced link"}
+  ],
+  "truncated": {},
+  "warnings": []
+}

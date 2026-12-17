@@ -1,0 +1,94 @@
+# kaarne guard rules for Codex -- project level. Shipped in the release package (codex/rules/) and installed by kaarne
+# into <project>/.codex/rules/ when it provisions a Codex worktree or scratch directory. Not tracked in the repository.
+#
+# Plain verbs only. Equal of the Claude git guard hook (packaging/hooks/kaarne-guard-git.sh).
+#
+# VERB LIST: the twelve verbs the Claude guard refuses, from is_write_verb at
+# packaging/hooks/kaarne-guard-git.sh:
+#   merge, checkout, reset, rebase, worktree, config, stash, commit, push, update-ref, branch, symbolic-ref
+# (the lane verbs at kaarne-guard-git.sh, update-ref|branch|symbolic-ref, are inside that list).
+#
+# SCOPE: the plain spelling `git <verb>` only. Read-only `git status`, `git log`, `git diff`,
+# `git show` etc. stay allowed.
+#
+# CONSEQUENCE: a Codex worker cannot run `git commit`, `git branch` or `git checkout` (or the other
+# nine) in a shell. It uses the kaarne git tool (mcp__kaarne__git: add/commit/rebase/merge/
+# worktree_create ...) or reports to its lead. The justification of each rule says what to use instead.
+#
+# KNOWN GAP: NOT covered are `git.exe`, `git -C <path>`, `git -c`, `--git-dir`,
+# `--work-tree`, and a nested powershell wrapper written by the model. No rules are written
+# for those spellings. The real cover for both harnesses comes after 1.4.0-beta.
+#
+# Loads only when Codex trusts the project. Check: codex execpolicy check --rules <this file> git commit -m x
+
+prefix_rule(
+    pattern = ["git", "merge"],
+    decision = "forbidden",
+    justification = "git merge is refused for agent workers in a shell. Instead: mcp__kaarne__git action=merge (fast-forward-only, roles allowed to merge) or report to your lead via orchestrator(action='report').",
+)
+
+prefix_rule(
+    pattern = ["git", "checkout"],
+    decision = "forbidden",
+    justification = "git checkout is refused for agent workers in a shell. Instead: mcp__kaarne__git action=worktree_create for a new branch/worktree; read with action=show/diff; never switch branches in a shell.",
+)
+
+prefix_rule(
+    pattern = ["git", "reset"],
+    decision = "forbidden",
+    justification = "git reset is refused for agent workers in a shell. Instead: mcp__kaarne__git; there is no reset action, so report to your lead via orchestrator(action='report') instead.",
+)
+
+prefix_rule(
+    pattern = ["git", "rebase"],
+    decision = "forbidden",
+    justification = "git rebase is refused for agent workers in a shell. Instead: mcp__kaarne__git action=rebase (own worktree only).",
+)
+
+prefix_rule(
+    pattern = ["git", "worktree"],
+    decision = "forbidden",
+    justification = "git worktree is refused for agent workers in a shell. Instead: mcp__kaarne__git action=worktree_create / worktree_list / worktree_remove.",
+)
+
+prefix_rule(
+    pattern = ["git", "config"],
+    decision = "forbidden",
+    justification = "git config is refused for agent workers in a shell. Instead: do not change git configuration; report to your lead via orchestrator(action='report') if you think it needs changing.",
+)
+
+prefix_rule(
+    pattern = ["git", "stash"],
+    decision = "forbidden",
+    justification = "git stash is refused for agent workers in a shell. Instead: mcp__kaarne__git; there is no stash action - set work aside with a WIP commit via action=commit on your own branch.",
+)
+
+prefix_rule(
+    pattern = ["git", "commit"],
+    decision = "forbidden",
+    justification = "git commit is refused for agent workers in a shell. Instead: mcp__kaarne__git action=add (explicit paths) then action=commit, in your own worktree.",
+)
+
+prefix_rule(
+    pattern = ["git", "push"],
+    decision = "forbidden",
+    justification = "git push is refused for agent workers in a shell. Instead: do not push; commit on your own branch with mcp__kaarne__git and report via orchestrator(action='report').",
+)
+
+prefix_rule(
+    pattern = ["git", "update-ref"],
+    decision = "forbidden",
+    justification = "git update-ref is refused for agent workers in a shell. Instead: mcp__kaarne__git; refs are moved only by the git tool's own actions (commit, rebase, merge) - report to your lead if you need more.",
+)
+
+prefix_rule(
+    pattern = ["git", "branch"],
+    decision = "forbidden",
+    justification = "git branch is refused for agent workers in a shell. Instead: mcp__kaarne__git action=worktree_create (new kaarne/<name> branch).",
+)
+
+prefix_rule(
+    pattern = ["git", "symbolic-ref"],
+    decision = "forbidden",
+    justification = "git symbolic-ref is refused for agent workers in a shell. Instead: mcp__kaarne__git action=rev_parse for reading HEAD; do not rewrite symbolic refs - report to your lead if you need more.",
+)

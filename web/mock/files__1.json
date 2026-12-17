@@ -1,0 +1,31 @@
+{
+  "total": 896,
+  "paths": [
+    "CMakeLists.txt",
+    "src/main.cpp",
+    "src/crawl/Scheduler.cpp",
+    "src/crawl/Scheduler.hpp",
+    "src/crawl/Fetcher.cpp",
+    "src/crawl/Fetcher.hpp",
+    "src/crawl/UrlFrontier.cpp",
+    "src/crawl/UrlFrontier.hpp",
+    "src/crawl/robots/RobotsCache.cpp",
+    "src/crawl/robots/RobotsCache.hpp",
+    "src/crawl/robots/RobotsParser.cpp",
+    "src/crawl/robots/RobotsParser.hpp",
+    "src/net/HttpClient.cpp",
+    "src/net/HttpClient.hpp",
+    "src/net/Dns.cpp",
+    "src/net/Dns.hpp",
+    "src/store/PageStore.cpp",
+    "src/store/PageStore.hpp",
+    "src/store/BlobWriter.cpp",
+    "src/store/BlobWriter.hpp",
+    "src/util/Hash.cpp",
+    "src/util/Hash.hpp",
+    "tests/scheduler_test.cpp",
+    "tests/frontier_test.cpp",
+    "tests/robots_test.cpp",
+    "docs/status.html"
+  ]
+}

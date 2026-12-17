@@ -1,0 +1,10 @@
+[
+  { "path": "CMakeLists.txt", "startLine": 42, "endLine": 42, "signature": "target_link_libraries(kaarned PRIVATE kaarne::Storage kaarne::Mcp)", "repo": "kaarne" },
+  { "path": "README.md", "startLine": 12, "endLine": 12, "signature": "kaarned serves the dashboard and the MCP tools from one process — no separate build step for web/.", "repo": "kaarne" },
+  { "path": "docs/27 - Plans and Tasks.md", "startLine": 88, "endLine": 88, "signature": "search scope \"work\" and pagination both read from the same plan/task/work_link tables.", "repo": "kaarne" },
+  { "path": "docs/22 - Hooks, Session Continued.md", "startLine": 41, "endLine": 41, "signature": "scope: \"files\" — line-granular rows, not ~20-line chunks, over text-mode tracked files.", "repo": "kaarne" },
+  { "path": "CMakeLists.txt", "startLine": 5, "endLine": 5, "signature": "find_package(nlohmann_json CONFIG REQUIRED)", "repo": "crawler" },
+  { "path": "config/crawl.json", "startLine": 3, "endLine": 3, "signature": "\"maxConcurrentFetches\": 16,", "repo": "crawler" },
+  { "path": "config/crawl.json", "startLine": 7, "endLine": 7, "signature": "\"searchIndexPath\": \"./index/crawler.db\",", "repo": "crawler" },
+  { "path": "robots.txt.sample", "startLine": 1, "endLine": 1, "signature": "User-agent: *", "repo": "crawler" }
+]

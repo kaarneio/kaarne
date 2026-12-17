@@ -1,0 +1,151 @@
+{
+  "toolCalls": [
+    {
+      "id": 28,
+      "sessionId": "sess-impl-t12",
+      "sessionTitle": "T12 \u2014 the agent-queries rail tenant",
+      "role": "implementer",
+      "workspace": "game-projects",
+      "name": "mcp__kaarne__graph",
+      "startedAt": "2026-10-13T10:59:00Z",
+      "durationMs": 84,
+      "error": false,
+      "target": {
+        "symbolId": "48210",
+        "repo": "kaarne"
+      },
+      "parameters": "{\"symbolId\":\"48210\",\"edgeKind\":\"calls\",\"direction\":\"parents\",\"repo\":\"kaarne\"}",
+      "parametersTruncated": false
+    },
+    {
+      "id": 27,
+      "sessionId": "sess-impl-t12",
+      "sessionTitle": "T12 \u2014 the agent-queries rail tenant",
+      "role": "implementer",
+      "workspace": "game-projects",
+      "name": "mcp__kaarne__search",
+      "startedAt": "2026-10-13T10:59:00Z",
+      "durationMs": 212,
+      "error": false,
+      "target": {
+        "query": "backlinks route",
+        "repo": "kaarne"
+      },
+      "parameters": "{\"query\":\"backlinks route\",\"scope\":\"files\",\"repo\":\"kaarne\"}",
+      "parametersTruncated": false
+    },
+    {
+      "id": 26,
+      "sessionId": "sess-ver-t11",
+      "sessionTitle": "Verify T11 \u2014 cross-session tool-call listing",
+      "role": "verifier",
+      "workspace": "game-projects",
+      "name": "mcp__kaarne__parse",
+      "startedAt": "2026-10-13T10:52:00Z",
+      "durationMs": 41,
+      "error": false,
+      "target": {
+        "path": "src/kaarne/Storage/WorkStore.cpp"
+      },
+      "parameters": "{\"path\":\"src/kaarne/Storage/WorkStore.cpp\"}",
+      "parametersTruncated": false
+    },
+    {
+      "id": 25,
+      "sessionId": "sess-ver-t11",
+      "sessionTitle": "Verify T11 \u2014 cross-session tool-call listing",
+      "role": "verifier",
+      "workspace": "game-projects",
+      "name": "mcp__kaarne__git",
+      "startedAt": "2026-10-13T10:50:00Z",
+      "durationMs": 63,
+      "error": false,
+      "target": {},
+      "parameters": "{\"action\":\"diff\",\"base\":\"a35636d~1\",\"head\":\"a35636d\",\"mode\":\"name-status\"}",
+      "parametersTruncated": false
+    },
+    {
+      "id": 24,
+      "sessionId": "sess-impl-t12",
+      "sessionTitle": "T12 \u2014 the agent-queries rail tenant",
+      "role": "implementer",
+      "workspace": "game-projects",
+      "name": "mcp__kaarne__graph",
+      "startedAt": "2026-10-13T10:45:00Z",
+      "durationMs": 77,
+      "error": false,
+      "target": {
+        "path": "src/kaarne/Mcp/ApiRoutes.cpp",
+        "line": 9789,
+        "repo": "kaarne"
+      },
+      "parameters": "{\"path\":\"src/kaarne/Mcp/ApiRoutes.cpp\",\"line\":9789,\"edgeKind\":\"contains\",\"repo\":\"kaarne\"}",
+      "parametersTruncated": false
+    },
+    {
+      "id": 23,
+      "sessionId": "sess-ver-t11",
+      "sessionTitle": "Verify T11 \u2014 cross-session tool-call listing",
+      "role": "verifier",
+      "workspace": "game-projects",
+      "name": "mcp__kaarne__search",
+      "startedAt": "2026-10-13T10:38:00Z",
+      "durationMs": 150,
+      "error": false,
+      "target": {
+        "query": "tool_call_list"
+      },
+      "parameters": "{\"query\":\"tool_call_list\",\"scope\":\"symbols\"}",
+      "parametersTruncated": false
+    },
+    {
+      "id": 22,
+      "sessionId": "sess-impl-t12",
+      "sessionTitle": "T12 \u2014 the agent-queries rail tenant",
+      "role": "implementer",
+      "workspace": "game-projects",
+      "name": "mcp__kaarne__graph",
+      "startedAt": "2026-10-13T10:26:00Z",
+      "durationMs": 940,
+      "error": false,
+      "target": {
+        "symbolId": "52002",
+        "repo": "kaarne"
+      },
+      "parameters": "{\"symbolId\":\"52002\",\"trail\":\"why\",\"repo\":\"kaarne\"}",
+      "parametersTruncated": false
+    },
+    {
+      "id": 21,
+      "sessionId": "sess-impl-t12",
+      "sessionTitle": "T12 \u2014 the agent-queries rail tenant",
+      "role": "implementer",
+      "workspace": "game-projects",
+      "name": "mcp__kaarne__index",
+      "startedAt": "2026-10-13T10:11:00Z",
+      "durationMs": 19,
+      "error": false,
+      "target": {
+        "repo": "kaarne"
+      },
+      "parameters": "{\"action\":\"stale\",\"repo\":\"kaarne\"}",
+      "parametersTruncated": false
+    },
+    {
+      "id": 20,
+      "sessionId": "sess-ver-t11",
+      "sessionTitle": "Verify T11 \u2014 cross-session tool-call listing",
+      "role": "verifier",
+      "workspace": "game-projects",
+      "name": "mcp__kaarne__graph",
+      "startedAt": "2026-10-13T09:44:00Z",
+      "durationMs": 1200,
+      "error": true,
+      "target": {
+        "repo": "kaarne"
+      },
+      "parameters": "{\"trail\":\"changes\",\"base\":\"HEAD~5\",\"repo\":\"kaarne\"}",
+      "parametersTruncated": false
+    }
+  ]
+}

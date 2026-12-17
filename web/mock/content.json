@@ -1,0 +1,32 @@
+{
+  "evidence": "C:/Projects/ws/build/evidence",
+  "buildLogs": ["C:/Projects/ws/build/jobs"],
+  "repos": [{ "repoId": 4, "localRoot": "D:/Mock/team-vault" }],
+  "modifiedAt": "2026-11-09T10:05:00Z",
+  "files": [
+    { "path": "C:/Projects/ws/build/evidence/9699909b09674a7c800e80bca3c2fc45/verifier/evidence-shot.png", "fixture": "evidence-shot.png" },
+    { "path": "C:/Projects/ws/build/evidence/9699909b09674a7c800e80bca3c2fc45/verifier/findings.md", "fixture": "findings.md" },
+    { "path": "C:/Projects/ws/build/evidence/9699909b09674a7c800e80bca3c2fc45/verifier/gate.log", "fixture": "gate.log" },
+    { "path": "C:/Projects/ws/build/evidence/9699909b09674a7c800e80bca3c2fc45/verifier/report.json", "fixture": "report.json" },
+    { "path": "C:/Projects/ws/build/evidence/9699909b09674a7c800e80bca3c2fc45/verifier/scratch.patch", "fixture": "scratch.patch" },
+    { "path": "C:/Projects/ws/build/evidence/9699909b09674a7c800e80bca3c2fc45/verifier/gate1-hang.dmp", "fixture": "gate1-hang.dmp" },
+    { "path": "C:/Projects/ws/build/evidence/9699909b09674a7c800e80bca3c2fc45/tip-1bac3498.png", "bytes": 48024781 },
+    { "path": "C:/Projects/ws/build/evidence/97c8c2603044683b254e37528ff15037/gate-report.pdf", "fixture": "gate-report.pdf" },
+    { "path": "C:/Projects/ws/build/evidence/97c8c2603044683b254e37528ff15037/summary.html", "fixture": "summary.html" },
+    { "path": "C:/Projects/ws/build/evidence/97c8c2603044683b254e37528ff15037/badge.svg", "fixture": "badge.svg" },
+    { "path": "C:/Projects/ws/build/evidence/97c8c2603044683b254e37528ff15037/tone.wav", "fixture": "tone.wav" },
+    { "path": "C:/Projects/ws/build/evidence/97c8c2603044683b254e37528ff15037/clip.webm", "fixture": "clip.webm" },
+    { "path": "C:/Projects/ws/build/evidence/5d2f0c6a8e1b4f3a9c7d2e0b1a4f6c83/SITE-mock-page.html", "fixture": "site-mock/SITE-mock-page.html" },
+    { "path": "C:/Projects/ws/build/evidence/6e1a7c3b9d2f4a508b1c3e5d7f9a0b2c/t6-probe.html", "fixture": "interactive-probe/t6-probe.html" },
+    { "path": "C:/Projects/ws/build/evidence/6e1a7c3b9d2f4a508b1c3e5d7f9a0b2c/t6-second.html", "fixture": "interactive-probe/t6-second.html" },
+    { "path": "D:/Mock/team-vault/README.md", "fixture": "findings.md" },
+    { "path": "D:/Mock/team-vault/Plans/Active/SITE-mock-page.html", "fixture": "site-mock/SITE-mock-page.html" },
+    { "path": "D:/Mock/team-vault/Plans/Active/evidence-shot.png", "fixture": "evidence-shot.png" },
+    { "path": "D:/Mock/team-vault/Plans/Active/notes.md", "fixture": "findings.md" },
+    { "path": "D:/Mock/team-vault/Plans/Done/summary.html", "fixture": "summary.html" },
+    { "path": "C:/Projects/ws/build/evidence/vector-store-sweep/sweep-2026-10-30.log", "denied": 403 }
+  ],
+  "dirs": [
+    "C:/Projects/ws/build/evidence/9699909b09674a7c800e80bca3c2fc45/verifier/bj_0709ef99-screenshots"
+  ]
+}

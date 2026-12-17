@@ -1,0 +1,19 @@
+# Merge into <checkout>/.codex/config.toml and replace every /absolute/path/to/... placeholder.
+# Project-local MCP configuration requires a trusted checkout in Codex.
+[mcp_servers.kaarne]
+command = '/absolute/path/to/kaarne'
+cwd = '/absolute/path/to/checkout'
+startup_timeout_sec = 60
+tool_timeout_sec = 1800
+# Daemon token: never write its value in this file. Listing the env NAME here
+# makes Codex forward the value from its own process environment (names only).
+# env_vars = ['KAARNE_AGENT_SESSION_ID', 'KAARNE_AGENT_ROLE', 'KAARNE_DAEMON_URL', 'KAARNE_DAEMON_TOKEN']
+
+[mcp_servers.kaarne.env]
+KAARNE_PROJECT_ROOT = '/absolute/path/to/checkout'
+# What holds the database's folder, so this stdio Kaarne opens the daemon's database: the
+# user profile on a default install, or the primary checkout where the database lives there.
+KAARNE_REPO_ROOT = '/absolute/path/to/primary-repository'
+# Kaarne's own data directory (database, logs). Keep the value your existing
+# Kaarne setup already uses; do not point it at a different one.
+KAARNE_HOME = '/absolute/path/to/kaarne-home'

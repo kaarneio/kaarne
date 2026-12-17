@@ -1,0 +1,527 @@
+[
+  {
+    "goal_id": "g-rb4",
+    "workspace_id": "builder-demo",
+    "title": "V4 — Installer, Config, Full Package (builder fixture)",
+    "summary": "A release shaped the way V4 stood the night the Release Builder was designed: one ordered stage at 6, five lanes (one of them empty), a plan in no stage and two loose tasks in no stage.",
+    "status": "planned",
+    "ordinal": 4,
+    "created_at": "2026-10-19T08:00:00Z",
+    "updated_at": "2026-10-19T08:00:00Z",
+    "closed_at": null,
+    "close_note": null,
+    "plan_counts": {
+      "total": 0,
+      "done": 0
+    },
+    "loose_task_counts": {
+      "total": 0,
+      "done": 0
+    },
+    "tag": "v4.0.0",
+    "frozen_at": null,
+    "released_sha": null,
+    "release_note": null,
+    "lifecycle": "planned",
+    "gates": [
+      {
+        "gateId": "gg-g-rb4-r1",
+        "kind": "members_done",
+        "stageId": null,
+        "title": "All member plans done",
+        "state": "red",
+        "detail": "0 / 6",
+        "tickedBy": null,
+        "tickedAt": null,
+        "note": null
+      },
+      {
+        "gateId": "gg-g-rb4-r2",
+        "kind": "questions_closed",
+        "stageId": null,
+        "title": "No open questions on member plans",
+        "state": "green",
+        "detail": "0 open",
+        "tickedBy": null,
+        "tickedAt": null,
+        "note": null
+      },
+      {
+        "gateId": "gg-g-rb4-r3",
+        "kind": "tip_attested_full",
+        "stageId": null,
+        "title": "Tip attested — full suite",
+        "state": "unknown",
+        "detail": "nothing landed yet",
+        "tickedBy": null,
+        "tickedAt": null,
+        "note": null
+      },
+      {
+        "gateId": "gg-g-rb4-r4",
+        "kind": "tip_attested_web",
+        "stageId": null,
+        "title": "Tip attested — web suite",
+        "state": "unknown",
+        "detail": "nothing landed yet",
+        "tickedBy": null,
+        "tickedAt": null,
+        "note": null
+      }
+    ],
+    "reviews": [],
+    "changeCounts": {
+      "gated": 0,
+      "landed": 0
+    },
+    "stages": [
+      {
+        "stage_id": "e6ee22e2",
+        "goal_id": "g-rb4",
+        "title": "Release Gate",
+        "body": null,
+        "ordinal": 6,
+        "status": "planned",
+        "created_at": "2026-10-19T08:00:00Z",
+        "updated_at": "2026-10-19T08:00:00Z",
+        "closed_at": null,
+        "close_note": null,
+        "openedAt": null,
+        "passedAt": null,
+        "gates": [
+          {
+            "gateId": "gg-rb-gate-1",
+            "kind": "members_done",
+            "stageId": "e6ee22e2",
+            "title": "All plans of this stage done",
+            "state": "red",
+            "detail": "0 plans yet",
+            "tickedBy": null,
+            "tickedAt": null,
+            "note": null
+          },
+          {
+            "gateId": "gg-rb-gate-2",
+            "kind": "questions_closed",
+            "stageId": "e6ee22e2",
+            "title": "No open questions on them",
+            "state": "green",
+            "detail": "0 open",
+            "tickedBy": null,
+            "tickedAt": null,
+            "note": null
+          },
+          {
+            "gateId": "gg-rb-gate-3",
+            "kind": "last_landed_attested",
+            "stageId": "e6ee22e2",
+            "title": "Last landed change attested",
+            "state": "unknown",
+            "detail": "nothing landed yet",
+            "tickedBy": null,
+            "tickedAt": null,
+            "note": null
+          }
+        ],
+        "review": {
+          "approved": false,
+          "by": null,
+          "at": null
+        },
+        "plans": {
+          "done": 0,
+          "total": 0,
+          "open": []
+        },
+        "landed": 0,
+        "redAfterPass": false
+      },
+      {
+        "stage_id": "2283c3a6",
+        "goal_id": "g-rb4",
+        "title": "Install Arc",
+        "body": null,
+        "ordinal": null,
+        "status": "planned",
+        "created_at": "2026-10-19T08:00:00Z",
+        "updated_at": "2026-10-19T08:00:00Z",
+        "closed_at": null,
+        "close_note": null,
+        "openedAt": null,
+        "passedAt": null,
+        "gates": [
+          {
+            "gateId": "gg-rb-install-1",
+            "kind": "members_done",
+            "stageId": "2283c3a6",
+            "title": "All plans of this lane done",
+            "state": "red",
+            "detail": "0 plans yet",
+            "tickedBy": null,
+            "tickedAt": null,
+            "note": null
+          },
+          {
+            "gateId": "gg-rb-install-2",
+            "kind": "questions_closed",
+            "stageId": "2283c3a6",
+            "title": "No open questions on them",
+            "state": "green",
+            "detail": "0 open",
+            "tickedBy": null,
+            "tickedAt": null,
+            "note": null
+          },
+          {
+            "gateId": "gg-rb-install-3",
+            "kind": "last_landed_attested",
+            "stageId": "2283c3a6",
+            "title": "Last landed change attested",
+            "state": "unknown",
+            "detail": "nothing landed yet",
+            "tickedBy": null,
+            "tickedAt": null,
+            "note": null
+          }
+        ],
+        "review": {
+          "approved": false,
+          "by": null,
+          "at": null
+        },
+        "plans": {
+          "done": 0,
+          "total": 0,
+          "open": []
+        },
+        "landed": 0,
+        "redAfterPass": false
+      },
+      {
+        "stage_id": "5a1c0b7d",
+        "goal_id": "g-rb4",
+        "title": "Release Builder",
+        "body": null,
+        "ordinal": null,
+        "status": "planned",
+        "created_at": "2026-10-19T08:00:00Z",
+        "updated_at": "2026-10-19T08:00:00Z",
+        "closed_at": null,
+        "close_note": null,
+        "openedAt": null,
+        "passedAt": null,
+        "gates": [
+          {
+            "gateId": "gg-rb-builder-1",
+            "kind": "members_done",
+            "stageId": "5a1c0b7d",
+            "title": "All plans of this lane done",
+            "state": "red",
+            "detail": "0 plans yet",
+            "tickedBy": null,
+            "tickedAt": null,
+            "note": null
+          },
+          {
+            "gateId": "gg-rb-builder-2",
+            "kind": "questions_closed",
+            "stageId": "5a1c0b7d",
+            "title": "No open questions on them",
+            "state": "green",
+            "detail": "0 open",
+            "tickedBy": null,
+            "tickedAt": null,
+            "note": null
+          },
+          {
+            "gateId": "gg-rb-builder-3",
+            "kind": "last_landed_attested",
+            "stageId": "5a1c0b7d",
+            "title": "Last landed change attested",
+            "state": "unknown",
+            "detail": "nothing landed yet",
+            "tickedBy": null,
+            "tickedAt": null,
+            "note": null
+          }
+        ],
+        "review": {
+          "approved": false,
+          "by": null,
+          "at": null
+        },
+        "plans": {
+          "done": 0,
+          "total": 0,
+          "open": []
+        },
+        "landed": 0,
+        "redAfterPass": false
+      },
+      {
+        "stage_id": "9d03f6e1",
+        "goal_id": "g-rb4",
+        "title": "Config Arc",
+        "body": null,
+        "ordinal": null,
+        "status": "planned",
+        "created_at": "2026-10-19T08:00:00Z",
+        "updated_at": "2026-10-19T08:00:00Z",
+        "closed_at": null,
+        "close_note": null,
+        "openedAt": null,
+        "passedAt": null,
+        "gates": [
+          {
+            "gateId": "gg-rb-config-1",
+            "kind": "members_done",
+            "stageId": "9d03f6e1",
+            "title": "All plans of this lane done",
+            "state": "red",
+            "detail": "0 plans yet",
+            "tickedBy": null,
+            "tickedAt": null,
+            "note": null
+          },
+          {
+            "gateId": "gg-rb-config-2",
+            "kind": "questions_closed",
+            "stageId": "9d03f6e1",
+            "title": "No open questions on them",
+            "state": "green",
+            "detail": "0 open",
+            "tickedBy": null,
+            "tickedAt": null,
+            "note": null
+          },
+          {
+            "gateId": "gg-rb-config-3",
+            "kind": "last_landed_attested",
+            "stageId": "9d03f6e1",
+            "title": "Last landed change attested",
+            "state": "unknown",
+            "detail": "nothing landed yet",
+            "tickedBy": null,
+            "tickedAt": null,
+            "note": null
+          }
+        ],
+        "review": {
+          "approved": false,
+          "by": null,
+          "at": null
+        },
+        "plans": {
+          "done": 0,
+          "total": 0,
+          "open": []
+        },
+        "landed": 0,
+        "redAfterPass": false
+      },
+      {
+        "stage_id": "b7e42c58",
+        "goal_id": "g-rb4",
+        "title": "Profiles Arc",
+        "body": null,
+        "ordinal": null,
+        "status": "planned",
+        "created_at": "2026-10-19T08:00:00Z",
+        "updated_at": "2026-10-19T08:00:00Z",
+        "closed_at": null,
+        "close_note": null,
+        "openedAt": null,
+        "passedAt": null,
+        "gates": [
+          {
+            "gateId": "gg-rb-profiles-1",
+            "kind": "members_done",
+            "stageId": "b7e42c58",
+            "title": "All plans of this lane done",
+            "state": "red",
+            "detail": "0 plans yet",
+            "tickedBy": null,
+            "tickedAt": null,
+            "note": null
+          },
+          {
+            "gateId": "gg-rb-profiles-2",
+            "kind": "questions_closed",
+            "stageId": "b7e42c58",
+            "title": "No open questions on them",
+            "state": "green",
+            "detail": "0 open",
+            "tickedBy": null,
+            "tickedAt": null,
+            "note": null
+          },
+          {
+            "gateId": "gg-rb-profiles-3",
+            "kind": "last_landed_attested",
+            "stageId": "b7e42c58",
+            "title": "Last landed change attested",
+            "state": "unknown",
+            "detail": "nothing landed yet",
+            "tickedBy": null,
+            "tickedAt": null,
+            "note": null
+          }
+        ],
+        "review": {
+          "approved": false,
+          "by": null,
+          "at": null
+        },
+        "plans": {
+          "done": 0,
+          "total": 0,
+          "open": []
+        },
+        "landed": 0,
+        "redAfterPass": false
+      },
+      {
+        "stage_id": "c4f1d9a3",
+        "goal_id": "g-rb4",
+        "title": "Storage Arc",
+        "body": null,
+        "ordinal": null,
+        "status": "planned",
+        "created_at": "2026-10-19T08:00:00Z",
+        "updated_at": "2026-10-19T08:00:00Z",
+        "closed_at": null,
+        "close_note": null,
+        "openedAt": null,
+        "passedAt": null,
+        "gates": [
+          {
+            "gateId": "gg-rb-storage-1",
+            "kind": "members_done",
+            "stageId": "c4f1d9a3",
+            "title": "All plans of this lane done",
+            "state": "red",
+            "detail": "0 plans yet",
+            "tickedBy": null,
+            "tickedAt": null,
+            "note": null
+          },
+          {
+            "gateId": "gg-rb-storage-2",
+            "kind": "questions_closed",
+            "stageId": "c4f1d9a3",
+            "title": "No open questions on them",
+            "state": "green",
+            "detail": "0 open",
+            "tickedBy": null,
+            "tickedAt": null,
+            "note": null
+          },
+          {
+            "gateId": "gg-rb-storage-3",
+            "kind": "last_landed_attested",
+            "stageId": "c4f1d9a3",
+            "title": "Last landed change attested",
+            "state": "unknown",
+            "detail": "nothing landed yet",
+            "tickedBy": null,
+            "tickedAt": null,
+            "note": null
+          }
+        ],
+        "review": {
+          "approved": false,
+          "by": null,
+          "at": null
+        },
+        "plans": {
+          "done": 0,
+          "total": 0,
+          "open": []
+        },
+        "landed": 0,
+        "redAfterPass": false
+      }
+    ],
+    "tipSha": null,
+    "tipNote": null
+  },
+  {
+    "goal_id": "g-rb5",
+    "workspace_id": "builder-demo",
+    "title": "V5 — Distribution (builder fixture)",
+    "summary": "The next release: a draft plan here is what the All-plans tray of V4 can pull across.",
+    "status": "planned",
+    "ordinal": 5,
+    "created_at": "2026-10-19T08:00:00Z",
+    "updated_at": "2026-10-19T08:00:00Z",
+    "closed_at": null,
+    "close_note": null,
+    "plan_counts": {
+      "total": 0,
+      "done": 0
+    },
+    "loose_task_counts": {
+      "total": 0,
+      "done": 0
+    },
+    "tag": "v5.0.0",
+    "frozen_at": null,
+    "released_sha": null,
+    "release_note": null,
+    "lifecycle": "planned",
+    "gates": [
+      {
+        "gateId": "gg-g-rb5-r1",
+        "kind": "members_done",
+        "stageId": null,
+        "title": "All member plans done",
+        "state": "red",
+        "detail": "0 / 6",
+        "tickedBy": null,
+        "tickedAt": null,
+        "note": null
+      },
+      {
+        "gateId": "gg-g-rb5-r2",
+        "kind": "questions_closed",
+        "stageId": null,
+        "title": "No open questions on member plans",
+        "state": "green",
+        "detail": "0 open",
+        "tickedBy": null,
+        "tickedAt": null,
+        "note": null
+      },
+      {
+        "gateId": "gg-g-rb5-r3",
+        "kind": "tip_attested_full",
+        "stageId": null,
+        "title": "Tip attested — full suite",
+        "state": "unknown",
+        "detail": "nothing landed yet",
+        "tickedBy": null,
+        "tickedAt": null,
+        "note": null
+      },
+      {
+        "gateId": "gg-g-rb5-r4",
+        "kind": "tip_attested_web",
+        "stageId": null,
+        "title": "Tip attested — web suite",
+        "state": "unknown",
+        "detail": "nothing landed yet",
+        "tickedBy": null,
+        "tickedAt": null,
+        "note": null
+      }
+    ],
+    "reviews": [],
+    "changeCounts": {
+      "gated": 0,
+      "landed": 0
+    },
+    "stages": [],
+    "tipSha": null,
+    "tipNote": null
+  }
+]

@@ -1,0 +1,9 @@
+Chief	claude-fable-5-1[1M]	high
+Overseer	claude-sonnet-5-5[1M]	high
+Planner	claude-fable-5-1[1M]	high
+Implementer	claude-sonnet-5-5[1M]	high
+Senior Implementer	claude-opus-5-5[1M]	high
+Investigator	claude-sonnet-5-5[1M]	high
+Senior Investigator	claude-opus-5-5[1M]	high
+pre-Legal	claude-sonnet-5-5[1M]	high
+Verifier	claude-sonnet-5-5	high

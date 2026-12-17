@@ -1,0 +1,890 @@
+{
+ "epoch": "2026-11-14T17:00:00Z",
+ "jobs": [
+  {
+   "cursor": null,
+   "backupPath": null,
+   "error": null,
+   "ownerPid": null,
+   "holding": false,
+   "resumable": false,
+   "live": null,
+   "phase": null,
+   "batches": 0,
+   "expectedCount": 3,
+   "finishedAt": null,
+   "warningCount": 0,
+   "errorCount": 0,
+   "description": "Move C:/Projects to E:/Projects",
+   "id": "job_7c01e9a4",
+   "kind": "move_root",
+   "source": "runner",
+   "status": "awaiting_confirmation",
+   "repos": [
+    "kaarne/core",
+    "kaarne/vault"
+   ],
+   "createdBy": "principal:1",
+   "createdAt": "2026-11-14T16:58:10Z",
+   "startedAt": null,
+   "updatedAt": "2026-11-14T16:58:12Z",
+   "params": {
+    "from": "C:/Projects",
+    "to": "E:/Projects",
+    "kaarneRoots": [
+     {
+      "name": "build_root",
+      "from": "C:/Projects/ws/build",
+      "to": "E:/Projects/ws/build"
+     }
+    ],
+    "folders": [
+     {
+      "from": "C:/Projects",
+      "to": "E:/Projects"
+     }
+    ]
+   },
+   "report": {
+    "blockers": [],
+    "dependentRows": {
+     "agent_session.working_dir": {
+      "matching": 14,
+      "newPathMissing": 0,
+      "rewrite": 14
+     },
+     "build_job.image_path": {
+      "matching": 31,
+      "newPathMissing": 0,
+      "rewrite": 31
+     },
+     "build_job.log_path": {
+      "matching": 220,
+      "newPathMissing": 0,
+      "rewrite": 220
+     },
+     "build_job.working_dir": {
+      "matching": 31,
+      "newPathMissing": 0,
+      "rewrite": 31
+     },
+     "gate_attestation.log_path": {
+      "matching": 18,
+      "newPathMissing": 0,
+      "rewrite": 18
+     },
+     "session_report.evidence_paths": {
+      "matching": 9,
+      "newPathMissing": 0,
+      "rewrite": 9
+     },
+     "session_report.gate_log": {
+      "matching": 6,
+      "newPathMissing": 0,
+      "rewrite": 6
+     }
+    },
+    "dependentRowsRule": "a stored path is rewritten only when its new path exists; the others keep their old text",
+    "expectedCount": 3,
+    "folders": [
+     {
+      "from": "C:/Projects",
+      "to": "E:/Projects",
+      "owner": "owner",
+      "state": "done",
+      "action": "renamed by the owner"
+     },
+     {
+      "action": "the job renames it",
+      "from": "C:/Projects/ws/build",
+      "kaarneRoot": "build_root",
+      "owner": "kaarne",
+      "state": "pending",
+      "to": "E:/Projects/ws/build"
+     },
+     {
+      "action": "the job renames it",
+      "from": "C:/Projects/ws/cache",
+      "kaarneRoot": "cache_root",
+      "owner": "kaarne",
+      "state": "pending",
+      "to": "E:/Projects/ws/cache"
+     },
+     {
+      "action": "the job renames it",
+      "from": "C:/Projects/ws/worktrees",
+      "kaarneRoot": "worktrees_root",
+      "owner": "kaarne",
+      "state": "pending",
+      "to": "E:/Projects/ws/worktrees"
+     }
+    ],
+    "from": "C:/Projects",
+    "kaarneRenames": 3,
+    "kind": "move_root",
+    "manualSteps": [
+     "git worktree repair, in each moved checkout (git stores a worktree's absolute path in both directions); pass the new worktree paths when the worktrees folder moved too",
+     "config.json keys build_root / cache_root / worktrees_root, or the env names KAARNE_BUILD_ROOT / KAARNE_CACHE_ROOT / KAARNE_WORKTREES_ROOT, when a Kaarne root itself moved: edit them by hand",
+     "kaarne setup, in the moved checkout: writes the hooks and .mcp.json again"
+    ],
+    "notReady": [],
+    "ownerNotes": [],
+    "ownerSteps": [],
+    "readyToConfirm": true,
+    "repos": [
+     {
+      "filesCheckedAt": "new root",
+      "found": 2412,
+      "newRoot": "E:/Projects/app",
+      "newRootExists": true,
+      "notFound": 0,
+      "notFoundSample": [],
+      "oldRoot": "C:/Projects/app",
+      "repo": "kaarne/core",
+      "reroot": true,
+      "tracked": 2412
+     },
+     {
+      "filesCheckedAt": "new root",
+      "found": 380,
+      "newRoot": "E:/Projects/vault",
+      "newRootExists": true,
+      "notFound": 2,
+      "notFoundSample": [
+       "Plans/Draft.md",
+       "Notes/old.md"
+      ],
+      "oldRoot": "C:/Projects/vault",
+      "repo": "kaarne/vault",
+      "reroot": true,
+      "tracked": 382
+     }
+    ],
+    "reverse": "the same job with from and to swapped (the owner's renames are his to reverse)",
+    "to": "E:/Projects",
+    "workspaceLinks": [
+     {
+      "from": "kaarne",
+      "to": "vault"
+     }
+    ],
+    "workspaceLinksRule": "not changed by move_root; a move that also renames a workspace or repo removes them in the rename_workspace job (T13), whose dry run lists them"
+   }
+  },
+  {
+   "cursor": null,
+   "backupPath": null,
+   "error": null,
+   "ownerPid": null,
+   "holding": false,
+   "resumable": false,
+   "live": null,
+   "phase": null,
+   "batches": 0,
+   "finishedAt": null,
+   "warningCount": 0,
+   "errorCount": 0,
+   "source": "runner",
+   "status": "awaiting_confirmation",
+   "createdBy": "principal:1",
+   "expectedCount": 10,
+   "description": "Move nsrc/core to workspace ndst",
+   "id": "job_5d2e8b70",
+   "kind": "move_repo",
+   "repos": [
+    "nsrc/core"
+   ],
+   "createdAt": "2026-11-14T16:50:10Z",
+   "startedAt": null,
+   "updatedAt": "2026-11-14T16:50:12Z",
+   "params": {
+    "repo": "nsrc/core",
+    "from": "nsrc",
+    "to": "ndst",
+    "key": "core",
+    "take": []
+   },
+   "report": {
+    "afterApply": "the old name \"nsrc/core\" still resolves (rename_map) and answers \"now called ndst/core\"; a search for the new name also matches text that says the old one",
+    "collisions": [],
+    "counts": {
+     "linksRemoved": 2,
+     "looseQuestions": 0,
+     "looseTasks": 1,
+     "memories": 2,
+     "optional": 2,
+     "planQuestions": 0,
+     "planTasks": 2,
+     "plans": 1,
+     "sessions": 1,
+     "staysBehindWithRepoPointer": 0,
+     "tickedMemories": 0,
+     "tickedPlans": 0
+    },
+    "expectedCount": 10,
+    "from": "nsrc",
+    "goalBindingsKept": [],
+    "kept": [
+     {
+      "id": "b9a92058942f915f327a96484a849e8c",
+      "row": "plan",
+      "tickable": true,
+      "title": "notes on nsrc/core",
+      "why": "not bound to the repo, its text names it: tick it (take) to move it too"
+     },
+     {
+      "id": "3bf7c8caadb7231df174ba6f9e17e0d1",
+      "row": "memory",
+      "tickable": true,
+      "title": "fallback note",
+      "why": "not bound to the repo, its text names it: tick it (take) to move it too"
+     }
+    ],
+    "key": "core",
+    "kind": "move_repo",
+    "linksRemoved": [
+     {
+      "from": "nsrc",
+      "to": "nvault"
+     },
+     {
+      "from": "nvault",
+      "to": "ndst"
+     }
+    ],
+    "linksRule": "every workspace link of \"nsrc\" and of \"ndst\" is removed at apply (the repo's reach changes with it); link again afterwards",
+    "moved": [
+     {
+      "from": "nsrc/core",
+      "id": "1",
+      "row": "repo",
+      "title": "nsrc/core",
+      "to": "ndst/core"
+     },
+     {
+      "from": "nsrc",
+      "id": "273a587f9f3c03ea34b0fe2310ea8c3d",
+      "row": "memory",
+      "title": "quasarindex lesson",
+      "to": "ndst",
+      "why": "bound to the repo"
+     },
+     {
+      "from": "nsrc",
+      "id": "ba0b34148da96d84ce50d946113f39ed",
+      "row": "memory",
+      "title": "zebracache rule",
+      "to": "ndst",
+      "why": "bound to the repo"
+     },
+     {
+      "from": "nsrc",
+      "id": "18c26a8e43e3611ca73531d193ca439f",
+      "row": "plan",
+      "title": "core plan",
+      "to": "ndst",
+      "why": "bound to the repo"
+     },
+     {
+      "from": "nsrc",
+      "id": "359db720cf5a29e1306910b351fb5071",
+      "row": "task",
+      "title": "core task one",
+      "to": "ndst",
+      "why": "its plan moves"
+     },
+     {
+      "from": "nsrc",
+      "id": "50cb5b0ca5ad7fc0a9193a11ea44e326",
+      "row": "task",
+      "title": "core task two",
+      "to": "ndst",
+      "why": "its plan moves"
+     },
+     {
+      "from": "nsrc",
+      "id": "b21d2c6dfea797e363d9c133caf93cc6",
+      "row": "task",
+      "title": "loose core todo",
+      "to": "ndst",
+      "why": "bound to the repo"
+     },
+     {
+      "from": "nsrc",
+      "id": "sess-scoped",
+      "row": "session",
+      "title": "",
+      "to": "ndst",
+      "why": "scoped to the repo"
+     }
+    ],
+    "newName": "ndst/core",
+    "notReady": [],
+    "oldKey": "core",
+    "oldName": "nsrc/core",
+    "optional": [
+     {
+      "id": "b9a92058942f915f327a96484a849e8c",
+      "row": "plan",
+      "tickable": true,
+      "title": "notes on nsrc/core",
+      "why": "not bound to the repo, its text names it: tick it (take) to move it too"
+     },
+     {
+      "id": "3bf7c8caadb7231df174ba6f9e17e0d1",
+      "row": "memory",
+      "tickable": true,
+      "title": "fallback note",
+      "why": "not bound to the repo, its text names it: tick it (take) to move it too"
+     }
+    ],
+    "pointOfNoReturn": "No row is deleted except the workspace links listed under linksRemoved: the inverse job (the same job with from and to swapped) moves every row back, but it does not restore those links -- link them again by hand.",
+    "readyToConfirm": true,
+    "repo": "nsrc/core",
+    "repoId": 1,
+    "reverse": {
+     "how": "the same job with from and to swapped and the key back; the removed links are not restored",
+     "params": {
+      "from": "ndst",
+      "key": "core",
+      "repo": "ndst/core",
+      "take": [],
+      "to": "nsrc"
+     }
+    },
+    "rootPath": "nsrc/core",
+    "rule": "everything bound to the repo by its number follows it (memories, plans with all their tasks and questions, loose tasks and questions, sessions scoped to it); unbound rows stay unless ticked (take); each moved memory, plan, task and question gets a trail row and the moved mark; the stored text is never changed",
+    "staysBehindWithRepoPointer": [],
+    "summary": "\"nsrc/core\" moves from \"nsrc\" to \"ndst\" as \"ndst/core\": 2 memories, 1 plan(s) (2 tasks, 0 questions), 1 loose task(s), 0 loose question(s), 1 session(s); 0 ticked; 2 workspace link(s) removed; 2 unbound row(s) name the repo and can be ticked",
+    "to": "ndst"
+   }
+  },
+  {
+   "cursor": null,
+   "backupPath": null,
+   "error": null,
+   "ownerPid": null,
+   "holding": false,
+   "resumable": false,
+   "live": null,
+   "phase": null,
+   "batches": 0,
+   "finishedAt": null,
+   "warningCount": 0,
+   "errorCount": 0,
+   "source": "runner",
+   "status": "awaiting_confirmation",
+   "createdBy": "principal:1",
+   "expectedCount": 8,
+   "description": "Rename workspace oldws to newws",
+   "id": "job_c4a19f36",
+   "kind": "rename_workspace",
+   "repos": [
+    "oldws/app"
+   ],
+   "createdAt": "2026-11-14T16:45:20Z",
+   "startedAt": null,
+   "updatedAt": "2026-11-14T16:45:22Z",
+   "params": {
+    "from": "oldws",
+    "to": "newws",
+    "label": "New WS"
+   },
+   "report": {
+    "afterApply": "run kaarne setup",
+    "collisions": [],
+    "counts": {
+     "folders": 0,
+     "linksRemoved": 2,
+     "memories": 1,
+     "plans": 1,
+     "questions": 1,
+     "repos": 1,
+     "runningSessions": 0,
+     "tasks": 1
+    },
+    "expectedCount": 8,
+    "folders": null,
+    "from": "oldws",
+    "kept": [
+     {
+      "row": "hook inputs",
+      "where": "the generated hook commands (KaarneInitHooks)",
+      "why": "they name the workspace \"oldws\"; it resolves through the map; run kaarne setup to rewrite them"
+     },
+     {
+      "row": "CLAUDE.md section",
+      "where": "the Kaarne section in each checkout's CLAUDE.md (workspace=\"oldws\")",
+      "why": "it resolves through the map; run kaarne setup to rewrite it"
+     },
+     {
+      "row": "index.json link strings",
+      "where": ".kaarne/index.json links of the workspace's repos",
+      "why": "\"oldws/<key>\" resolves through the map (repo names follow the slug)"
+     },
+     {
+      "row": "frozen prompt snapshots",
+      "where": "launch briefs and system prompts of past sessions",
+      "why": "never rewritten; a name in them resolves through the map"
+     },
+     {
+      "row": "plan docPath",
+      "where": "kaarne/... (1 plan(s))",
+      "why": "a path into the vault, not a Kaarne name: kept; if you rename that folder, the plans still point at the old path"
+     }
+    ],
+    "kind": "rename_workspace",
+    "label": "New WS",
+    "linksRemoved": [
+     {
+      "from": "oldws",
+      "to": "otherws"
+     },
+     {
+      "from": "otherws",
+      "to": "oldws"
+     }
+    ],
+    "linksRule": "every workspace link from or to \"oldws\" is removed at apply; link again afterwards",
+    "manualSteps": [
+     "run kaarne setup in every checkout of the workspace (hooks, CLAUDE.md, .mcp.json)",
+     "link the workspace again where a link was removed (linksRemoved)"
+    ],
+    "moved": [
+     {
+      "from": "oldws",
+      "id": "1",
+      "row": "workspace",
+      "title": "",
+      "to": "newws"
+     },
+     {
+      "from": "oldws/app",
+      "id": "oldws/app",
+      "row": "repo",
+      "title": "oldws/app",
+      "to": "newws/app"
+     },
+     {
+      "from": "oldws",
+      "id": "c97436774bb520440bd3f305ebcaf4eb",
+      "row": "memory",
+      "title": "release train",
+      "to": "newws",
+      "why": "trail row and moved mark; the text is not changed"
+     },
+     {
+      "from": "oldws",
+      "id": "51d9cf917ae62177bebc818ef4746604",
+      "row": "plan",
+      "title": "oldws roadmap",
+      "to": "newws",
+      "why": "trail row and moved mark; the text is not changed"
+     },
+     {
+      "from": "oldws",
+      "id": "fb5b182db3cef568f0fa9870cebea39f",
+      "row": "task",
+      "title": "ship the train",
+      "to": "newws",
+      "why": "trail row and moved mark; the text is not changed"
+     },
+     {
+      "from": "oldws",
+      "id": "a017d960d9dd4dbf1351217eb78ddca1",
+      "row": "question",
+      "title": "which friday",
+      "to": "newws",
+      "why": "trail row and moved mark; the text is not changed"
+     }
+    ],
+    "notReady": [],
+    "ownerSteps": [],
+    "pointOfNoReturn": "No row is deleted except the workspace links listed under linksRemoved: the inverse job (the same job with from and to swapped) renames everything back, but it does not restore those links -- link them again by hand.",
+    "readyToConfirm": true,
+    "reverse": {
+     "how": "the same job with from and to swapped (folders reversed); the removed links are not restored",
+     "params": {
+      "from": "newws",
+      "label": "",
+      "to": "oldws"
+     }
+    },
+    "rule": "the rename is in place: one workspace, the same id, its repos read \"newws/<key>\"; nothing is copied; the old slug and the old repo names resolve and answer \"now called ...\"; every memory, plan, task and question gets a trail row and the moved mark; the stored text is never changed",
+    "runningSessions": [],
+    "summary": "workspace \"oldws\" is renamed to \"newws\" in place: 1 repo name(s) follow, 1 memories, 1 plans, 1 tasks and 1 questions get the moved mark; 2 workspace link(s) removed; then run kaarne setup",
+    "to": "newws",
+    "workspaceId": 1
+   }
+  },
+  {
+   "cursor": null,
+   "backupPath": null,
+   "error": null,
+   "ownerPid": null,
+   "holding": false,
+   "resumable": false,
+   "live": null,
+   "phase": null,
+   "batches": 0,
+   "expectedCount": 12,
+   "finishedAt": null,
+   "warningCount": 0,
+   "errorCount": 0,
+   "description": "Merge workspace game-notes into vault",
+   "id": "job_3b52d1f0",
+   "kind": "merge_workspace",
+   "source": "runner",
+   "status": "awaiting_confirmation",
+   "repos": [
+    "game-notes/pixel-art",
+    "vault/global"
+   ],
+   "createdBy": "principal:1",
+   "createdAt": "2026-11-14T16:41:03Z",
+   "startedAt": null,
+   "updatedAt": "2026-11-14T16:41:05Z",
+   "params": {
+    "from": "game-notes",
+    "into": "vault"
+   },
+   "report": {
+    "summary": "12 rows move into the target workspace; 1 setting name exists on both sides.",
+    "kept": [
+     {
+      "what": "settings: default model",
+      "reason": "same value on both sides"
+     }
+    ],
+    "moved": [
+     {
+      "what": "memories",
+      "count": 9
+     },
+     {
+      "what": "work rows",
+      "count": 3
+     }
+    ],
+    "collisions": [
+     {
+      "what": "setting \"review.mode\"",
+      "reason": "both workspaces set it; the incoming one is kept as \"review.mode-1\""
+     }
+    ]
+   }
+  },
+  {
+   "cursor": "Notes/Sub/b.md",
+   "backupPath": "D:/kaarne-data/backups/job_91a0c6e2.db",
+   "error": "the process running it stopped",
+   "ownerPid": null,
+   "holding": true,
+   "resumable": true,
+   "live": null,
+   "phase": "apply",
+   "batches": 3,
+   "expectedCount": 4,
+   "finishedAt": null,
+   "warningCount": 0,
+   "errorCount": 0,
+   "description": "Rename Notes to Wiki in kaarne/vault",
+   "id": "job_91a0c6e2",
+   "kind": "rename_path",
+   "source": "runner",
+   "status": "interrupted",
+   "repos": [
+    "kaarne/vault"
+   ],
+   "createdBy": "principal:1",
+   "createdAt": "2026-11-14T15:20:00Z",
+   "startedAt": "2026-11-14T15:22:01Z",
+   "updatedAt": "2026-11-14T15:23:40Z",
+   "params": {
+    "repo": "kaarne/vault",
+    "from": "Notes",
+    "to": "Wiki"
+   },
+   "report": {
+    "afterApply": "the moved files are re-indexed (their symbol ids hash the path) and the repo's edges resolved again; the new symbols wait for the embedding backfill",
+    "dependentRows": {
+     "dirty_path.path": 0,
+     "file.path": 4,
+     "symbol.path": 51,
+     "symbol_current.path": 4
+    },
+    "expectedCount": 4,
+    "from": "Notes",
+    "kind": "rename_path",
+    "left": [
+     {
+      "fileId": 9,
+      "newPath": "Wiki/gone.md",
+      "path": "Notes/gone.md",
+      "reason": "neither the old nor the new path exists on disk"
+     }
+    ],
+    "linksIntoPrefix": [
+     {
+      "owner": "task:tk_rp",
+      "relation": "relates_to",
+      "table": "work_link",
+      "targetId": "Notes/Index.md"
+     }
+    ],
+    "linksRule": "memory and work links of kind file are listed, not rewritten by rename_path",
+    "listedCap": 500,
+    "localRoot": "C:/Projects/vault",
+    "move": [
+     {
+      "fileId": 1,
+      "from": "Notes/n1.md",
+      "onDisk": "renamed on disk",
+      "to": "Wiki/n1.md"
+     },
+     {
+      "fileId": 2,
+      "from": "Notes/n2.md",
+      "onDisk": "renamed on disk",
+      "to": "Wiki/n2.md"
+     },
+     {
+      "fileId": 3,
+      "from": "Notes/n3.md",
+      "onDisk": "renamed on disk",
+      "to": "Wiki/n3.md"
+     },
+     {
+      "fileId": 4,
+      "from": "Notes/n4.md",
+      "onDisk": "renamed on disk",
+      "to": "Wiki/n4.md"
+     }
+    ],
+    "repo": "kaarne/vault",
+    "reverse": {
+     "from": "Wiki",
+     "how": "the same job with from and to swapped, after renaming the folder back",
+     "to": "Notes"
+    },
+    "rowsLeft": 1,
+    "rowsToMove": 4,
+    "rowsToMoveAfterYourRename": 4,
+    "rule": "a row moves only when its new path exists on disk, its old one does not and no other row holds the new path; file_id is kept, so file_state and the version trail stay; every other row is listed under left and not touched",
+    "steps": [
+     "confirm with expectedCount (PREPARE): the repo is held and the job waits at prepared",
+     "rename \"a\" to \"b\" on disk yourself",
+     "resume the job (APPLY)"
+    ],
+    "to": "Wiki"
+   }
+  },
+  {
+   "cursor": null,
+   "backupPath": null,
+   "error": null,
+   "ownerPid": null,
+   "holding": false,
+   "resumable": false,
+   "live": null,
+   "phase": null,
+   "batches": 0,
+   "expectedCount": null,
+   "finishedAt": "2026-11-14T14:06:48Z",
+   "warningCount": 2,
+   "errorCount": 0,
+   "description": "index kaarne/core",
+   "id": "7f3a9b21c4d85e60",
+   "kind": "index",
+   "source": "task",
+   "status": "done",
+   "repos": [
+    "kaarne/core"
+   ],
+   "createdBy": "principal:1",
+   "createdAt": "2026-11-14T14:02:11Z",
+   "startedAt": "2026-11-14T14:02:11Z",
+   "updatedAt": "2026-11-14T14:06:48Z",
+   "params": {},
+   "report": {
+    "outcome": "completed_with_warnings",
+    "filesTotal": 2412,
+    "filesProcessed": 2398,
+    "filesSkipped": 12,
+    "filesWarned": 2,
+    "filesErrored": 0,
+    "warnings": [
+     "src/kaarne/Gen/big_table.cpp: extraction stopped at 2 MB; the rest of the file is not indexed",
+     "web/vendor/old.min.js: no parser for this file; stored as text"
+    ]
+   }
+  },
+  {
+   "cursor": null,
+   "backupPath": null,
+   "error": null,
+   "ownerPid": null,
+   "holding": false,
+   "resumable": false,
+   "live": null,
+   "phase": null,
+   "batches": 0,
+   "expectedCount": null,
+   "finishedAt": "2026-11-14T13:12:30Z",
+   "warningCount": 0,
+   "errorCount": 0,
+   "description": "embed kaarne/web",
+   "id": "a1d4e7c09b3f2586",
+   "kind": "embed",
+   "source": "task",
+   "status": "done",
+   "repos": [
+    "kaarne/web"
+   ],
+   "createdBy": "operator",
+   "createdAt": "2026-11-14T13:10:00Z",
+   "startedAt": "2026-11-14T13:10:00Z",
+   "updatedAt": "2026-11-14T13:12:30Z",
+   "params": {},
+   "report": {
+    "outcome": "completed",
+    "filesTotal": 640,
+    "filesProcessed": 640,
+    "filesSkipped": 0,
+    "filesWarned": 0,
+    "filesErrored": 0,
+    "warnings": [],
+    "errors": []
+   }
+  },
+  {
+   "cursor": null,
+   "backupPath": null,
+   "error": "src/kaarne/Storage/Schema.cpp: database is locked",
+   "ownerPid": null,
+   "holding": false,
+   "resumable": false,
+   "live": null,
+   "phase": null,
+   "batches": 0,
+   "expectedCount": null,
+   "finishedAt": "2026-11-14T12:31:02Z",
+   "warningCount": 0,
+   "errorCount": 1,
+   "description": "index kaarne/storage",
+   "id": "c8e2f5a7d1b04936",
+   "kind": "index",
+   "source": "task",
+   "status": "failed",
+   "repos": [
+    "kaarne/storage"
+   ],
+   "createdBy": "principal:1",
+   "createdAt": "2026-11-14T12:30:00Z",
+   "startedAt": "2026-11-14T12:30:00Z",
+   "updatedAt": "2026-11-14T12:31:02Z",
+   "params": {},
+   "report": {
+    "outcome": "failed",
+    "filesTotal": 1500,
+    "filesProcessed": 310,
+    "filesSkipped": 0,
+    "filesWarned": 0,
+    "filesErrored": 1,
+    "warnings": [],
+    "errors": [
+     "src/kaarne/Storage/Schema.cpp: database is locked"
+    ]
+   }
+  },
+  {
+   "cursor": null,
+   "backupPath": "D:/kaarne-data/backups/job_0d6b8e13.db",
+   "error": null,
+   "ownerPid": null,
+   "holding": false,
+   "resumable": false,
+   "live": null,
+   "phase": null,
+   "batches": 2,
+   "expectedCount": 1,
+   "finishedAt": "2026-11-14T09:01:40Z",
+   "warningCount": 0,
+   "errorCount": 0,
+   "description": "Move D:/old/web to C:/Projects/app/web",
+   "id": "job_0d6b8e13",
+   "kind": "move_root",
+   "source": "runner",
+   "status": "done",
+   "repos": [
+    "kaarne/web"
+   ],
+   "createdBy": "principal:1",
+   "createdAt": "2026-11-14T09:00:00Z",
+   "startedAt": "2026-11-14T09:01:00Z",
+   "updatedAt": "2026-11-14T09:01:40Z",
+   "params": {
+    "from": "D:/old/web",
+    "to": "C:/Projects/app/web",
+    "kaarneRoots": [],
+    "folders": [
+     {
+      "from": "D:/old/web",
+      "to": "C:/Projects/app/web"
+     }
+    ]
+   },
+   "report": {
+    "blockers": [],
+    "dependentRows": {
+     "agent_session.working_dir": {
+      "matching": 2,
+      "newPathMissing": 0,
+      "rewrite": 2
+     }
+    },
+    "dependentRowsRule": "a stored path is rewritten only when its new path exists; the others keep their old text",
+    "expectedCount": 1,
+    "folders": [
+     {
+      "from": "D:/old/web",
+      "to": "C:/Projects/app/web",
+      "owner": "owner",
+      "state": "done",
+      "action": "renamed by the owner"
+     }
+    ],
+    "from": "D:/old/web",
+    "kaarneRenames": 1,
+    "kind": "move_root",
+    "manualSteps": [
+     "git worktree repair, in each moved checkout (git stores a worktree's absolute path in both directions); pass the new worktree paths when the worktrees folder moved too",
+     "config.json keys build_root / cache_root / worktrees_root, or the env names KAARNE_BUILD_ROOT / KAARNE_CACHE_ROOT / KAARNE_WORKTREES_ROOT, when a Kaarne root itself moved: edit them by hand",
+     "kaarne setup, in the moved checkout: writes the hooks and .mcp.json again"
+    ],
+    "notReady": [],
+    "ownerNotes": [],
+    "ownerSteps": [],
+    "readyToConfirm": true,
+    "repos": [
+     {
+      "filesCheckedAt": "new root",
+      "found": 420,
+      "newRoot": "C:/Projects/app/web",
+      "newRootExists": true,
+      "notFound": 0,
+      "notFoundSample": [],
+      "oldRoot": "D:/old/web",
+      "repo": "kaarne/web",
+      "reroot": true,
+      "tracked": 420
+     }
+    ],
+    "reverse": "the same job with from and to swapped (the owner's renames are his to reverse)",
+    "to": "C:/Projects/app/web",
+    "workspaceLinks": [],
+    "workspaceLinksRule": "not changed by move_root; a move that also renames a workspace or repo removes them in the rename_workspace job (T13), whose dry run lists them"
+   }
+  }
+ ]
+}

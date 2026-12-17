@@ -1,0 +1,4 @@
+[
+  { "eventId": 1, "body": "{\"type\":\"assistant\",\"message\":{\"role\":\"assistant\",\"content\":[{\"type\":\"text\",\"text\":\"Fixed the off-by-one in the ledger regeneration — `plan_counts.done` was counting cancelled tasks as done.\\n\"}]},\"session_id\":\"sess-exited\"}\n" },
+  { "eventId": 2, "body": "{\"type\":\"result\",\"subtype\":\"success\",\"is_error\":false,\"duration_ms\":1200,\"num_turns\":1,\"session_id\":\"sess-exited\",\"result\":\"Done. Exiting.\"}\n" }
+]

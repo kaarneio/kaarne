@@ -1,0 +1,147 @@
+{
+  "E11": {
+    "title": "a valid question"
+  },
+  "E12": {
+    "plan": "0123456789abcdef0123456789abcdef",
+    "title": "a valid question"
+  },
+  "E13": {
+    "plan": "0d9594f7ebbc3893b11ec2179fcce2fb",
+    "title": "a valid question"
+  },
+  "E14": {
+    "title": "a valid question",
+    "workspace": "ws-nowhere"
+  },
+  "E15": {
+    "plan": "bdf459b7af95047758951caa1874479a",
+    "title": "a valid question",
+    "workspace": "ws-b"
+  },
+  "E16": {
+    "plan": "0d9594f7ebbc3893b11ec2179fcce2fb",
+    "title": "a valid question"
+  },
+  "E17": {
+    "attachments": [
+      {
+        "data": "R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+        "mediaType": "image/gif",
+        "name": "shot-0.gif"
+      },
+      {
+        "data": "R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+        "mediaType": "image/gif",
+        "name": "shot-1.gif"
+      },
+      {
+        "data": "R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+        "mediaType": "image/gif",
+        "name": "shot-2.gif"
+      },
+      {
+        "data": "R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+        "mediaType": "image/gif",
+        "name": "shot-3.gif"
+      },
+      {
+        "data": "R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+        "mediaType": "image/gif",
+        "name": "shot-4.gif"
+      },
+      {
+        "data": "R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+        "mediaType": "image/gif",
+        "name": "shot-5.gif"
+      },
+      {
+        "data": "R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+        "mediaType": "image/gif",
+        "name": "shot-6.gif"
+      }
+    ],
+    "plan": "bdf459b7af95047758951caa1874479a",
+    "title": "a valid question"
+  },
+  "E19": {
+    "attachments": [
+      {
+        "path": "C:/shots/crop.png"
+      }
+    ],
+    "plan": "bdf459b7af95047758951caa1874479a",
+    "title": "a valid question"
+  },
+  "E2": {
+    "plan": "bdf459b7af95047758951caa1874479a",
+    "title": "a valid question"
+  },
+  "E3": {
+    "plan": "bdf459b7af95047758951caa1874479a",
+    "title": "a valid question"
+  },
+  "E5": {
+    "plan": "bdf459b7af95047758951caa1874479a",
+    "title": "   "
+  },
+  "E7": {
+    "options": [
+      {
+        "label": "A"
+      },
+      {
+        "body": "no label"
+      }
+    ],
+    "plan": "bdf459b7af95047758951caa1874479a",
+    "title": "a valid question"
+  },
+  "E8": {
+    "plan": "bdf459b7af95047758951caa1874479a",
+    "priority": "high",
+    "title": "a valid question"
+  },
+  "E9": {
+    "plan": "bdf459b7af95047758951caa1874479a",
+    "tier": 0,
+    "title": "a valid question"
+  },
+  "created": {
+    "attachments": [
+      {
+        "data": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==",
+        "mediaType": "image/png",
+        "name": "owner-crop.png"
+      },
+      {
+        "data": "/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAP//////////////////////////////////////////////////////////////////////////////////////wgALCAABAAEBAREA/8QAFBABAAAAAAAAAAAAAAAAAAAAAP/aAAgBAQABPxA=",
+        "mediaType": "image/jpeg",
+        "name": "proposal.jpg"
+      }
+    ],
+    "body": "The block is the line MERGED TIP / LAST GATE / CHANGE. Inside an opened card it has its own border and reads as a second card.",
+    "options": [
+      {
+        "body": "The facts are a plain line of the card.",
+        "label": "A: no box",
+        "recommended": true
+      },
+      {
+        "body": "A tinted band, no border.",
+        "label": "B: a band"
+      }
+    ],
+    "plan": "bdf459b7af95047758951caa1874479a",
+    "priority": 1,
+    "title": "Q-FACTS: the facts block inside an opened task card reads as a card inside a card"
+  },
+  "created_loose": {
+    "title": "Do we keep the old ledger page once the board has the same rows?",
+    "workspace": "ws-a"
+  },
+  "created_rule": {
+    "plan": "bdf459b7af95047758951caa1874479a",
+    "title": "May the importer delete the rows it could not match?"
+  }
+}

@@ -1,0 +1,24 @@
+[
+  {
+    "id": 1,
+    "repoKey": "crawler",
+    "label": "Crawler",
+    "files": 896,
+    "symbols": 14382,
+    "distinctBlobs": 468,
+    "embedded": { "covered": 8931, "total": 14382 },
+    "lastIngest": { "at": "2026-08-04T09:12:00Z", "by": "alex" },
+    "currentTask": null
+  },
+  {
+    "id": 2,
+    "repoKey": "kaarne",
+    "label": "kaarne itself",
+    "files": 214,
+    "symbols": 5121,
+    "distinctBlobs": 198,
+    "embedded": null,
+    "lastIngest": { "at": "2026-08-03T22:40:00Z", "by": "devuser" },
+    "currentTask": { "id": "t-7", "kind": "ingest", "progress": 0.42 }
+  }
+]

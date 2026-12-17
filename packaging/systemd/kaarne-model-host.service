@@ -1,0 +1,52 @@
+# kaarne model host unit -- a systemd USER unit: it runs as the installing
+# user, so there is no dedicated account,
+# no root and no /etc/systemd/system. It keeps `kaarne model-host run` alive:
+# the host starts the local model server (Ollama, llama-server) with the
+# context you chose in <KAARNE_HOME>/model-host.json and restarts it.
+#
+# Nothing in this file is a placeholder: the paths use systemd specifiers
+# (%h = the user's home directory), so it can be copied as it is:
+#   mkdir -p ~/.config/systemd/user
+#   cp kaarne-model-host.service ~/.config/systemd/user/
+#   systemctl --user daemon-reload && systemctl --user enable --now kaarne-model-host
+#   loginctl enable-linger "$USER"   # optional: keep it running after logout
+#
+# ExecStart is the binary install.sh leaves at ~/.kaarne/current/kaarne (the
+# `current` link moves on upgrade, so the unit never needs editing). It is
+# installed by install.sh with the default KAARNE_INSTALL_DIR; if you installed
+# elsewhere, or want another KAARNE_HOME, override with
+# `systemctl --user edit kaarne-model-host` (an empty `ExecStart=` line first,
+# then the new one). Write `kaarne model-host run` WITHOUT --detach: the
+# service manager is the supervisor (Type=simple follows the foreground
+# process). `model-host run --detach` exists on Linux too
+# (setsid + an flock singleton), for a machine without a user systemd.
+#
+# Stop: ExecStop's `model-host stop` sends SIGTERM to the host's recorded pid
+# after checking its start token (never a bare pid) and waits for it; the
+# host stops its model servers itself. systemd's own SIGTERM, if anything is
+# left, takes the same path (the termination handler).
+#
+# No sandboxing or hardening keys (ProtectHome, ProtectSystem,
+# NoNewPrivileges, PrivateTmp ...) on purpose: the host writes its status,
+# logs and model-server state under ~/.kaarne and starts model servers that
+# read models from ~/.ollama or a GGUF folder; hardening that makes the home
+# directory read-only stops all three.
+
+[Unit]
+Description=kaarne model host (keeps the local model servers up)
+# No After=network.target: a user manager does not order against system targets,
+# so it would be ignored.
+
+[Service]
+Type=simple
+Environment="KAARNE_HOME=%h/.kaarne"
+ExecStart=%h/.kaarne/current/kaarne model-host run
+ExecStop=%h/.kaarne/current/kaarne model-host stop
+Restart=on-failure
+RestartSec=3
+# `model-host stop` waits up to 30 s for the host and its servers; give it room
+# before systemd sends SIGKILL.
+TimeoutStopSec=40
+
+[Install]
+WantedBy=default.target

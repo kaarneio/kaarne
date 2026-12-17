@@ -1,0 +1,12 @@
+.git
+build/
+build-linux/
+.idea/
+.vs/
+.kaarne/
+bench/results/
+bench/*.db
+*.o
+*.obj
+*.exe
+*.pdb

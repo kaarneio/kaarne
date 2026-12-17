@@ -1,0 +1,17 @@
+{
+  "turns": [
+    {
+      "index": 0,
+      "label": "Confirm the deepest column's leaf lane doesn't overlap the deepest session column",
+      "toolCalls": 3,
+      "groups": [
+        { "tool": "Read", "calls": 2, "files": ["web/views/sessionGraph.js"] },
+        { "tool": "Bash", "calls": 1, "files": [] }
+      ],
+      "questions": [
+        { "id": "q-deleg-1", "title": "Depth-indexed columns or one shared turn/leaf lane past the deepest session column?", "status": "open" }
+      ]
+    }
+  ],
+  "counts": { "turns": 1, "toolCalls": 3, "filesTouched": 1 }
+}

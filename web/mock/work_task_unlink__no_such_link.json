@@ -1,0 +1,13 @@
+{
+  "body": {
+    "error": {
+      "code": "not_found",
+      "message": "No such waits_on link on this task (task `f3d7a95c7f18375ea246e8a0b88e6fcc`); nothing was removed."
+    }
+  },
+  "request": {
+    "method": "DELETE",
+    "path": "/api/work/tasks/db9b4dba337f6bbd753913bca8c2cba3/links/waits_on/task/f3d7a95c7f18375ea246e8a0b88e6fcc"
+  },
+  "status": 404
+}

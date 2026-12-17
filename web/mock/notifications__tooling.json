@@ -1,0 +1,11 @@
+[
+  {
+    "kind": "notify",
+    "id": "notif-overseer-1",
+    "title": "Waiting on a decision about the migration rollback plan before continuing.",
+    "planId": null,
+    "createdAt": "2026-09-02T15:10:00Z",
+    "sessionId": "sess-running-plan",
+    "message": "Waiting on a decision about the migration rollback plan before continuing."
+  }
+]

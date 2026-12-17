@@ -1,0 +1,211 @@
+{
+  "worktrees": [
+    {
+      "sessionId": "bd-p-vf",
+      "path": "C:/Projects/ws/worktrees/kaarne/session-71c0aa41",
+      "branch": "kaarne/session-71c0aa41",
+      "repoRoot": "C:/Projects/app",
+      "ageSeconds": 5400,
+      "diskBytes": 7210000000,
+      "checkoutBytes": 410000000,
+      "buildBytes": 6800000000,
+      "clean": true,
+      "lastJob": {
+        "jobId": "bj_71c0",
+        "action": "test",
+        "status": "running",
+        "verdict": null,
+        "queuedAt": "2026-10-04T15:17:00Z",
+        "startedAt": "2026-10-04T15:17:10Z",
+        "finishedAt": null
+      },
+      "sessionIds": [
+        "bd-p-vf"
+      ],
+      "state": "live",
+      "stateReason": "session bd-p-vf is running",
+      "terminalAgeHours": null
+    },
+    {
+      "sessionId": "bd-n-vf",
+      "path": "C:/Projects/ws/worktrees/kaarne/session-52e9d0c3",
+      "branch": "kaarne/session-52e9d0c3",
+      "repoRoot": "C:/Projects/app",
+      "ageSeconds": 9000,
+      "diskBytes": 7310000000,
+      "checkoutBytes": 410000000,
+      "buildBytes": 6900000000,
+      "clean": true,
+      "lastJob": {
+        "jobId": "bj_52e9",
+        "action": "test",
+        "status": "queued",
+        "verdict": null,
+        "queuedAt": "2026-10-04T15:13:00Z",
+        "startedAt": null,
+        "finishedAt": null
+      },
+      "sessionIds": [
+        "bd-n-vf"
+      ],
+      "state": "live",
+      "stateReason": "session bd-n-vf is running",
+      "terminalAgeHours": null
+    },
+    {
+      "sessionId": "bd-m-si",
+      "path": "C:/Projects/ws/worktrees/kaarne/session-0d44b7e2",
+      "branch": "kaarne/session-0d44b7e2",
+      "repoRoot": "C:/Projects/app",
+      "ageSeconds": 7200,
+      "diskBytes": 7520000000,
+      "checkoutBytes": 420000000,
+      "buildBytes": 7100000000,
+      "clean": false,
+      "lastJob": {
+        "jobId": "bj_0d44",
+        "action": "build",
+        "status": "running",
+        "verdict": null,
+        "queuedAt": "2026-10-04T15:02:00Z",
+        "startedAt": "2026-10-04T15:02:05Z",
+        "finishedAt": null
+      },
+      "sessionIds": [
+        "bd-m-si"
+      ],
+      "state": "live",
+      "stateReason": "session bd-m-si is running",
+      "terminalAgeHours": null
+    },
+    {
+      "sessionId": "bd-p-im2",
+      "path": "C:/Projects/ws/worktrees/kaarne/session-88b2f19a",
+      "branch": "kaarne/session-88b2f19a",
+      "repoRoot": "C:/Projects/app",
+      "ageSeconds": 4100,
+      "diskBytes": 600000000,
+      "checkoutBytes": 400000000,
+      "buildBytes": 200000000,
+      "clean": false,
+      "lastJob": {
+        "jobId": "bj_88b2",
+        "action": "build",
+        "status": "succeeded",
+        "verdict": null,
+        "queuedAt": "2026-10-04T14:50:00Z",
+        "startedAt": "2026-10-04T14:50:02Z",
+        "finishedAt": "2026-10-04T14:55:00Z"
+      },
+      "sessionIds": [
+        "bd-p-im2"
+      ],
+      "state": "reapable",
+      "stateReason": "1 session(s) all terminal for 30.5h, no live pid -- would remove the worktree (branch kaarne/session-88b2f19a kept) and its build dir",
+      "terminalAgeHours": 30.5
+    },
+    {
+      "sessionId": "bd-m-im7",
+      "path": "C:/Projects/ws/worktrees/kaarne/session-c7f1e6a0",
+      "branch": "kaarne/session-c7f1e6a0",
+      "repoRoot": "C:/Projects/app",
+      "ageSeconds": 6300,
+      "diskBytes": 7100000000,
+      "checkoutBytes": 400000000,
+      "buildBytes": 6700000000,
+      "clean": false,
+      "lastJob": {
+        "jobId": "bj_c7f1",
+        "action": "test",
+        "status": "failed",
+        "verdict": "red",
+        "queuedAt": "2026-10-04T14:20:00Z",
+        "startedAt": "2026-10-04T14:21:00Z",
+        "finishedAt": "2026-10-04T14:39:00Z"
+      },
+      "sessionIds": [
+        "bd-m-im7"
+      ],
+      "state": "young",
+      "stateReason": "terminal for 3.2h (< 24.000000h threshold)",
+      "terminalAgeHours": 3.2
+    },
+    {
+      "sessionId": "bd-p-si",
+      "path": "C:/Projects/ws/worktrees/kaarne/session-35734ec6",
+      "branch": "kaarne/session-35734ec6",
+      "repoRoot": "C:/Projects/app",
+      "ageSeconds": 600,
+      "diskBytes": 1590000000,
+      "checkoutBytes": 390000000,
+      "buildBytes": 1200000000,
+      "clean": false,
+      "lastJob": null,
+      "sessionIds": [
+        "bd-p-si"
+      ],
+      "state": "skip",
+      "stateReason": "uncommitted work (or its status could not be read) -- kept",
+      "terminalAgeHours": 48.0
+    }
+  ],
+  "cache": {
+    "available": true,
+    "hits": 18211,
+    "misses": 2630,
+    "hitRatePercent": 87.4,
+    "cacheSizeBytes": 19500000000,
+    "maxCacheSizeBytes": 42900000000,
+    "cargoTargetBytes": null,
+    "cargoTargetPath": null
+  },
+  "buildBudget": {
+    "budgetBytes": 40000000000,
+    "budgetSource": "default",
+    "reapMode": "manual",
+    "reapModeSource": "default",
+    "usedBytes": 41600000000,
+    "overBudgetBytes": 1600000000,
+    "candidates": [
+      {
+        "path": "C:/Projects/ws/build/kaarne/session-88b2f19a",
+        "kind": "worktree-build",
+        "sizeBytes": 200000000,
+        "lastWriteUnixSeconds": 1791120000,
+        "lockHeld": false,
+        "runningSession": false,
+        "exempt": false,
+        "eligible": true,
+        "reason": ""
+      },
+      {
+        "path": "C:/Projects/ws/build/kaarne/session-71c0aa41",
+        "kind": "worktree-build",
+        "sizeBytes": 6800000000,
+        "lastWriteUnixSeconds": 1791130100,
+        "lockHeld": true,
+        "runningSession": true,
+        "exempt": false,
+        "eligible": false,
+        "reason": "a build job is running here"
+      }
+    ]
+  },
+  "censusAt": "2026-10-04T15:15:00Z",
+  "censusStale": false,
+  "scanMs": 212,
+  "scanned": 2,
+  "cached": 4,
+  "missing": [],
+  "states": {
+    "total": 6,
+    "live": 3,
+    "young": 1,
+    "skipped": 1,
+    "reapable": 1
+  },
+  "reaper": {
+    "enabled": true,
+    "afterHours": 24
+  }
+}

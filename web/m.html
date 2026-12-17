@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <!-- viewport-fit=cover lets the page use the whole screen on a phone with a
+       notch; m/style.css pads the top bar and the tab bar by the safe-area
+       insets. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- Same policy as index.html: no third-party scripts, no inline script or
+       style. -->
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; img-src 'self' data: blob:; frame-src 'self' blob:; media-src blob:; object-src 'none'; style-src 'self'; script-src 'self'">
+  <title>kaarne</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <!-- style.css is read-only here (colours, buttons, cards, badges, the kit's
+       dialog and toast); every phone layout rule lives in m/style.css. -->
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./m/style.css">
+  <script type="module" src="./m/boot.js"></script>
+</head>
+<body>
+  <div id="app"></div>
+  <noscript><p class="noscript">Kaarne on the phone requires JavaScript.</p></noscript>
+</body>
+</html>

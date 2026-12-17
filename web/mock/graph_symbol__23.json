@@ -1,0 +1,11 @@
+{
+  "nodes": [
+    { "id": 52001, "name": "provenance_overlay", "qualifiedName": "provenance_overlay", "kind": "function", "startLine": 2826, "endLine": 2990, "inDegree": 0, "outDegree": 1, "backlinkCount": 3 },
+    { "id": 52002, "name": "why_trail", "qualifiedName": "why_trail", "kind": "function", "startLine": 1204, "endLine": 1400, "inDegree": 0, "outDegree": 0, "backlinkCount": 5 },
+    { "id": 52003, "name": "caused_trail", "qualifiedName": "caused_trail", "kind": "function", "startLine": 1890, "endLine": 2100, "inDegree": 1, "outDegree": 0, "backlinkCount": 0 }
+  ],
+  "edges": [
+    { "src": 52001, "dst": 52003, "kind": "calls", "weight": 1 }
+  ],
+  "truncated": false
+}

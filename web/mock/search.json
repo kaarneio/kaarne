@@ -1,0 +1,10 @@
+[
+  { "path": "src/crawl/Scheduler.cpp", "symbol": "Scheduler::enqueue", "kind": "method", "score": 0.94, "repo": "crawler" },
+  { "path": "src/crawl/Scheduler.hpp", "symbol": "Scheduler", "kind": "class", "score": 0.91, "repo": "crawler" },
+  { "path": "src/crawl/Fetcher.cpp", "symbol": "Fetcher::fetch_one", "kind": "method", "score": 0.83, "repo": "crawler" },
+  { "path": "src/kaarne/Storage/Search.cpp", "symbol": "Storage::search", "kind": "function", "score": 0.81, "repo": "kaarne" },
+  { "path": "src/kaarne/Storage/Schema.cpp", "symbol": "kMigrations", "kind": "variable", "score": 0.74, "repo": "kaarne" },
+  { "path": "src/crawl/robots/RobotsCache.cpp", "symbol": "RobotsCache::lookup", "kind": "method", "score": 0.69, "repo": "crawler" },
+  { "path": "src/kaarne/Mcp/Server.cpp", "symbol": "Server::dispatch", "kind": "method", "score": 0.66, "repo": "kaarne" },
+  { "path": "src/crawl/UrlFrontier.cpp", "symbol": "UrlFrontier::pop_ready", "kind": "method", "score": 0.58, "repo": "crawler" }
+]

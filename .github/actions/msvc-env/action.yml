@@ -1,0 +1,55 @@
+# Imports the MSVC x64 developer environment (vcvars64.bat) into the rest of
+# the job, then makes sure ninja is on PATH. In-repo on purpose: no
+# third-party action runs with this workflow's token just to set PATH/INCLUDE/
+# LIB. Variable names and values are never printed (GITHUB_ENV only).
+name: msvc-env
+description: Find Visual Studio with vswhere, import vcvars64.bat into GITHUB_ENV, ensure ninja.
+runs:
+  using: composite
+  steps:
+    - name: Import vcvars64 environment
+      shell: pwsh
+      run: |
+        $ErrorActionPreference = 'Stop'
+        $vswhere = Join-Path ${env:ProgramFiles(x86)} 'Microsoft Visual Studio\Installer\vswhere.exe'
+        if (-not (Test-Path -LiteralPath $vswhere)) { throw "vswhere.exe not found at $vswhere" }
+        $vs = & $vswhere -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
+        if (-not $vs) { throw 'vswhere found no Visual Studio with Microsoft.VisualStudio.Component.VC.Tools.x86.x64' }
+        $vcvars = Join-Path $vs 'VC\Auxiliary\Build\vcvars64.bat'
+        if (-not (Test-Path -LiteralPath $vcvars)) { throw "vcvars64.bat not found under $vs" }
+        Write-Host "MSVC environment from: $vcvars"
+        $before = @{}
+        Get-ChildItem env: | ForEach-Object { $before[$_.Name] = $_.Value }
+        $lines = cmd /d /c "`"$vcvars`" >nul 2>&1 && set"
+        if ($LASTEXITCODE -ne 0) { throw "vcvars64.bat failed (exit $LASTEXITCODE)" }
+        $count = 0
+        foreach ($line in $lines) {
+          $i = $line.IndexOf('=')
+          if ($i -le 0) { continue }   # skips cmd's hidden "=C:=..." entries too
+          $name = $line.Substring(0, $i)
+          $value = $line.Substring($i + 1)
+          if ($before.ContainsKey($name) -and $before[$name] -ceq $value) { continue }
+          Add-Content -LiteralPath $env:GITHUB_ENV -Value "$name=$value" -Encoding utf8
+          $count++
+        }
+        if ($count -eq 0) { throw 'vcvars64.bat changed no environment variable' }
+        Write-Host "Imported $count changed variable(s) into GITHUB_ENV (names/values not printed)."
+
+    - name: Ensure ninja, report toolchain
+      shell: pwsh
+      run: |
+        $ErrorActionPreference = 'Stop'
+        if (-not (Get-Command ninja -ErrorAction SilentlyContinue)) {
+          Write-Host 'ninja not on PATH after vcvars64 -- installing it with choco'
+          choco install ninja --no-progress -y
+          if ($LASTEXITCODE -ne 0) { throw "choco install ninja failed (exit $LASTEXITCODE)" }
+          Add-Content -LiteralPath $env:GITHUB_PATH -Value "$env:ProgramData\chocolatey\bin" -Encoding utf8
+          $env:PATH = "$env:ProgramData\chocolatey\bin;$env:PATH"
+        }
+        foreach ($tool in 'cl', 'cmake', 'ninja') {
+          $cmd = Get-Command $tool -ErrorAction SilentlyContinue
+          if (-not $cmd) { throw "$tool not found on PATH" }
+          Write-Host "$tool -> $($cmd.Source)"
+        }
+        cmake --version | Select-Object -First 1
+        Write-Host "ninja $(ninja --version)"

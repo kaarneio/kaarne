@@ -1,0 +1,74 @@
+{
+  "_comment": "web/buildMachine.js reads this shape of GET /api/build-machine[?job=<jobId>] (CKF-S, task 2fd5a1bc). CAPTURED from its route test: held, jobGate, jobWeb, jobRunning (the machine of jobGate is trimmed). HAND-MADE, shape only: free (a free lock with some work on the machine; the lastReclaim object {at, message} is a guess, the real one was null in the capture).",
+  "held": {
+    "machine": {
+      "gateLock": { "ageSec": 0, "held": true, "lastReclaim": null, "owner": "session-bm (Verifier x) 2026-11-18T11:00:00Z pid=37636", "ownerState": "ok", "pidAlive": true },
+      "kaarneTests": [{ "pid": 424242, "sessionId": null, "startedAt": "" }],
+      "ninja": 0,
+      "cpuPct": null,
+      "nodeProcesses": 0,
+      "queued": [],
+      "etaSec": 30,
+      "concurrentPhases": [],
+      "concurrentPhaseSlots": 4,
+      "webSlots": [],
+      "webSlotCapacity": 2,
+      "foreignLoad": { "cpuSustained": false, "cpuThresholdPct": 85, "hysteresisSec": 30, "nodeFlood": false, "nodeThreshold": 40 },
+      "buildRootLitter": { "bytes": 0, "count": 0, "entries": 0, "root": "...", "sample": [], "truncated": false }
+    }
+  },
+  "free": {
+    "machine": {
+      "gateLock": { "ageSec": null, "held": false, "lastReclaim": { "at": "2026-11-17T19:09:00Z", "message": "gate lock reclaimed: owner pid dead" }, "owner": null, "ownerState": null, "pidAlive": null },
+      "kaarneTests": [],
+      "ninja": 2,
+      "cpuPct": null,
+      "nodeProcesses": 1,
+      "queued": [],
+      "etaSec": 30,
+      "concurrentPhases": [{ "jobId": "bj_1" }],
+      "concurrentPhaseSlots": 4,
+      "webSlots": [{ "jobId": "bj_2" }],
+      "webSlotCapacity": 2
+    }
+  },
+  "jobGate": {
+    "job": {
+      "action": "test",
+      "doctestLines": [
+        "[doctest] test cases: 10 | 10 passed | 0 failed | 0 skipped",
+        "[doctest] test cases: 5 | 5 passed | 0 failed | 0 skipped",
+        "[doctest] test cases: 15 | 15 passed | 0 failed | 0 skipped"
+      ],
+      "exitCode": 0,
+      "jobId": "bm_gate",
+      "phases": [
+        { "durationSec": 20.0, "name": "concurrent", "status": "succeeded" },
+        { "durationSec": 30.5, "name": "exclusive", "status": "succeeded" }
+      ],
+      "status": "succeeded",
+      "terminal": true,
+      "totalsLines": [],
+      "verdict": "green",
+      "webSummary": null
+    },
+    "machine": { "gateLock": { "ageSec": null, "held": false, "lastReclaim": null, "owner": null, "ownerState": null, "pidAlive": null }, "kaarneTests": [], "ninja": 0, "nodeProcesses": 0, "queued": [], "concurrentPhases": [], "concurrentPhaseSlots": 4, "webSlots": [], "webSlotCapacity": 2 }
+  },
+  "jobWeb": {
+    "job": {
+      "action": "webtest",
+      "doctestLines": [],
+      "exitCode": 0,
+      "jobId": "bm_web",
+      "phases": [],
+      "status": "succeeded",
+      "terminal": true,
+      "totalsLines": ["# tests 120", "# pass 120", "# fail 0"],
+      "verdict": "green",
+      "webSummary": { "fail": 0, "pass": 120, "tests": 120 }
+    }
+  },
+  "jobRunning": {
+    "job": { "action": "test", "doctestLines": [], "exitCode": null, "jobId": "bm_run", "phases": [], "status": "running", "terminal": false, "totalsLines": [], "verdict": null, "webSummary": null }
+  }
+}

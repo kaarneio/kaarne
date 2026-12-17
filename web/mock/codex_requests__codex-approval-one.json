@@ -1,0 +1,22 @@
+{
+  "sessionId": "codex-approval-one",
+  "live": true,
+  "generation": "gen-4e5f6a7b",
+  "requests": [
+    {
+      "requestId": "codex-approval-21",
+      "method": "item/commandExecution/requestApproval",
+      "kind": "command",
+      "threadId": "thr_2",
+      "turnId": "turn_1",
+      "itemId": "item_3",
+      "approvalId": null,
+      "reason": "git push needs the network, which the sandbox blocks",
+      "startedAtMs": 1790000000000,
+      "decisions": ["accept", "acceptForSession", "decline", "cancel"],
+      "command": "git push origin main",
+      "cwd": "D:/work/crawler",
+      "commandKind": "command"
+    }
+  ]
+}

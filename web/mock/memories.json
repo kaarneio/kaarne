@@ -1,0 +1,180 @@
+[
+  {
+    "id": "m-401",
+    "title": "Scheduler backoff must be per-host, not per-URL",
+    "scope": "decision",
+    "author": "alex",
+    "visibility": "team",
+    "createdAt": "2026-08-03T14:22:00Z",
+    "supersededBy": null,
+    "workspace": "game-projects",
+    "repo": "crawler"
+  },
+  {
+    "id": "m-398",
+    "title": "robots.txt cache TTL is 4h by agreement with ops",
+    "scope": "decision",
+    "author": "devuser",
+    "visibility": "team",
+    "createdAt": "2026-08-02T09:10:00Z",
+    "supersededBy": null,
+    "workspace": "game-projects",
+    "repo": "crawler"
+  },
+  {
+    "id": "m-371",
+    "title": "Prefer doctest over gtest in this codebase",
+    "scope": "preference",
+    "author": "devuser",
+    "visibility": "team",
+    "createdAt": "2026-07-31T16:45:00Z",
+    "supersededBy": null,
+    "workspace": "tooling",
+    "repo": "kaarne"
+  },
+  {
+    "id": "m-355",
+    "title": "Frontier priority formula v1 (superseded)",
+    "scope": "decision",
+    "author": "jesse",
+    "visibility": "team",
+    "createdAt": "2026-07-31T11:00:00Z",
+    "supersededBy": "m-401",
+    "workspace": "game-projects",
+    "repo": "crawler"
+  },
+  {
+    "id": "m-342",
+    "title": "My local build uses ninja + ccache",
+    "scope": "note",
+    "author": "sam",
+    "visibility": "personal",
+    "createdAt": "2026-07-30T19:20:00Z",
+    "supersededBy": null,
+    "workspace": "tooling",
+    "repo": "nas-scripts"
+  },
+  {
+    "id": "m-421",
+    "title": "A Verifier can report done before its own fresh test run",
+    "scope": "lesson",
+    "author": "devuser",
+    "visibility": "team",
+    "createdAt": "2026-08-05T10:00:00Z",
+    "supersededBy": null,
+    "workspace": "tooling",
+    "repo": "kaarne"
+  },
+  {
+    "id": "m-422",
+    "title": "Stop a shared program by its process number only, never by name",
+    "scope": "lesson",
+    "author": "alex",
+    "visibility": "team",
+    "createdAt": "2026-08-02T08:30:00Z",
+    "supersededBy": null,
+    "workspace": "tooling",
+    "repo": "kaarne"
+  },
+  {
+    "id": "m-423",
+    "title": "A chat message does not reach an agent that is waiting: steer through the board",
+    "scope": "lesson",
+    "author": "sam",
+    "visibility": "team",
+    "createdAt": "2026-07-12T12:00:00Z",
+    "supersededBy": null,
+    "workspace": "tooling",
+    "repo": "kaarne"
+  },
+  {
+    "id": "m-424",
+    "title": "Never touch the live database directly",
+    "scope": "preference",
+    "author": "devuser",
+    "visibility": "team",
+    "createdAt": "2026-07-02T09:00:00Z",
+    "supersededBy": null,
+    "workspace": "tooling",
+    "repo": "kaarne"
+  },
+  {
+    "id": "m-425",
+    "title": "Give options, never assume",
+    "scope": "preference",
+    "author": "devuser",
+    "visibility": "team",
+    "createdAt": "2026-08-05T16:10:00Z",
+    "supersededBy": null,
+    "workspace": "tooling",
+    "repo": "kaarne"
+  },
+  {
+    "id": "m-426",
+    "title": "Wiki and Explorer stay two pages",
+    "scope": "decision",
+    "author": "devuser",
+    "visibility": "team",
+    "createdAt": "2026-08-06T07:45:00Z",
+    "supersededBy": null,
+    "workspace": "tooling",
+    "repo": "kaarne"
+  },
+  {
+    "id": "m-427",
+    "title": "Overview shows the whole instance",
+    "scope": "decision",
+    "author": "alex",
+    "visibility": "team",
+    "createdAt": "2026-08-04T13:20:00Z",
+    "supersededBy": null,
+    "workspace": "tooling",
+    "repo": "kaarne"
+  },
+  {
+    "id": "m-428",
+    "title": "Overview is per workspace",
+    "scope": "decision",
+    "author": "alex",
+    "visibility": "team",
+    "createdAt": "2026-07-20T13:20:00Z",
+    "supersededBy": "m-427",
+    "workspace": "tooling",
+    "repo": "kaarne"
+  },
+  {
+    "id": "m-410",
+    "title": "Claude Code session sess-8f21 (doc 19: hook-written, kind session)",
+    "scope": "session",
+    "author": "devuser",
+    "visibility": "private",
+    "createdAt": "2026-08-06T22:10:00Z",
+    "supersededBy": null,
+    "workspace": "tooling",
+    "repo": "kaarne"
+  },
+  {
+    "id": "m-411",
+    "title": "Claude Code session 940c8bb4-8132-48eb-b742-e09ca63d73ce",
+    "scope": "session",
+    "author": "devuser",
+    "visibility": "private",
+    "createdAt": "2026-08-14T09:00:00Z",
+    "supersededBy": null,
+    "workspace": "tooling",
+    "repo": "kaarne",
+    "body": "C:/Projects/app"
+  },
+  {
+    "id": "m-412",
+    "title": "Claude Code session 77ce8cd7-ab4a-4e17-880e-5169eab6fab1",
+    "scope": "session",
+    "author": "devuser",
+    "visibility": "private",
+    "createdAt": "2026-08-16T18:19:26Z",
+    "supersededBy": null,
+    "workspace": "tooling",
+    "repo": "kaarne",
+    "body": "C:/Projects/app"
+  }
+]

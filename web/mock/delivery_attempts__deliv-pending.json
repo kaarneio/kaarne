@@ -1,0 +1,55 @@
+{
+  "sessionId": "deliv-pending",
+  "queue": "agent-session:deliv-pending",
+  "unresolved": 3,
+  "deliveryAttempts": [
+    {
+      "attemptId": "att-uncertain",
+      "state": "uncertain",
+      "resolvable": true,
+      "unresolved": true,
+      "generation": 1,
+      "requestId": "req-att-uncertain",
+      "threadId": "thr-1",
+      "turnId": null,
+      "priority": 0,
+      "detail": "The turn/start reply never arrived; the message may or may not have reached the agent.",
+      "text": "Please re-run the pathfinding benchmark and post the numbers.",
+      "textTruncated": false,
+      "imageCount": 0,
+      "bodyChars": 61
+    },
+    {
+      "attemptId": "att-rejected",
+      "state": "rejected",
+      "resolvable": true,
+      "unresolved": true,
+      "generation": 1,
+      "requestId": "req-att-rejected",
+      "threadId": "thr-1",
+      "turnId": null,
+      "priority": 0,
+      "detail": "The agent refused the turn: the thread is busy.",
+      "text": "Add a regression test for the loot-table rounding bug.",
+      "textTruncated": true,
+      "imageCount": 2,
+      "bodyChars": 4800
+    },
+    {
+      "attemptId": "att-begun",
+      "state": "dispatch_begun",
+      "resolvable": false,
+      "unresolved": true,
+      "generation": 1,
+      "requestId": "req-att-begun",
+      "threadId": "thr-1",
+      "turnId": null,
+      "priority": 0,
+      "detail": "Dispatch to the agent has started; no outcome yet.",
+      "text": "Summarise what changed in the last commit.",
+      "textTruncated": false,
+      "imageCount": 0,
+      "bodyChars": 42
+    }
+  ]
+}

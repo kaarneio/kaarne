@@ -1,0 +1,93 @@
+{
+  "_comment": "GET /api/local-models (with the status blocks). This fixture is the contract the Settings 'Local models' panel is written against. peerLoopback (top level) says the page is served to a loopback peer; with sameMachine on the host it enables the typed yes. Two hosts: DEV-PC (this device: running; a foreign WSL Ollama serving qwen3.6:27b at 4096 against 150000 on its endpoint; one download in flight; one request waiting for a typed yes) and NAS-BOX (a remote host whose model host is stopped). A page with no host is hosts: [].",
+  "peerLoopback": true,
+  "hosts": [
+    {
+      "runnerId": "run_dev_pc",
+      "label": "DEV-PC",
+      "sameMachine": true,
+      "state": "running",
+      "device": {
+        "hostname": "DEV-PC",
+        "os": "Windows 11 Pro",
+        "ramTotalBytes": 137438953472,
+        "ramFreeBytes": 103079215104,
+        "ramBudgetGb": 64,
+        "cpuThreads": 24,
+        "gpu": [{ "name": "NVIDIA GeForce RTX 3080", "vramTotalBytes": 10737418240, "vramFreeBytes": 9771050598 }],
+        "store": { "path": "D:\\KaarneModels", "usedBytes": 52613349376, "freeBytes": 1319413953331, "models": 5 },
+        "sampledAt": "2026-10-26T12:41:07Z"
+      },
+      "store": {
+        "models": [
+          { "name": "qwen3.6:27b", "origin": "ollama library", "link": "qwen3.6:27b", "servesVia": ["ollama", "llama_server"], "sizeBytes": 18574000000, "quant": "Q4_K_M", "maxContext": 262144, "state": "ready" },
+          { "name": "Qwen3-Coder-30B-A3B", "origin": "hf.co/unsloth/…", "link": "hf.co/unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF:Q4_K_M", "servesVia": ["llama_server", "ollama"], "sizeBytes": 19970000000, "quant": "Q4_K_M", "maxContext": 131072, "state": "ready" },
+          { "name": "nomic-embed-text:v1.5", "origin": "ollama library", "link": "nomic-embed-text:v1.5", "servesVia": ["ollama", "llama_server"], "sizeBytes": 274000000, "quant": "F16", "maxContext": 8192, "state": "ready" },
+          { "name": "qwen3.8", "origin": "ollama library", "link": "qwen3.8", "servesVia": ["ollama"], "sizeBytes": null, "quant": null, "state": "unusable", "reason": "no harness starts on it (parse bug, plan 76 Q8)" },
+          { "name": "gpt-oss:20b", "origin": "ollama library", "link": "gpt-oss:20b", "servesVia": ["ollama"], "sizeBytes": 14170000000, "quant": "MXFP4", "maxContext": 131072, "state": "downloading", "downloadedBytes": 6230000000 }
+        ],
+        "foreign": [
+          { "where": "WSL · ~/.ollama/models", "source": "detect: /api/tags", "models": ["qwen3.6:27b", "qwen3.8", "nomic-embed-text:v1.5"], "sizeBytes": 37700000000 }
+        ]
+      },
+      "servers": [
+        {
+          "id": "ollama-wsl",
+          "kind": "ollama",
+          "baseUrl": "http://127.0.0.1:11434",
+          "state": "running",
+          "managed": false,
+          "location": "inside WSL",
+          "version": "0.12.6",
+          "endpointName": "WSL Ollama",
+          "configuredContextTokens": 150000,
+          "effectiveContextTokens": 4096,
+          "pulled": ["qwen3.6:27b", "qwen3.8", "nomic-embed-text:v1.5"],
+          "models": [
+            { "name": "qwen3.6:27b", "contextTokens": 4096, "kvBytesPerToken": 131072 }
+          ]
+        },
+        {
+          "id": "llama-local",
+          "kind": "llama_server",
+          "baseUrl": "http://127.0.0.1:8080",
+          "state": "stopped",
+          "managed": true,
+          "endpointName": "Local llama-server",
+          "configuredContextTokens": 131072,
+          "effectiveContextTokens": null,
+          "note": "binary not found · nothing on :8080",
+          "models": [
+            { "name": "Qwen3-Coder-30B-A3B", "contextTokens": 131072, "kvBytesPerToken": 65536, "activeFraction": 0.1 }
+          ]
+        }
+      ],
+      "pendingDownloads": [
+        { "id": "pd_1", "link": "hf.co/unsloth/Qwen3.6-27B-GGUF:Q4_K_M", "name": "Qwen3.6-27B", "sizeBytes": 17300000000, "requestedBy": "agent session review-7", "requestedAt": "2026-10-26T12:30:00Z" }
+      ]
+    },
+    {
+      "runnerId": "run_nas_box",
+      "label": "NAS-BOX",
+      "sameMachine": false,
+      "state": "stopped",
+      "device": {
+        "hostname": "NAS-BOX",
+        "os": "Debian 12",
+        "ramTotalBytes": 34359738368,
+        "ramFreeBytes": 21474836480,
+        "cpuThreads": 8,
+        "gpu": null,
+        "store": null,
+        "sampledAt": "2026-10-26T09:02:00Z"
+      },
+      "store": { "models": [], "foreign": [] },
+      "servers": [],
+      "pendingDownloads": []
+    }
+  ],
+  "endpoints": [
+    { "endpointId": "ep_wsl_ollama", "name": "WSL Ollama", "kind": "ollama", "contextTokens": 150000, "effectiveContextTokens": 4096, "hostRunnerId": "run_dev_pc", "serverId": "ollama-wsl", "managedBy": null },
+    { "endpointId": "ep_llama_local", "name": "Local llama-server", "kind": "llama_server", "contextTokens": 131072, "effectiveContextTokens": null, "hostRunnerId": "run_dev_pc", "serverId": "llama-local", "managedBy": "run_dev_pc" }
+  ]
+}

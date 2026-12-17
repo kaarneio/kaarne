@@ -1,0 +1,10 @@
+{
+  "nodes": [
+    { "id": 60001, "name": "WorkStore", "qualifiedName": "WorkStore", "kind": "class", "startLine": 2, "endLine": 2, "inDegree": 1, "outDegree": 0, "backlinkCount": 2 },
+    { "id": 60002, "name": "SqliteWorkStore", "qualifiedName": "SqliteWorkStore", "kind": "class", "startLine": 3, "endLine": 3, "inDegree": 0, "outDegree": 1, "backlinkCount": 0 }
+  ],
+  "edges": [
+    { "src": 60002, "dst": 60001, "kind": "inherits", "weight": 1 }
+  ],
+  "truncated": false
+}

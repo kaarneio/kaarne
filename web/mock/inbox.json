@@ -1,0 +1,61 @@
+[
+  {
+    "threadId": "th_demo1",
+    "workspaceId": 2,
+    "workspaceSlug": "tooling",
+    "originSessionId": "sess-running-plan",
+    "originTaskId": "t-201",
+    "state": "open",
+    "createdAt": "2026-09-27T10:00:00Z",
+    "lastActivityAt": "2026-09-27T10:04:00Z",
+    "unreadCount": 1,
+    "lastMessageText": "One more thing — the migration touches a table plan 70 also owns. Want me to hold until that lane merges, or go ahead?",
+    "lastMessageDirection": "agent_to_user",
+    "senderDeleted": false,
+    "senderRole": "Senior Implementer",
+    "senderTitle": "Schema v81 message-thread columns",
+    "senderStatus": "running",
+    "origin": {
+      "kind": "task",
+      "id": "t-201",
+      "shortId": "t-201",
+      "title": "Message-thread storage",
+      "planId": "p-27b"
+    },
+    "depth": 2,
+    "parentChain": [
+      {
+        "sessionId": "deleg-overseer-b2",
+        "shortId": "deleg-ov",
+        "role": "Overseer",
+        "title": "Wave 19 lane B"
+      },
+      {
+        "sessionId": "deleg-chief-a1",
+        "shortId": "deleg-ch",
+        "role": "Chief",
+        "title": "Chief"
+      }
+    ]
+  },
+  {
+    "threadId": "th_demo2",
+    "workspaceId": 2,
+    "workspaceSlug": "tooling",
+    "originSessionId": "sess-needs-input",
+    "originTaskId": null,
+    "state": "resolved",
+    "createdAt": "2026-09-26T14:10:00Z",
+    "lastActivityAt": "2026-09-26T14:22:00Z",
+    "unreadCount": 0,
+    "lastMessageText": "Sounds good, thanks for flagging it.",
+    "lastMessageDirection": "user_to_agent",
+    "senderDeleted": true,
+    "senderRole": null,
+    "senderTitle": null,
+    "senderStatus": null,
+    "origin": null,
+    "depth": 0,
+    "parentChain": []
+  }
+]

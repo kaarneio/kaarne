@@ -1,0 +1,775 @@
+{
+ "charts": [
+  {
+   "chartId": 11,
+   "name": "engineering-v1",
+   "kind": "engineering",
+   "enforcement": "enforce",
+   "workspaceDefault": true,
+   "latestRevision": 4,
+   "revisions": 4,
+   "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "createdBy": "devuser",
+   "createdAt": "2026-11-01T09:00:00Z",
+   "updatedAt": "2026-11-06T14:20:00Z"
+  },
+  {
+   "chartId": 12,
+   "name": "marketing-v1",
+   "kind": "marketing",
+   "enforcement": "advise",
+   "workspaceDefault": false,
+   "latestRevision": 1,
+   "revisions": 1,
+   "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "createdBy": "devuser",
+   "createdAt": "2026-11-01T09:00:00Z",
+   "updatedAt": "2026-11-05T10:00:00Z"
+  }
+ ],
+ "documents": {
+  "engineering-v1": {
+   "kaarneOrgChart": 1,
+   "name": "engineering-v1",
+   "kind": "engineering",
+   "workspace": "org-demo",
+   "enforcement": "enforce",
+   "workspaceDefault": true,
+   "user": {
+    "id": "owner",
+    "principal": "devuser",
+    "rules": [
+     "tier3"
+    ],
+    "reach": "inbox"
+   },
+   "questionClasses": [
+    {
+     "tier": 1,
+     "name": "routine",
+     "matches": [
+      "which approved task next",
+      "relaunch a dead worker",
+      "retry a flaky gate once",
+      "read-only tool approval"
+     ],
+     "ruledBy": "chief",
+     "tell": []
+    },
+    {
+     "tier": 2,
+     "name": "design within the plan",
+     "matches": [
+      "pick among planner options inside scope",
+      "split or merge tasks",
+      "which variant for a task"
+     ],
+     "ruledBy": "chief",
+     "tell": [
+      "owner"
+     ]
+    },
+    {
+     "tier": 3,
+     "name": "high risk",
+     "matches": [
+      "deploy",
+      "delete",
+      "force-push",
+      "migrate",
+      "money",
+      "external service",
+      "credential",
+      "org chart"
+     ],
+     "ruledBy": "owner",
+     "tell": []
+    }
+   ],
+   "nodes": [
+    {
+     "id": "chief",
+     "title": "Chief",
+     "policy": "chief",
+     "variants": [
+      {
+       "key": "claude"
+      }
+     ],
+     "reportsTo": "owner",
+     "maxLive": 1,
+     "stopLaunchingAt": 1,
+     "mayLaunch": [
+      "overseer",
+      "planner"
+     ],
+     "rules": [
+      "tier1",
+      "tier2"
+     ],
+     "mayRedirectUp": true,
+     "budget": {
+      "tokensPerDay": 20000000,
+      "per": "node",
+      "warnAt": 0.8
+     }
+    },
+    {
+     "id": "planner",
+     "title": "Planner",
+     "policy": "planner",
+     "variants": [
+      {
+       "key": "claude"
+      },
+      {
+       "key": "codex"
+      }
+     ],
+     "reportsTo": "chief",
+     "maxLive": 2,
+     "budget": {
+      "tokensPerDay": 2000000,
+      "per": "node"
+     }
+    },
+    {
+     "id": "overseer",
+     "title": "Overseer",
+     "policy": "overseer",
+     "variants": [
+      {
+       "key": "claude"
+      },
+      {
+       "key": "codex",
+       "maxShare": 0.5
+      }
+     ],
+     "reportsTo": "chief",
+     "maxLive": 6,
+     "stopLaunchingAt": 5,
+     "maxChildren": 4,
+     "mayLaunch": [
+      "implementer",
+      "senior-implementer",
+      "verifier",
+      "investigator"
+     ],
+     "budget": {
+      "tokensPerDay": 3000000,
+      "per": "session",
+      "warnAt": 0.8,
+      "refuseAt": 1
+     }
+    },
+    {
+     "id": "implementer",
+     "title": "Implementer",
+     "policy": "implementer",
+     "variants": [
+      {
+       "key": "claude"
+      },
+      {
+       "key": "claude-api"
+      },
+      {
+       "key": "codex"
+      }
+     ],
+     "reportsTo": "overseer",
+     "maxLive": 12,
+     "maxPerParent": 3
+    },
+    {
+     "id": "senior-implementer",
+     "title": "Senior Impl.",
+     "policy": "senior-implementer",
+     "variants": [
+      {
+       "key": "claude"
+      }
+     ],
+     "reportsTo": "overseer",
+     "maxLive": 2,
+     "launchNeedsOkFrom": "chief"
+    },
+    {
+     "id": "verifier",
+     "title": "Verifier",
+     "policy": "verifier",
+     "variants": [
+      {
+       "key": "claude"
+      }
+     ],
+     "reportsTo": "overseer",
+     "maxLive": 6,
+     "maxPerParent": 1
+    },
+    {
+     "id": "investigator",
+     "title": "Investigator",
+     "policy": "investigator",
+     "variants": [
+      {
+       "key": "claude"
+      },
+      {
+       "key": "codex"
+      }
+     ],
+     "reportsTo": "overseer",
+     "maxLive": 4
+    }
+   ],
+   "flows": [
+    {
+     "at": "overseer",
+     "steps": [
+      "implement",
+      "verify",
+      "lane_merge",
+      "merge"
+     ],
+     "daemonAdvances": true
+    }
+   ]
+  },
+  "marketing-v1": {
+   "kaarneOrgChart": 1,
+   "name": "marketing-v1",
+   "kind": "marketing",
+   "workspace": "org-demo",
+   "enforcement": "advise",
+   "workspaceDefault": false,
+   "user": {
+    "id": "owner",
+    "principal": "devuser",
+    "rules": [
+     "tier2",
+     "tier3"
+    ],
+    "reach": "inbox"
+   },
+   "questionClasses": [
+    {
+     "tier": 1,
+     "name": "routine",
+     "matches": [
+      "which page next"
+     ],
+     "ruledBy": "marketing-lead",
+     "tell": []
+    },
+    {
+     "tier": 2,
+     "name": "public copy",
+     "matches": [
+      "public copy",
+      "positioning",
+      "pricing wording"
+     ],
+     "ruledBy": "owner",
+     "tell": []
+    },
+    {
+     "tier": 3,
+     "name": "high risk",
+     "matches": [
+      "publish",
+      "public naming",
+      "money",
+      "external service",
+      "credential"
+     ],
+     "ruledBy": "owner",
+     "tell": []
+    }
+   ],
+   "nodes": [
+    {
+     "id": "marketing-lead",
+     "title": "Marketing lead",
+     "policy": "overseer",
+     "variants": [
+      {
+       "key": "claude"
+      }
+     ],
+     "reportsTo": "owner",
+     "maxLive": 1,
+     "stopLaunchingAt": 1,
+     "mayLaunch": [
+      "writer",
+      "reviewer",
+      "researcher"
+     ],
+     "rules": [
+      "tier1"
+     ],
+     "budget": {
+      "tokensPerDay": 4000000,
+      "per": "node"
+     }
+    },
+    {
+     "id": "writer",
+     "title": "Writer",
+     "policy": "implementer",
+     "variants": [
+      {
+       "key": "claude-api"
+      }
+     ],
+     "reportsTo": "marketing-lead",
+     "maxLive": 3
+    },
+    {
+     "id": "reviewer",
+     "title": "Reviewer",
+     "policy": "verifier",
+     "variants": [
+      {
+       "key": "claude"
+      }
+     ],
+     "reportsTo": "marketing-lead",
+     "maxLive": 2
+    },
+    {
+     "id": "researcher",
+     "title": "Researcher",
+     "policy": "investigator",
+     "variants": [
+      {
+       "key": "claude"
+      },
+      {
+       "key": "codex"
+      }
+     ],
+     "reportsTo": "marketing-lead",
+     "maxLive": 2
+    }
+   ],
+   "flows": [
+    {
+     "at": "marketing-lead",
+     "steps": [
+      "draft",
+      "review",
+      "owner approves",
+      "done"
+     ],
+     "daemonAdvances": false
+    }
+   ]
+  }
+ },
+ "live": {
+  "engineering-v1": {
+   "day": "2026-11-06",
+   "nodes": [
+    {
+     "node": "chief",
+     "live": 1,
+     "sleeping": 0,
+     "launching": 0,
+     "unbound": 0,
+     "sessions": [
+      {
+       "sessionId": "od-chief",
+       "bound": true
+      }
+     ],
+     "usedToday": {
+      "input": 200000,
+      "cacheCreation": 900000,
+      "cacheRead": 9600000,
+      "output": 500000
+     },
+     "budget": {
+      "per": "node",
+      "overWarnAt": [],
+      "overRefuseAt": []
+     }
+    },
+    {
+     "node": "planner",
+     "live": 0,
+     "sleeping": 0,
+     "launching": 0,
+     "unbound": 0,
+     "sessions": [],
+     "usedToday": {
+      "input": 20000,
+      "cacheCreation": 80000,
+      "cacheRead": 250000,
+      "output": 50000
+     },
+     "budget": {
+      "per": "node",
+      "overWarnAt": [],
+      "overRefuseAt": []
+     }
+    },
+    {
+     "node": "overseer",
+     "live": 4,
+     "sleeping": 0,
+     "launching": 0,
+     "unbound": 0,
+     "sessions": [
+      {
+       "sessionId": "od-ovr-gbo",
+       "bound": true
+      },
+      {
+       "sessionId": "od-ovr-ppr",
+       "bound": true
+      },
+      {
+       "sessionId": "od-ovr-sleep",
+       "bound": true
+      },
+      {
+       "sessionId": "od-ovr-offboard",
+       "bound": true
+      }
+     ],
+     "usedToday": {
+      "input": 300000,
+      "cacheCreation": 800000,
+      "cacheRead": 2900000,
+      "output": 400000
+     },
+     "budget": {
+      "per": "session",
+      "overWarnAt": [],
+      "overRefuseAt": [],
+      "sessions": [
+       {
+        "sessionId": "ovs-storage-14",
+        "usedToday": {
+         "input": 100000,
+         "cacheCreation": 300000,
+         "cacheRead": 1100000,
+         "output": 150000
+        }
+       },
+       {
+        "sessionId": "ovs-plat-2",
+        "usedToday": {
+         "input": 80000,
+         "cacheCreation": 200000,
+         "cacheRead": 800000,
+         "output": 100000
+        }
+       },
+       {
+        "sessionId": "ovs-models-polish",
+        "usedToday": {
+         "input": 70000,
+         "cacheCreation": 200000,
+         "cacheRead": 600000,
+         "output": 100000
+        }
+       },
+       {
+        "sessionId": "ovs-web-polish",
+        "usedToday": {
+         "input": 50000,
+         "cacheCreation": 100000,
+         "cacheRead": 400000,
+         "output": 50000
+        }
+       }
+      ]
+     }
+    },
+    {
+     "node": "implementer",
+     "live": 7,
+     "sleeping": 0,
+     "launching": 0,
+     "unbound": 1,
+     "sessions": [
+      {
+       "sessionId": "od-imp-t3",
+       "bound": true
+      },
+      {
+       "sessionId": "od-imp-t1",
+       "bound": true
+      },
+      {
+       "sessionId": "od-imp-w3",
+       "bound": true
+      },
+      {
+       "sessionId": "od-imp-offboard-1",
+       "bound": true
+      },
+      {
+       "sessionId": "od-imp-offboard-2",
+       "bound": true
+      },
+      {
+       "sessionId": "od-imp-offboard-3",
+       "bound": true
+      },
+      {
+       "sessionId": "od-pre-1",
+       "bound": false
+      }
+     ],
+     "usedToday": {
+      "input": 500000,
+      "cacheCreation": 700000,
+      "cacheRead": 2100000,
+      "output": 300000
+     },
+     "budget": null
+    },
+    {
+     "node": "senior-implementer",
+     "live": 3,
+     "sleeping": 0,
+     "launching": 0,
+     "unbound": 0,
+     "sessions": [
+      {
+       "sessionId": "od-sen-1",
+       "bound": true
+      },
+      {
+       "sessionId": "od-sen-2",
+       "bound": true
+      },
+      {
+       "sessionId": "od-sen-3",
+       "bound": true
+      }
+     ],
+     "usedToday": {
+      "input": 100000,
+      "cacheCreation": 200000,
+      "cacheRead": 500000,
+      "output": 100000
+     },
+     "budget": null
+    },
+    {
+     "node": "verifier",
+     "live": 2,
+     "sleeping": 0,
+     "launching": 0,
+     "unbound": 0,
+     "sessions": [
+      {
+       "sessionId": "od-ver-1",
+       "bound": true
+      },
+      {
+       "sessionId": "od-ver-2",
+       "bound": true
+      }
+     ],
+     "usedToday": {
+      "input": 100000,
+      "cacheCreation": 200000,
+      "cacheRead": 400000,
+      "output": 100000
+     },
+     "budget": null
+    },
+    {
+     "node": "investigator",
+     "live": 1,
+     "sleeping": 0,
+     "launching": 0,
+     "unbound": 1,
+     "sessions": [
+      {
+       "sessionId": "od-pre-2",
+       "bound": false
+      }
+     ],
+     "usedToday": {
+      "input": 50000,
+      "cacheCreation": 100000,
+      "cacheRead": 200000,
+      "output": 50000
+     },
+     "budget": null
+    }
+   ]
+  },
+  "marketing-v1": {
+   "day": "2026-11-06",
+   "nodes": [
+    {
+     "node": "marketing-lead",
+     "live": 0,
+     "sleeping": 0,
+     "launching": 0,
+     "unbound": 0,
+     "sessions": [],
+     "usedToday": {
+      "input": 100000,
+      "cacheCreation": 200000,
+      "cacheRead": 700000,
+      "output": 100000
+     },
+     "budget": {
+      "per": "node",
+      "overWarnAt": [],
+      "overRefuseAt": []
+     }
+    },
+    {
+     "node": "writer",
+     "live": 0,
+     "sleeping": 0,
+     "launching": 0,
+     "unbound": 0,
+     "sessions": [],
+     "usedToday": {
+      "input": 100000,
+      "cacheCreation": 100000,
+      "cacheRead": 300000,
+      "output": 100000
+     },
+     "budget": null
+    },
+    {
+     "node": "reviewer",
+     "live": 0,
+     "sleeping": 0,
+     "launching": 0,
+     "unbound": 0,
+     "sessions": [],
+     "usedToday": {
+      "input": 50000,
+      "cacheCreation": 50000,
+      "cacheRead": 100000,
+      "output": 30000
+     },
+     "budget": null
+    },
+    {
+     "node": "researcher",
+     "live": 0,
+     "sleeping": 0,
+     "launching": 0,
+     "unbound": 0,
+     "sessions": [],
+     "usedToday": {
+      "input": 0,
+      "cacheCreation": 0,
+      "cacheRead": 0,
+      "output": 0
+     },
+     "budget": null
+    }
+   ]
+  }
+ },
+ "revisions": {
+  "engineering-v1": [
+   {
+    "name": "engineering-v1",
+    "revision": 1,
+    "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "authorId": "devuser",
+    "createdAt": "2026-11-01T09:00:00Z",
+    "note": "first draft from the Chief standing rules"
+   },
+   {
+    "name": "engineering-v1",
+    "revision": 2,
+    "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "authorId": "devuser",
+    "createdAt": "2026-11-02T09:00:00Z",
+    "note": "raise implementer pool"
+   },
+   {
+    "name": "engineering-v1",
+    "revision": 3,
+    "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "authorId": "devuser",
+    "createdAt": "2026-11-03T09:00:00Z",
+    "note": "one more overseer lane"
+   },
+   {
+    "name": "engineering-v1",
+    "revision": 4,
+    "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "authorId": "devuser",
+    "createdAt": "2026-11-04T09:00:00Z",
+    "note": "overseers 6, stop at 5 (1 slot kept for a successor)"
+   }
+  ],
+  "marketing-v1": [
+   {
+    "name": "marketing-v1",
+    "revision": 1,
+    "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "authorId": "devuser",
+    "createdAt": "2026-11-05T10:00:00Z",
+    "note": null
+   }
+  ]
+ },
+ "history": {
+  "engineering-v1": {
+   "1": [
+    {
+     "id": "overseer",
+     "set": {
+      "maxLive": 4,
+      "stopLaunchingAt": 3
+     }
+    },
+    {
+     "id": "implementer",
+     "set": {
+      "maxLive": 8
+     }
+    },
+    {
+     "id": "verifier",
+     "set": {
+      "maxLive": 4
+     }
+    }
+   ],
+   "2": [
+    {
+     "id": "overseer",
+     "set": {
+      "maxLive": 5,
+      "stopLaunchingAt": 4
+     }
+    },
+    {
+     "id": "implementer",
+     "set": {
+      "maxLive": 10
+     }
+    }
+   ],
+   "3": [
+    {
+     "id": "overseer",
+     "set": {
+      "maxLive": 5,
+      "stopLaunchingAt": 4
+     }
+    }
+   ]
+  }
+ }
+}

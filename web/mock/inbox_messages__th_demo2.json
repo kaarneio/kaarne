@@ -1,0 +1,26 @@
+[
+  {
+    "id": "m_demo2_md",
+    "text": "**Bug filed:** `0d0a8b5a` **MENTION-PICKER-SCROLL** (high, web-only) — the @-mention dropdown does not scroll the highlighted row into view when you arrow past the visible list.",
+    "direction": "agent_to_user",
+    "priority": 0,
+    "createdAt": "2026-09-26T14:05:00Z",
+    "readAt": "2026-09-26T14:15:00Z"
+  },
+  {
+    "id": "m_demo2a",
+    "text": "Heads up — the Work surface UI follow-up will need a role-default review before it ships; flagging so it doesn't surprise anyone at merge time.",
+    "direction": "agent_to_user",
+    "priority": 0,
+    "createdAt": "2026-09-26T14:10:00Z",
+    "readAt": "2026-09-26T14:15:00Z"
+  },
+  {
+    "id": "m_demo2b",
+    "text": "Sounds good, thanks for flagging it.",
+    "direction": "user_to_agent",
+    "priority": 0,
+    "createdAt": "2026-09-26T14:22:00Z",
+    "readAt": null
+  }
+]

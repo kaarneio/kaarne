@@ -1,0 +1,239 @@
+{
+  "lanes": [
+    {
+      "lane": "kaarne/lane-board-panels",
+      "ref": "refs/heads/kaarne/lane-board-panels",
+      "tip": "9f31c2a0d4e5f60718293a4b5c6d7e8f90a1b2c3",
+      "primaryTip": "c0ffee1d2e3f40516273849a0b1c2d3e4f506172",
+      "mergeBase": "c0ffee1d2e3f40516273849a0b1c2d3e4f506172",
+      "ahead": 3,
+      "behind": 0,
+      "landed": false,
+      "commits": [
+        {
+          "sha": "9f31c2a0d4e5f60718293a4b5c6d7e8f90a1b2c3",
+          "subject": "T2 BOARD-FIXTURES: the board-demo workspace",
+          "laneAttestations": []
+        },
+        {
+          "sha": "1111111111111111111111111111111111111111",
+          "subject": "T1 PANEL-KIT: the panel host",
+          "laneAttestations": []
+        }
+      ],
+      "commitsTruncated": false,
+      "ledger": [
+        {
+          "at": "2026-10-04T10:20:00Z",
+          "atUnix": 1791109200,
+          "sha": "c0ffee1d2e3f40516273849a0b1c2d3e4f506172",
+          "verb": "lane_create",
+          "fields": {
+            "owner": "bd-ovr-p",
+            "origin": "plan:p-82",
+            "base": "c0ffee1d2e3f40516273849a0b1c2d3e4f506172"
+          },
+          "line": "lane_create owner=bd-ovr-p origin=plan:p-82 base=c0ffee1d2e3f40516273849a0b1c2d3e4f506172"
+        },
+        {
+          "at": "2026-10-04T11:20:00Z",
+          "atUnix": 1791112800,
+          "sha": "1111111111111111111111111111111111111111",
+          "verb": "lane_merge",
+          "fields": {
+            "sha": "1111111111111111111111111111111111111111",
+            "session": "bd-p-vf",
+            "attestation": "ga_a1",
+            "scope": "lane",
+            "task": "t-82-1"
+          },
+          "line": "lane_merge sha=1111111111111111111111111111111111111111 session=bd-p-vf attestation=ga_a1 scope=lane task=t-82-1"
+        },
+        {
+          "at": "2026-10-04T13:20:00Z",
+          "atUnix": 1791120000,
+          "sha": "9f31c2a0d4e5f60718293a4b5c6d7e8f90a1b2c3",
+          "verb": "lane_merge",
+          "fields": {
+            "sha": "9f31c2a0d4e5f60718293a4b5c6d7e8f90a1b2c3",
+            "session": "bd-p-vf",
+            "attestation": "ga_a2",
+            "scope": "lane",
+            "task": "t-82-2"
+          },
+          "line": "lane_merge sha=9f31c2a0d4e5f60718293a4b5c6d7e8f90a1b2c3 session=bd-p-vf attestation=ga_a2 scope=lane task=t-82-2"
+        }
+      ],
+      "fullAttestations": [],
+      "sweepJob": {
+        "jobId": "bj_71c0",
+        "sessionId": "bd-p-vf",
+        "action": "test",
+        "status": "running",
+        "headSha": "9f31c2a0d4e5f60718293a4b5c6d7e8f90a1b2c3"
+      },
+      "frozen": true,
+      "due": {
+        "tasks": false,
+        "age": false,
+        "any": false,
+        "merges": 2,
+        "ageHours": 5.0,
+        "createdAt": "2026-10-04T10:20:00Z",
+        "taskCap": 5,
+        "ageCapHours": 24
+      }
+    },
+    {
+      "lane": "kaarne/lane-local-models",
+      "ref": "refs/heads/kaarne/lane-local-models",
+      "tip": "e496f10a1b2c3d4e5f60718293a4b5c6d7e8f901",
+      "primaryTip": "c0ffee1d2e3f40516273849a0b1c2d3e4f506172",
+      "mergeBase": "c0ffee1d2e3f40516273849a0b1c2d3e4f506172",
+      "ahead": 4,
+      "behind": 0,
+      "landed": false,
+      "commits": [
+        {
+          "sha": "e496f10a1b2c3d4e5f60718293a4b5c6d7e8f901",
+          "subject": "L7c EMBEDDINGS LIVE ACCEPTANCE",
+          "laneAttestations": []
+        },
+        {
+          "sha": "2222222222222222222222222222222222222222",
+          "subject": "L6 CONTEXT-PREFLIGHT",
+          "laneAttestations": []
+        }
+      ],
+      "commitsTruncated": false,
+      "ledger": [
+        {
+          "at": "2026-10-04T06:20:00Z",
+          "atUnix": 1791094800,
+          "sha": "c0ffee1d2e3f40516273849a0b1c2d3e4f506172",
+          "verb": "lane_create",
+          "fields": {
+            "owner": "bd-ovr-n",
+            "origin": "plan:p-76",
+            "base": "c0ffee1d2e3f40516273849a0b1c2d3e4f506172"
+          },
+          "line": "lane_create owner=bd-ovr-n origin=plan:p-76 base=c0ffee1d2e3f40516273849a0b1c2d3e4f506172"
+        },
+        {
+          "at": "2026-10-04T08:20:00Z",
+          "atUnix": 1791102000,
+          "sha": "2222222222222222222222222222222222222222",
+          "verb": "lane_merge",
+          "fields": {
+            "sha": "2222222222222222222222222222222222222222",
+            "session": "bd-n-vf",
+            "attestation": "ga_b1",
+            "scope": "lane",
+            "task": "t-76-l6"
+          },
+          "line": "lane_merge sha=2222222222222222222222222222222222222222 session=bd-n-vf attestation=ga_b1 scope=lane task=t-76-l6"
+        },
+        {
+          "at": "2026-10-04T13:20:00Z",
+          "atUnix": 1791120000,
+          "sha": "e496f10a1b2c3d4e5f60718293a4b5c6d7e8f901",
+          "verb": "lane_merge",
+          "fields": {
+            "sha": "e496f10a1b2c3d4e5f60718293a4b5c6d7e8f901",
+            "session": "bd-n-vf",
+            "attestation": "ga_b2",
+            "scope": "lane",
+            "task": "t-76-l7c"
+          },
+          "line": "lane_merge sha=e496f10a1b2c3d4e5f60718293a4b5c6d7e8f901 session=bd-n-vf attestation=ga_b2 scope=lane task=t-76-l7c"
+        }
+      ],
+      "fullAttestations": [
+        {
+          "attestationId": "ga_b9",
+          "sessionId": "bd-n-inv",
+          "commit": "e496f10a1b2c3d4e5f60718293a4b5c6d7e8f901",
+          "scope": "full",
+          "source": "build_job",
+          "baseSha": "c0ffee1d2e3f40516273849a0b1c2d3e4f506172",
+          "casesTotal": 2812,
+          "buildJobId": "bj_29e6",
+          "createdAt": "2026-10-04T14:20:00Z"
+        }
+      ],
+      "sweepJob": null,
+      "frozen": false,
+      "due": {
+        "tasks": false,
+        "age": false,
+        "any": false,
+        "merges": 2,
+        "ageHours": 9.0,
+        "createdAt": "2026-10-04T06:20:00Z",
+        "taskCap": 5,
+        "ageCapHours": 24
+      }
+    },
+    {
+      "lane": "kaarne/lane-mobile-channel",
+      "ref": "refs/heads/kaarne/lane-mobile-channel",
+      "tip": "4be07d1f0e1d2c3b4a5968778695a4b3c2d1e0f1",
+      "primaryTip": "c0ffee1d2e3f40516273849a0b1c2d3e4f506172",
+      "mergeBase": "a11ce5b0b1c2d3e4f5061728394a5b6c7d8e9f01",
+      "ahead": 2,
+      "behind": 2,
+      "landed": false,
+      "commits": [
+        {
+          "sha": "4be07d1f0e1d2c3b4a5968778695a4b3c2d1e0f1",
+          "subject": "M1 DEVICE-TOKEN-STORE",
+          "laneAttestations": []
+        }
+      ],
+      "commitsTruncated": false,
+      "ledger": [
+        {
+          "at": "2026-10-03T09:20:00Z",
+          "atUnix": 1791019200,
+          "sha": "a11ce5b0b1c2d3e4f5061728394a5b6c7d8e9f01",
+          "verb": "lane_create",
+          "fields": {
+            "owner": "bd-ovr-m",
+            "origin": "plan:p-81",
+            "base": "a11ce5b0b1c2d3e4f5061728394a5b6c7d8e9f01"
+          },
+          "line": "lane_create owner=bd-ovr-m origin=plan:p-81 base=a11ce5b0b1c2d3e4f5061728394a5b6c7d8e9f01"
+        },
+        {
+          "at": "2026-10-03T13:50:00Z",
+          "atUnix": 1791035400,
+          "sha": "4be07d1f0e1d2c3b4a5968778695a4b3c2d1e0f1",
+          "verb": "lane_merge",
+          "fields": {
+            "sha": "4be07d1f0e1d2c3b4a5968778695a4b3c2d1e0f1",
+            "session": "bd-m-si",
+            "attestation": "ga_c1",
+            "scope": "lane",
+            "task": "t-81-m1"
+          },
+          "line": "lane_merge sha=4be07d1f0e1d2c3b4a5968778695a4b3c2d1e0f1 session=bd-m-si attestation=ga_c1 scope=lane task=t-81-m1"
+        }
+      ],
+      "fullAttestations": [],
+      "sweepJob": null,
+      "frozen": false,
+      "due": {
+        "tasks": false,
+        "age": true,
+        "any": true,
+        "merges": 1,
+        "ageHours": 30.0,
+        "createdAt": "2026-10-03T09:20:00Z",
+        "taskCap": 5,
+        "ageCapHours": 24
+      }
+    }
+  ],
+  "total": 3,
+  "primaryTip": "c0ffee1d2e3f40516273849a0b1c2d3e4f506172"
+}

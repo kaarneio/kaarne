@@ -1,0 +1,109 @@
+{
+  "sessionId": "codex-approvals",
+  "live": true,
+  "generation": "gen-0a1b2c3d",
+  "requests": [
+    {
+      "requestId": "codex-approval-7",
+      "method": "item/commandExecution/requestApproval",
+      "kind": "command",
+      "threadId": "thr_1",
+      "turnId": "turn_4",
+      "itemId": "item_9",
+      "approvalId": null,
+      "reason": "Needs to run the test suite outside the sandbox",
+      "startedAtMs": 1790000000000,
+      "decisions": [
+        "accept",
+        "acceptForSession",
+        "decline",
+        "cancel"
+      ],
+      "command": "cmake --build build --target kaarne_tests -- -j8",
+      "cwd": "D:/work/crawler",
+      "commandKind": "unknown"
+    },
+    {
+      "requestId": "codex-approval-8",
+      "method": "item/fileChange/requestApproval",
+      "kind": "fileChange",
+      "threadId": "thr_1",
+      "turnId": "turn_4",
+      "itemId": "item_10",
+      "approvalId": null,
+      "reason": "Write outside the workspace root",
+      "startedAtMs": 1790000001000,
+      "decisions": [
+        "accept",
+        "acceptForSession",
+        "decline",
+        "cancel"
+      ],
+      "paths": [
+        "D:/work/crawler/src/crawl.cpp",
+        "D:/work/crawler/src/<script>alert(1)</script>.cpp"
+      ],
+      "grantRoot": "D:/work/crawler/src"
+    },
+    {
+      "requestId": "codex-approval-9",
+      "method": "item/permissions/requestApproval",
+      "kind": "permissions",
+      "threadId": "thr_1",
+      "turnId": "turn_4",
+      "itemId": "item_11",
+      "approvalId": null,
+      "reason": "Fetch a dependency",
+      "startedAtMs": 1790000002000,
+      "decisions": [
+        "accept",
+        "decline",
+        "cancel"
+      ],
+      "cwd": "D:/work/crawler",
+      "grants": [
+        {
+          "key": "network",
+          "kind": "network",
+          "value": "enabled"
+        },
+        {
+          "key": "write:0",
+          "kind": "write",
+          "value": "D:/work/.cache"
+        }
+      ],
+      "scopes": [
+        "turn",
+        "session"
+      ]
+    },
+    {
+      "requestId": "codex-approval-10-stale",
+      "method": "mcpServer/elicitation/request",
+      "kind": "elicitation",
+      "threadId": "thr_1",
+      "turnId": "turn_4",
+      "itemId": "item_12",
+      "approvalId": null,
+      "reason": null,
+      "startedAtMs": 1790000003000,
+      "decisions": [
+        "accept",
+        "decline",
+        "cancel"
+      ],
+      "mcpServer": "deploy-bot",
+      "mode": "form",
+      "message": "Confirm the target environment",
+      "fields": [
+        "confirm",
+        "environment"
+      ],
+      "url": null,
+      "elicitationId": "el_1",
+      "approvalKind": null,
+      "toolTitle": "Deploy"
+    }
+  ]
+}

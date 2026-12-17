@@ -1,0 +1,38 @@
+{
+  "kaarneOrgChart": 1,
+  "name": "marketing-v1",
+  "kind": "marketing",
+  "enforcement": "enforce",
+  "workspaceDefault": false,
+  "user": { "id": "owner", "principal": "owner", "rules": ["tier2", "tier3"], "reach": "inbox" },
+  "questionClasses": [
+    { "tier": 1, "name": "routine",
+      "matches": ["next task", "relaunch", "reword", "source check"],
+      "ruledBy": "marketing-lead", "tell": [] },
+    { "tier": 2, "name": "public copy",
+      "matches": ["public copy", "tagline", "tone of voice", "page approval"],
+      "ruledBy": "owner", "tell": [] },
+    { "tier": 3, "name": "high risk",
+      "matches": ["deploy", "delete", "publish", "public naming", "money", "external service", "credential", "org chart"],
+      "ruledBy": "owner", "tell": [] }
+  ],
+  "nodes": [
+    { "id": "marketing-lead", "title": "Marketing lead", "policy": "overseer", "variants": ["claude"], "reportsTo": "owner",
+      "residency": "heartbeat",
+      "run": { "maxTurns": 40, "maxMinutes": 60, "maxTokensW": 0 },
+      "maxLive": 1, "stopLaunchingAt": 1, "maxChildren": 4,
+      "mayLaunch": ["writer", "reviewer", "researcher"],
+      "rules": ["tier1"], "mayRedirectUp": true },
+    { "id": "writer", "title": "Writer", "policy": "implementer", "variants": ["claude-api"], "reportsTo": "marketing-lead",
+      "maxLive": 3 },
+    { "id": "reviewer", "title": "Reviewer", "policy": "verifier", "variants": ["claude"], "reportsTo": "marketing-lead",
+      "maxLive": 2 },
+    { "id": "researcher", "title": "Researcher", "policy": "investigator", "variants": ["claude", "codex"], "reportsTo": "marketing-lead",
+      "maxLive": 2 }
+  ],
+  "flows": [
+    { "at": "marketing-lead", "kind": "marketing",
+      "steps": ["draft", "review", "approve"],
+      "daemonAdvances": false }
+  ]
+}

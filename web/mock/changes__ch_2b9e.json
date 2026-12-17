@@ -1,0 +1,119 @@
+{
+  "changeId": "ch_2b9e",
+  "status": "landed",
+  "headSha": "7e2d44a10123456789abcdef0123456789abcdef",
+  "baseSha": "a14153a40123456789abcdef0123456789abcdef",
+  "mergedTip": "7e2d44a10123456789abcdef0123456789abcdef",
+  "branch": "kaarne/session-d07b1db3",
+  "sessionId": "1e9c44b0",
+  "createdAt": "2026-10-06T11:30:00Z",
+  "landedAt": "2026-10-06T14:21:00Z",
+  "workspace": "board-demo",
+  "task": {
+    "taskId": "t-80-t2",
+    "title": "T2 WEB-ATTESTATION — gate_attestation.scope full|web, base_sha (v97)",
+    "status": "done",
+    "priority": 2,
+    "closedAt": "2026-10-06T14:30:00Z",
+    "notesTotal": 2,
+    "notes": [
+      {
+        "note": "classify_web_only reads the webTest block from the TIP’s tree, not from sha — confirmed by the “widen paths” test. Fail-before red on base ×3, green on head ×3.",
+        "editedBy": "verifier-1e9c",
+        "editedAt": "2026-10-06T13:48:00Z"
+      },
+      {
+        "note": "v97 ALTERs pragma_table_info-guarded; every pre-v97 row reads scope='full'. Rebased onto a14153a4 before the gate.",
+        "editedBy": "implementer-d07b",
+        "editedAt": "2026-10-06T11:30:00Z"
+      }
+    ]
+  },
+  "plan": {
+    "planId": "p-80",
+    "title": "80 — The Web Lane"
+  },
+  "goal": {
+    "goalId": "g-v3",
+    "title": "V3 — Going All In",
+    "tag": "v3.0.0"
+  },
+  "stage": {
+    "stageId": "s-v3-4",
+    "title": "Worktree Isolation"
+  },
+  "attestation": {
+    "attestationId": "ga_2b9e",
+    "scope": "full",
+    "casesTotal": 2711,
+    "buildJobId": "bj_3c7f",
+    "createdAt": "2026-10-06T14:01:00Z"
+  },
+  "buildJob": {
+    "jobId": "bj_3c7f",
+    "sessionId": "1e9c44b0",
+    "originKind": "task",
+    "originId": "t-80-t2",
+    "repoId": 9,
+    "workingDir": "C:/Projects/ws/worktrees/kaarne/session-1e9c44b0",
+    "runner": "local",
+    "action": "test",
+    "system": "cmake",
+    "targets": [],
+    "headSha": "7e2d44a10123456789abcdef0123456789abcdef",
+    "status": "succeeded",
+    "osPid": null,
+    "logPath": "C:/Projects/ws/build/jobs/kaarne/session-1e9c44b0/bj_3c7f.log",
+    "queuedAt": "2026-10-06T13:40:00Z",
+    "startedAt": "2026-10-06T13:41:00Z",
+    "finishedAt": "2026-10-06T14:00:00Z",
+    "exitCode": 0,
+    "summary": {
+      "tail": [
+        "[doctest] test cases: 2711 | 2711 passed | 0 failed"
+      ]
+    },
+    "verdict": "green",
+    "queuePosition": 0,
+    "queueReason": null
+  },
+  "sessionReport": {
+    "reportId": "rp_2b9e",
+    "outcome": "done",
+    "summary": "Gate green on 7e2d44a1; ff-only merge admitted on ga_2b9e.",
+    "filesChanged": [
+      "src/kaarne/Storage/Schema.cpp",
+      "src/kaarne/Storage/GateAttestationStore.cpp",
+      "src/kaarne/Mcp/MergeAdmission.cpp",
+      "src/kaarne/Mcp/MergeAdmission.hpp",
+      "src/kaarne/Mcp/Tools/ToolsBuild.cpp",
+      "src/kaarne/Mcp/Tools/ToolsGit.cpp",
+      "tests/gate_attestation_test.cpp",
+      "tests/merge_admission_test.cpp"
+    ],
+    "testsRun": "2711 cases, 0 failed (exclusive phase 382 s); merge_admission_test.cpp alone ×3 on base (red) and on head (green)",
+    "mergedTip": "7e2d44a10123456789abcdef0123456789abcdef",
+    "gateLog": "C:/Projects/ws/build/evidence/3e4ac834/verifier-gate-7e2d44a1.log",
+    "createdAt": "2026-10-06T14:20:00Z"
+  },
+  "reviews": [
+    {
+      "reviewId": "rv-2b9e-v",
+      "subjectKind": "task",
+      "subjectId": "t-80-t2",
+      "reviewer": "verifier-1e9c",
+      "verdict": "approve",
+      "note": "gate green — written from attestation ga_2b9e",
+      "createdAt": "2026-10-06T14:01:00Z"
+    },
+    {
+      "reviewId": "rv-2b9e-o",
+      "subjectKind": "task",
+      "subjectId": "t-80-t2",
+      "reviewer": "overseer-3f8a",
+      "verdict": "approve",
+      "note": "name-only diff lists only the briefed paths; attestation scope full; fail 0",
+      "createdAt": "2026-10-06T14:02:00Z"
+    }
+  ]
+}

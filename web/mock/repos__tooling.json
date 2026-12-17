@@ -1,0 +1,44 @@
+[
+  {
+    "id": 3,
+    "repoKey": "nas-scripts",
+    "label": "NAS deployment scripts",
+    "files": 0,
+    "symbols": 0,
+    "distinctBlobs": 0,
+    "embedded": null,
+    "lastIngest": null,
+    "currentTask": null,
+    "contentProfile": {
+      "profile": "code",
+      "reasons": [
+        "Nothing is indexed yet and no vault or build marker was found, so it is treated as code."
+      ],
+      "setByHand": false,
+      "guessedProfile": "code"
+    }
+  },
+  {
+    "id": 4,
+    "repoKey": "vault",
+    "label": "Team vault",
+    "files": 58,
+    "symbols": 0,
+    "distinctBlobs": 58,
+    "embedded": null,
+    "lastIngest": {
+      "at": "2026-08-03T22:40:00Z",
+      "by": "devuser"
+    },
+    "currentTask": null,
+    "contentProfile": {
+      "profile": "documents",
+      "reasons": [
+        "The root has an .obsidian directory, which is how an Obsidian vault looks.",
+        "It is not its own git repository."
+      ],
+      "setByHand": false,
+      "guessedProfile": "documents"
+    }
+  }
+]

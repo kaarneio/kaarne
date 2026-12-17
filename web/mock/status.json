@@ -1,0 +1,72 @@
+{
+  "bind": "http://nas.lan:8779",
+  "pid": 19596,
+  "uptimeSeconds": 187203,
+  "version": {
+    "version": "0.4.0-dev",
+    "commit": "a8de4ce",
+    "dirty": false,
+    "buildTime": "2026-09-30T15:58:00Z",
+    "startedAt": "2026-09-30T16:12:03Z",
+    "schema": 3,
+    "migrationsPending": false,
+    "web": null
+  },
+  "webRoot": null,
+  "dataRoot": { "path": "/data", "source": "default" },
+  "agentHostsAttachedElsewhere": [],
+  "backgroundGit": {
+    "gitSpawnsTotal": 0,
+    "gitSpawnsByLabel": {},
+    "configWatch": {
+      "runs": 0, "runsIn": "never", "cadenceSeconds": 600, "lastRunAt": null, "lastDurationMs": null, "lastResult": null,
+      "lastRepos": 0, "lastRoots": 0, "lastUnchanged": 0, "lastDeferred": 0, "lastSpawns": null, "totalSpawns": 0, "spawnBudgetPerPass": 8
+    },
+    "worktreeReap": {
+      "runs": 0, "runsIn": "never", "cadenceSeconds": null, "lastRunAt": null, "lastDurationMs": null, "lastResult": null,
+      "lastRepos": 0, "lastRoots": 0, "lastSpawns": null, "totalSpawns": 0
+    }
+  },
+  "storage": {
+    "backend": "sqlite",
+    "engineVersion": "3.46.1",
+    "latencyMs": 0.04
+  },
+  "database": {
+    "path": "/data/kaarne.db",
+    "sizeBytes": 48234496,
+    "pageCount": 11776,
+    "journalMode": "wal"
+  },
+  "embedding": {
+    "configured": true,
+    "baseUrl": "http://ollama.lan:11434",
+    "allowRemote": true,
+    "backend": null,
+    "model": null,
+    "dimensions": null,
+    "source": "environment",
+    "generation": 1,
+    "loadedAt": "2026-09-30T16:12:03Z",
+    "semanticAvailable": true,
+    "lastError": null,
+    "lastErrorAt": null
+  },
+  "rowCounts": {
+    "file": 1110,
+    "blob": 666,
+    "symbol_current": 19503,
+    "edge_current": 31245,
+    "memory": 412,
+    "workspace": 2,
+    "principal": 4,
+    "repo": 3
+  },
+  "denied": {
+    "lastMinute": 3,
+    "byReason": {
+      "bad-token": 2,
+      "role-denied": 1
+    }
+  }
+}

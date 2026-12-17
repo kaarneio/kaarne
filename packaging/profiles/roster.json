@@ -1,0 +1,69 @@
+{
+  "format": "kaarne-profile-roster",
+  "policies": [
+    {
+      "category": "Chief",
+      "displayName": "Chief",
+      "gateBearing": true,
+      "permissionCeiling": "unrestricted",
+      "policyKey": "chief"
+    },
+    {
+      "category": "Overseer",
+      "displayName": "Overseer",
+      "gateBearing": true,
+      "permissionCeiling": "unrestricted",
+      "policyKey": "overseer"
+    },
+    {
+      "category": "Planner",
+      "displayName": "Planner",
+      "gateBearing": false,
+      "permissionCeiling": "unrestricted",
+      "policyKey": "planner"
+    },
+    {
+      "category": "Implementer",
+      "displayName": "Implementer",
+      "gateBearing": false,
+      "permissionCeiling": "unrestricted",
+      "policyKey": "implementer"
+    },
+    {
+      "category": "Senior_Implementer",
+      "displayName": "Senior Implementer",
+      "gateBearing": false,
+      "permissionCeiling": "unrestricted",
+      "policyKey": "senior-implementer"
+    },
+    {
+      "category": "Investigator",
+      "displayName": "Investigator",
+      "gateBearing": false,
+      "permissionCeiling": "unrestricted",
+      "policyKey": "investigator"
+    },
+    {
+      "category": "Senior Investigator",
+      "displayName": "Senior Investigator",
+      "gateBearing": false,
+      "permissionCeiling": "unrestricted",
+      "policyKey": "senior-investigator"
+    },
+    {
+      "category": "pre-Legal",
+      "displayName": "pre-Legal",
+      "gateBearing": false,
+      "permissionCeiling": "unrestricted",
+      "policyKey": "pre-legal"
+    },
+    {
+      "category": "Verifier",
+      "displayName": "Verifier",
+      "gateBearing": true,
+      "permissionCeiling": "accept_edits",
+      "policyKey": "verifier"
+    }
+  ],
+  "version": 1
+}

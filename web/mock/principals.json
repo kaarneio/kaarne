@@ -1,0 +1,44 @@
+[
+  {
+    "slug": "devuser",
+    "label": "Devuser",
+    "isAdmin": true,
+    "createdAt": "2026-07-30T18:00:00Z",
+    "revokedAt": null,
+    "memberships": [
+      { "workspace": "game-projects", "canWrite": true },
+      { "workspace": "tooling", "canWrite": true }
+    ]
+  },
+  {
+    "slug": "alex",
+    "label": "Alex",
+    "isAdmin": false,
+    "createdAt": "2026-08-01T10:30:00Z",
+    "revokedAt": null,
+    "memberships": [
+      { "workspace": "game-projects", "canWrite": true }
+    ]
+  },
+  {
+    "slug": "sam",
+    "label": "Sam",
+    "isAdmin": false,
+    "createdAt": "2026-08-01T10:35:00Z",
+    "revokedAt": null,
+    "memberships": [
+      { "workspace": "game-projects", "canWrite": false },
+      { "workspace": "tooling", "canWrite": true }
+    ]
+  },
+  {
+    "slug": "jesse",
+    "label": "Jesse (contractor)",
+    "isAdmin": false,
+    "createdAt": "2026-07-31T09:00:00Z",
+    "revokedAt": "2026-08-02T17:00:00Z",
+    "memberships": [
+      { "workspace": "game-projects", "canWrite": true }
+    ]
+  }
+]

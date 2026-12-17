@@ -1,0 +1,27 @@
+{
+  "root": { "kind": "symbol", "id": "48210" },
+  "direction": "why",
+  "nodes": [
+    { "id": "symbol:48210", "kind": "symbol", "title": "list_backlinks", "subtitle": "src/kaarne/Storage/WorkStore.cpp:3534-3594", "status": null, "href": null, "stale": false },
+    { "id": "commit:8f4d730f", "kind": "commit", "title": "Doc 34 Part 2: backlinks (list_backlinks, /api/wiki/backlinks, Linked here card)", "subtitle": "8f4d730f · 2026-08-17", "status": null, "href": null, "stale": false },
+    { "id": "commit:56472b3b", "kind": "commit", "title": "orchestrator: launch/send/wait (plan 60 slice 2)", "subtitle": "56472b3b · 2026-08-28", "status": null, "href": null, "stale": false },
+    { "id": "plan:7a1c34e0b9d24f6c8e5a3b2d1f0c9e87", "kind": "plan", "title": "34 — Emergent Wiki", "subtitle": "done 10/10", "status": "done", "href": "#/work/plans/7a1c34e0b9d24f6c8e5a3b2d1f0c9e87", "stale": false },
+    { "id": "task:f631dbf5a2c04e1b9d7a6c5e4b3a2918", "kind": "task", "title": "Slice 2 — orchestrator launch/send/wait", "subtitle": "plan 60 · task f631dbf5", "status": "done", "href": "#/work/plans/3c60aa51d2e84b7f9a1c0e5d4b3f2a60", "stale": false },
+    { "id": "question:b2e9c1d07a4f4e3c8d6b5a4f3e2d1c0b", "kind": "question", "title": "New #/wiki namespace or upgrades?", "subtitle": "plan 34 · Q4", "status": "answered", "href": null, "stale": false },
+    { "id": "memory:94d97cb3", "kind": "ruling", "title": "Ruled: dedicated #/wiki map", "subtitle": "memory 94d97cb3", "status": null, "href": null, "stale": false },
+    { "id": "build:gate-8f4d", "kind": "gate", "title": "gate green", "subtitle": "attested at 56472b3b · illustrative", "status": "green", "href": null, "stale": false },
+    { "id": "symbol:48377", "kind": "symbol", "title": "origin_task_for_session", "subtitle": "caller · src/kaarne/Storage/WorkStore.cpp:5120", "status": null, "href": null, "stale": false }
+  ],
+  "edges": [
+    { "src": "symbol:48210", "dst": "commit:8f4d730f", "kind": "written_by", "basis": "derived", "source": "git log -L" },
+    { "src": "symbol:48210", "dst": "commit:56472b3b", "kind": "written_by", "basis": "derived", "source": "git log -L" },
+    { "src": "symbol:48377", "dst": "symbol:48210", "kind": "calls", "basis": "stored", "source": "edge_current" },
+    { "src": "commit:8f4d730f", "dst": "plan:7a1c34e0b9d24f6c8e5a3b2d1f0c9e87", "kind": "for", "basis": "derived", "source": "commit subject" },
+    { "src": "commit:56472b3b", "dst": "task:f631dbf5a2c04e1b9d7a6c5e4b3a2918", "kind": "for", "basis": "derived", "source": "commit subject" },
+    { "src": "question:b2e9c1d07a4f4e3c8d6b5a4f3e2d1c0b", "dst": "plan:7a1c34e0b9d24f6c8e5a3b2d1f0c9e87", "kind": "asked_on", "basis": "stored", "source": "question.plan_id" },
+    { "src": "question:b2e9c1d07a4f4e3c8d6b5a4f3e2d1c0b", "dst": "memory:94d97cb3", "kind": "ruled", "basis": "stored", "source": "produced link" },
+    { "src": "task:f631dbf5a2c04e1b9d7a6c5e4b3a2918", "dst": "build:gate-8f4d", "kind": "verified_by", "basis": "heuristic", "source": "same plan" }
+  ],
+  "truncated": { "question": 6 },
+  "warnings": []
+}

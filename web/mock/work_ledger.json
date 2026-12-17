@@ -1,0 +1,229 @@
+{
+  "generated_at": "2026-08-12T12:30:00Z",
+  "workspace_id": "tooling",
+  "plans": [
+    {
+      "plan_id": "p-27a",
+      "title": "Work tracking implementation (backend)",
+      "status": "active",
+      "doc_path": "kaarne/Plans/Active/27a - Work Tracking Implementation.md",
+      "superseded_by": null,
+      "tasks_total": 6,
+      "tasks_done": 0,
+      "open_tasks": [
+        {
+          "task_id": "t-201",
+          "title": "Schema v18: plan, task, work_link tables + work_fts",
+          "status": "in_progress",
+          "priority": 3
+        },
+        {
+          "task_id": "t-202",
+          "title": "WorkStore: CRUD, status transitions, blocked-requires-edge rule",
+          "status": "pending",
+          "priority": 2
+        },
+        {
+          "task_id": "t-203",
+          "title": "work tool as ToolActions (plan/add/update/list/ledger)",
+          "status": "pending",
+          "priority": 2
+        },
+        {
+          "task_id": "t-204",
+          "title": "search scope \"work\" + embedding owner_kind plan/task",
+          "status": "pending",
+          "priority": 1
+        },
+        {
+          "task_id": "t-205",
+          "title": "digest work section + recall corpus join + SessionEnd worked_in links",
+          "status": "pending",
+          "priority": 1
+        },
+        {
+          "task_id": "t-206",
+          "title": "Backfill Active+Done docs + CLAUDE.md search-routing rewire",
+          "status": "blocked",
+          "priority": 1
+        }
+      ],
+      "open_questions": []
+    },
+    {
+      "plan_id": "p-27b",
+      "title": "Work surface UI (dashboard)",
+      "status": "active",
+      "doc_path": "kaarne/Plans/Active/27b - Work Surface UI.md",
+      "superseded_by": null,
+      "tasks_total": 6,
+      "tasks_done": 1,
+      "open_tasks": [
+        {
+          "task_id": "t-212",
+          "title": "Sidebar Work group + group overview (Code/Work/Knowledge/Team)",
+          "status": "in_progress",
+          "priority": 2
+        },
+        {
+          "task_id": "t-213",
+          "title": "Plans board: status filter, progress bars, not-decomposed tag",
+          "status": "pending",
+          "priority": 2
+        },
+        {
+          "task_id": "t-214",
+          "title": "Plan detail: ordered tasks, link chips into browse/memories/sessions",
+          "status": "pending",
+          "priority": 2
+        },
+        {
+          "task_id": "t-215",
+          "title": "Tasks view: flat cross-plan list, open-first, blocked edges inline",
+          "status": "pending",
+          "priority": 1
+        },
+        {
+          "task_id": "t-216",
+          "title": "Ledger page over GET /api/work/ledger",
+          "status": "pending",
+          "priority": 1
+        }
+      ],
+      "open_questions": [
+        {
+          "question_id": "q-501",
+          "title": "Render plan reasoning docs inline, or link out to the vault?",
+          "status": "open",
+          "priority": 2
+        }
+      ]
+    },
+    {
+      "plan_id": "p-28",
+      "title": "UI catch-up: importance, sessions, freshness surfaces",
+      "status": "active",
+      "doc_path": "kaarne/Plans/Active/28 - UI Catch-up and the Work Surface.md",
+      "superseded_by": null,
+      "tasks_total": 3,
+      "tasks_done": 1,
+      "open_tasks": [
+        {
+          "task_id": "t-221",
+          "title": "/api/memories emits importance + memories tab badges",
+          "status": "pending",
+          "priority": 2
+        },
+        {
+          "task_id": "t-222",
+          "title": "Sessions list view under Knowledge (doc 28 Phase B2)",
+          "status": "pending",
+          "priority": 1
+        }
+      ],
+      "open_questions": []
+    },
+    {
+      "plan_id": "p-20",
+      "title": "Markdown indexing and the vault as a workspace",
+      "status": "draft",
+      "doc_path": "kaarne/Plans/Active/20 - Markdown Indexing and the Vault as a Workspace.md",
+      "superseded_by": null,
+      "tasks_total": 0,
+      "tasks_done": 0,
+      "open_tasks": [],
+      "open_questions": []
+    },
+    {
+      "plan_id": "p-26",
+      "title": "Index freshness, staleness, and who presses re-index",
+      "status": "done",
+      "doc_path": "kaarne/Plans/Active/26 - Index Freshness, Staleness, and Who Presses Re-index.md",
+      "superseded_by": null,
+      "tasks_total": 6,
+      "tasks_done": 5,
+      "open_tasks": [],
+      "open_questions": []
+    },
+    {
+      "plan_id": "p-23",
+      "title": "Sidebar shell and navigation redesign",
+      "status": "done",
+      "doc_path": "kaarne/Plans/Done/23 - Sidebar Shell and Navigation Redesign.md",
+      "superseded_by": null,
+      "tasks_total": 3,
+      "tasks_done": 3,
+      "open_tasks": [],
+      "open_questions": []
+    },
+    {
+      "plan_id": "p-14",
+      "title": "Top-nav shell rework",
+      "status": "superseded",
+      "doc_path": "kaarne/Plans/Deprecated/14 - Top-Nav Shell Rework.md",
+      "superseded_by": "p-23",
+      "tasks_total": 0,
+      "tasks_done": 0,
+      "open_tasks": [],
+      "open_questions": []
+    }
+  ],
+  "punch_list": [
+    {
+      "task_id": "t-250",
+      "title": "Ship /api/graph?level=symbol (Ledger item 1)",
+      "status": "pending",
+      "priority": 2,
+      "plan_ids": [
+        "p-28",
+        "p-27b"
+      ]
+    }
+  ],
+  "todos": [
+    {
+      "task_id": "t-251",
+      "title": "Log kaarne tool friction to the vault (Tool Usability doc)",
+      "status": "pending",
+      "priority": 0
+    }
+  ],
+  "recently_closed": [
+    {
+      "task_id": "t-211",
+      "plan_id": "p-27b",
+      "title": "Mock fixtures for the five /api/work routes",
+      "closed_at": "2026-08-12T12:15:00Z",
+      "close_note": "mock/work_*.json committed; mock layer serves all five routes."
+    },
+    {
+      "task_id": "t-106",
+      "plan_id": "p-26",
+      "title": "Auto-repair heartbeat on a server timer",
+      "closed_at": "2026-08-12T09:45:00Z",
+      "close_note": "Ruled out for now — repair stays pull-based (digest nudge + explicit index runs)."
+    },
+    {
+      "task_id": "t-105",
+      "plan_id": "p-26",
+      "title": "Per-repo auto-repair toggle, off by default (schema v17)",
+      "closed_at": "2026-08-12T09:40:00Z",
+      "close_note": "Landed as dce5ad9."
+    },
+    {
+      "task_id": "t-223",
+      "plan_id": "p-28",
+      "title": "Jobs rename: /api/tasks becomes /api/jobs + UI copy",
+      "closed_at": "2026-08-12T09:00:00Z",
+      "close_note": "Landed with the doc 26 index-tool consolidation."
+    }
+  ],
+  "open_loose_questions": [
+    {
+      "question_id": "q-503",
+      "title": "Loose to the team: adopt conventional commits?",
+      "status": "open",
+      "priority": 0
+    }
+  ]
+}

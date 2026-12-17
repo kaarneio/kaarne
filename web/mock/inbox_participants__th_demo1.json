@@ -1,0 +1,4 @@
+[
+  { "principalId": 1, "slug": "devuser", "addedBy": "origin", "addedAt": "2026-09-27T10:00:00Z", "addedByPrincipalId": null },
+  { "principalId": 3, "slug": "sam", "addedBy": "mention", "addedAt": "2026-09-27T10:02:00Z", "addedByPrincipalId": 1 }
+]

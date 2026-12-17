@@ -1,0 +1,10 @@
+[
+  {
+    "id": "m_bd1a",
+    "text": "M1 wants schema v95; plan 80 T2 also claims v95. Who takes v96?",
+    "direction": "agent_to_user",
+    "priority": 2,
+    "createdAt": "2026-10-04T15:05:00Z",
+    "readAt": null
+  }
+]

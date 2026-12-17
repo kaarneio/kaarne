@@ -1,0 +1,117 @@
+{
+  "repoId": 2,
+  "base": { "ref": "a35636d~5", "sha": "0e41b87c52d9a3f61c7b48e0d2a95f3c6b180d47" },
+  "head": { "ref": null, "sha": "ab7be6f21af2527c26f6980e26299926e585fa43", "workingTree": true },
+  "counts": { "added": 5, "modified": 4, "removed": 1, "files": 6, "impacted": 3 },
+  "files": [
+    {
+      "path": "CMakeLists.txt",
+      "status": "modified",
+      "symbolsKnown": false,
+      "symbolsNote": "unsupported language",
+      "parseError": false,
+      "indexed": true,
+      "stale": false,
+      "commits": 1,
+      "refs": [
+        { "kind": "task", "id": "74823619b92176721a4f1c9f408b3e76", "token": "74823619", "title": "T13 - Backend: changed and impacted symbols since a ref", "sha": "a35636d0c1b7e92f4d6a8053b1e7c9d2f4a60b18", "date": "2026-10-12" }
+      ],
+      "symbols": []
+    },
+    {
+      "path": "src/kaarne/Mcp/ApiRoutes.cpp",
+      "status": "modified",
+      "symbolsKnown": true,
+      "symbolsNote": null,
+      "parseError": false,
+      "indexed": true,
+      "stale": false,
+      "commits": 2,
+      "refs": [
+        { "kind": "task", "id": "74823619b92176721a4f1c9f408b3e76", "token": "74823619", "title": "T13 - Backend: changed and impacted symbols since a ref", "sha": "a35636d0c1b7e92f4d6a8053b1e7c9d2f4a60b18", "date": "2026-10-12" },
+        { "kind": "plan", "id": "78", "token": "78", "title": "78 - The Provenance Map", "sha": "266f4e76a1c0b9d8e7f6a5b4c3d2e1f009182736", "date": "2026-10-11" }
+      ],
+      "symbols": [
+        { "name": "register_api_routes", "qualifiedName": "kaarne::Mcp::ApiServer::register_api_routes", "kind": "function", "status": "modified", "startLine": 3729, "endLine": 19463, "linesAdded": 61, "linesRemoved": 0, "symbolId": "53001", "baseStartLine": 3729, "baseEndLine": 19402 }
+      ]
+    },
+    {
+      "path": "src/kaarne/Mcp/Tools/Tool001.cpp",
+      "status": "modified",
+      "symbolsKnown": true,
+      "symbolsNote": null,
+      "parseError": false,
+      "indexed": true,
+      "stale": false,
+      "commits": 1,
+      "refs": [
+        { "kind": "task", "id": "74823619b92176721a4f1c9f408b3e76", "token": "74823619", "title": "T13 - Backend: changed and impacted symbols since a ref", "sha": "a35636d0c1b7e92f4d6a8053b1e7c9d2f4a60b18", "date": "2026-10-12" }
+      ],
+      "symbols": [
+        { "name": "provenance_changes_json", "qualifiedName": "kaarne::Mcp::Tools::provenance_changes_json", "kind": "function", "status": "added", "startLine": 1085, "endLine": 1141, "linesAdded": 57, "linesRemoved": 0, "symbolId": "61001" }
+      ]
+    },
+    {
+      "path": "src/kaarne/Storage/Provenance.cpp",
+      "status": "modified",
+      "symbolsKnown": true,
+      "symbolsNote": null,
+      "parseError": false,
+      "indexed": true,
+      "stale": false,
+      "commits": 3,
+      "refs": [
+        { "kind": "task", "id": "74823619b92176721a4f1c9f408b3e76", "token": "74823619", "title": "T13 - Backend: changed and impacted symbols since a ref", "sha": "a35636d0c1b7e92f4d6a8053b1e7c9d2f4a60b18", "date": "2026-10-12" },
+        { "kind": "task", "id": "b6c3f76d0a41e5938c27d8f01a6b4e92", "token": "b6c3f76d", "title": "T9 - work-overlay per path", "sha": "266f4e76a1c0b9d8e7f6a5b4c3d2e1f009182736", "date": "2026-10-11" }
+      ],
+      "symbols": [
+        { "name": "provenance_overlay", "qualifiedName": "kaarne::Storage::provenance_overlay", "kind": "function", "status": "modified", "startLine": 2826, "endLine": 2910, "linesAdded": 40, "linesRemoved": 6, "symbolId": "52001", "baseStartLine": 2790, "baseEndLine": 2866 },
+        { "name": "why_trail", "qualifiedName": "kaarne::Storage::why_trail", "kind": "function", "status": "modified", "startLine": 1204, "endLine": 1330, "linesAdded": 12, "linesRemoved": 3, "symbolId": "52002", "baseStartLine": 1204, "baseEndLine": 1321 },
+        { "name": "provenance_changes", "qualifiedName": "kaarne::Storage::provenance_changes", "kind": "function", "status": "added", "startLine": 4120, "endLine": 4290, "linesAdded": 171, "linesRemoved": 0, "symbolId": "52004" },
+        { "name": "parse_name_status", "qualifiedName": "kaarne::Storage::parse_name_status", "kind": "function", "status": "added", "startLine": 4301, "endLine": 4344, "linesAdded": 44, "linesRemoved": 0, "symbolId": null }
+      ]
+    },
+    {
+      "path": "src/kaarne/Storage/Provenance.hpp",
+      "status": "modified",
+      "symbolsKnown": true,
+      "symbolsNote": null,
+      "parseError": false,
+      "indexed": true,
+      "stale": false,
+      "commits": 1,
+      "refs": [
+        { "kind": "task", "id": "74823619b92176721a4f1c9f408b3e76", "token": "74823619", "title": "T13 - Backend: changed and impacted symbols since a ref", "sha": "a35636d0c1b7e92f4d6a8053b1e7c9d2f4a60b18", "date": "2026-10-12" }
+      ],
+      "symbols": [
+        { "name": "ChangedSymbol", "qualifiedName": "kaarne::Storage::ChangedSymbol", "kind": "struct", "status": "added", "startLine": 397, "endLine": 412, "linesAdded": 16, "linesRemoved": 0, "symbolId": "52010" },
+        { "name": "ChangedFile", "qualifiedName": "kaarne::Storage::ChangedFile", "kind": "struct", "status": "added", "startLine": 424, "endLine": 441, "linesAdded": 18, "linesRemoved": 0, "symbolId": "52011" }
+      ]
+    },
+    {
+      "path": "src/kaarne/Storage/WorkStore.cpp",
+      "status": "modified",
+      "symbolsKnown": true,
+      "symbolsNote": null,
+      "parseError": false,
+      "indexed": true,
+      "stale": false,
+      "commits": 2,
+      "refs": [
+        { "kind": "task", "id": "b6c3f76d0a41e5938c27d8f01a6b4e92", "token": "b6c3f76d", "title": "T9 - work-overlay per path", "sha": "266f4e76a1c0b9d8e7f6a5b4c3d2e1f009182736", "date": "2026-10-11" }
+      ],
+      "symbols": [
+        { "name": "list_backlinks", "qualifiedName": "WorkStore::list_backlinks", "kind": "function", "status": "modified", "startLine": 3534, "endLine": 3601, "linesAdded": 9, "linesRemoved": 2, "symbolId": "48210", "baseStartLine": 3534, "baseEndLine": 3594 },
+        { "name": "legacy_backlinks", "qualifiedName": "WorkStore::legacy_backlinks", "kind": "function", "status": "removed", "startLine": 3610, "endLine": 3640, "linesAdded": 0, "linesRemoved": 31, "symbolId": null }
+      ]
+    }
+  ],
+  "impacted": [
+    { "symbolId": "48377", "name": "origin_task_for_session", "qualifiedName": "WorkStore::origin_task_for_session", "kind": "function", "path": "src/kaarne/Storage/WorkStore.cpp", "startLine": 5120, "endLine": 5190, "test": false, "stale": false, "calls": ["src/kaarne/Storage/WorkStore.cpp::WorkStore::list_backlinks"] },
+    { "symbolId": "52003", "name": "caused_trail", "qualifiedName": "kaarne::Storage::caused_trail", "kind": "function", "path": "src/kaarne/Storage/Provenance.cpp", "startLine": 1890, "endLine": 2010, "test": false, "stale": false, "calls": ["src/kaarne/Storage/Provenance.cpp::kaarne::Storage::why_trail"] },
+    { "symbolId": "61002", "name": "test_changes_route", "qualifiedName": "kaarne::Tests::test_changes_route", "kind": "function", "path": "src/kaarne/Mcp/Tools/Tool002.cpp", "startLine": 12, "endLine": 80, "test": true, "stale": false, "calls": ["src/kaarne/Storage/Provenance.cpp::kaarne::Storage::provenance_changes", "src/kaarne/Storage/Provenance.cpp::kaarne::Storage::why_trail"] }
+  ],
+  "truncated": {},
+  "warnings": ["parse_name_status is not in the index yet (the index is behind the tree)"],
+  "computedMs": 41.5
+}

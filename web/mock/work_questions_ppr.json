@@ -1,0 +1,322 @@
+[
+  {
+    "question_id": "51c0a7e2d9b84f10a1b2c3d4e5f60718",
+    "plan_id": "ppr-p1",
+    "workspace_id": "ppr-demo",
+    "repo_id": null,
+    "title": "Q1: one column or two from 1900 px of page width?",
+    "body": "The right column would hold Sessions and History; the left one Tasks, Questions and Document.",
+    "options": [
+      {
+        "label": "A — two columns from 1900 px",
+        "body": "Tasks, Questions, Document left; Sessions, History right.",
+        "recommended": true
+      },
+      {
+        "label": "B — always one column",
+        "body": "The README order at every width.",
+        "recommended": false
+      }
+    ],
+    "anchor": null,
+    "status": "answered",
+    "priority": 2,
+    "answer": "Two columns from 1900 px. When every section of one column is closed, the other column spans both.",
+    "chosen_option": 0,
+    "answered_by": "devuser",
+    "answered_at": "2026-11-06T09:36:00Z",
+    "ordinal": 1,
+    "author_id": "claude",
+    "created_at": "2026-11-06T09:00:00Z",
+    "updated_at": "2026-11-06T09:36:00Z",
+    "links": []
+  },
+  {
+    "question_id": "7be4d2a0c1f34e5996a8b7c6d5e4f302",
+    "plan_id": "ppr-p1",
+    "workspace_id": "ppr-demo",
+    "repo_id": null,
+    "title": "Q2: do guessed note headlines ship now, or wait for typed notes?",
+    "body": null,
+    "options": [],
+    "anchor": null,
+    "status": "answered",
+    "priority": 2,
+    "answer": "Ship the guessed headlines now — we get a working History quicker; typed notes come later and win where they exist.",
+    "chosen_option": null,
+    "answered_by": "devuser",
+    "answered_at": "2026-11-07T10:20:00Z",
+    "ordinal": 2,
+    "author_id": "claude",
+    "created_at": "2026-11-07T10:00:00Z",
+    "updated_at": "2026-11-07T10:20:00Z",
+    "links": []
+  },
+  {
+    "question_id": "b4037954c1e24f7a9d60a1b2c3d4e5f6",
+    "plan_id": "ppr-p2",
+    "workspace_id": "ppr-demo",
+    "repo_id": null,
+    "title": "Q4 IMPL-TIER TWO REDS — the Implementer tier's branch went red 2/2 full gates on the same case (worktree_scan_cache_test.cpp:152, a latent whole-log-scan vs pid-recycling defect in that test; the new exclusive real-process cases raise its hit-rate). Land the test fix first and let the tier gate once more, or investigate the tier first?",
+    "body": "Facts: gate 1 `bj_b3cd274c` on `02695d02` and gate 2 `bj_a728ceaa` on `71f11d89`: identical single red, exclusive 530/531; web + concurrent **green** both times. The Verifier's diagnosis: the case alone 3/3 green; after the tier's three exclusive job-level cases together, red 2/3.\n\nStanding rule: a second red on one branch is yours to rule.",
+    "options": [
+      {
+        "label": "A — land the fix first (one full gate), then the tier rebases onto it and gates ONCE more; green → merge, any red → the tier stops for an Investigator",
+        "body": "Cheapest path consistent with the diagnosis: the assertion is wrong by construction, the tier only changes how often it is hit. Costs one extra full gate. The tip's other lanes are unaffected and keep merging meanwhile.",
+        "recommended": true
+      },
+      {
+        "label": "B — Investigator (read-only) on why the tier's exclusive cases raise the hit-rate BEFORE any further gate; the fix lands independently",
+        "body": "Slower (one more session, about 1 h) and the tier stays parked; answers whether the job-level cases leak real processes rather than just recycling pids.",
+        "recommended": false
+      },
+      {
+        "label": "C — stop the tier: cancel the task, keep the branch for later",
+        "body": "Only if you no longer want the Implementer tier now.",
+        "recommended": false
+      }
+    ],
+    "anchor": null,
+    "status": "open",
+    "priority": 3,
+    "answer": null,
+    "chosen_option": null,
+    "answered_by": null,
+    "answered_at": null,
+    "ordinal": 4,
+    "author_id": "claude",
+    "created_at": "2026-11-09T08:56:00Z",
+    "updated_at": "2026-11-09T09:02:00Z",
+    "links": [],
+    "tier": 2,
+    "proposals": [
+      {
+        "proposal_id": "prop-ppr-q4-1",
+        "question_id": "b4037954c1e24f7a9d60a1b2c3d4e5f6",
+        "body": "Propose A. The fix `7848d023` is test-file only and its pre-gate is ready at `4d8082fd`; the tier needs one rebase and one gate after it.",
+        "proposed_by": "overseer-014e",
+        "created_at": "2026-11-09T09:02:00Z"
+      }
+    ]
+  },
+  {
+    "question_id": "c5e1f20a7b3d4c6e8f90a1b2c3d4e5f7",
+    "plan_id": "ppr-p2",
+    "workspace_id": "ppr-demo",
+    "repo_id": null,
+    "title": "Q5: does the document reader scroll in its own box, or unfold to full length in the page?",
+    "body": "The reader is the reasoning-doc card given room. Either it keeps the page under it reachable, or it reads like the file.",
+    "options": [
+      {
+        "label": "A — its own box, about three quarters of the window",
+        "body": "The page under it stays reachable.",
+        "recommended": true
+      },
+      {
+        "label": "B — full length in the page",
+        "body": "It reads like the file; the sections after it move far down.",
+        "recommended": false
+      },
+      {
+        "label": "C — its own box, with one button that unfolds it to full length and back, remembered per browser",
+        "body": null,
+        "recommended": false
+      }
+    ],
+    "anchor": null,
+    "status": "open",
+    "priority": 2,
+    "answer": null,
+    "chosen_option": null,
+    "answered_by": null,
+    "answered_at": null,
+    "ordinal": 5,
+    "author_id": "claude",
+    "created_at": "2026-11-08T15:40:00Z",
+    "updated_at": "2026-11-08T15:40:00Z",
+    "links": [],
+    "tier": 2
+  },
+  {
+    "question_id": "a1d09c3e5b7f4e21b6c8d0e2f4a6b8c0",
+    "plan_id": "ppr-p2",
+    "workspace_id": "ppr-demo",
+    "repo_id": null,
+    "title": "Q1: which never-failed expensive cases (if any) leave the merge gate for a nightly soak tier?",
+    "body": "The audit lists eleven cases that have never failed and cost more than four seconds each.",
+    "options": [
+      {
+        "label": "A — none: the gate stays exactly full; the soak tier only holds the full-length loops",
+        "body": "Nothing leaves the gate.",
+        "recommended": true
+      },
+      {
+        "label": "B — the eleven listed cases move to the nightly tier",
+        "body": "Saves about a minute per gate.",
+        "recommended": false
+      }
+    ],
+    "anchor": null,
+    "status": "answered",
+    "priority": 2,
+    "answer": null,
+    "chosen_option": 0,
+    "answered_by": "devuser",
+    "answered_at": "2026-11-07T14:17:00Z",
+    "ordinal": 1,
+    "author_id": "claude",
+    "created_at": "2026-11-07T13:30:00Z",
+    "updated_at": "2026-11-07T14:17:00Z",
+    "links": [
+      {
+        "owner_kind": "question",
+        "owner_id": "a1d09c3e5b7f4e21b6c8d0e2f4a6b8c0",
+        "target_kind": "memory",
+        "target_id": "c00ed8b4",
+        "relation": "produced",
+        "target_label": "Ruled: Q1 — the gate stays exactly full"
+      }
+    ],
+    "tier": 2
+  },
+  {
+    "question_id": "d2e3f4a5b6c74d8e9f0a1b2c3d4e5f60",
+    "plan_id": "ppr-p2",
+    "workspace_id": "ppr-demo",
+    "repo_id": null,
+    "title": "Q2: is the Implementer tier's quick set a reviewed doctest tag (stable, drifts only by edit) or a time rule (0.25 s or less, recomputed)?",
+    "body": null,
+    "options": [],
+    "anchor": null,
+    "status": "answered",
+    "priority": 2,
+    "answer": "A reviewed `quick` tag. A time rule would move cases in and out of the set with the weather of the machine; a tag changes only when somebody edits it, and that edit is reviewed.",
+    "chosen_option": null,
+    "answered_by": "devuser",
+    "answered_at": "2026-11-06T13:00:00Z",
+    "ordinal": 2,
+    "author_id": "claude",
+    "created_at": "2026-11-06T12:20:00Z",
+    "updated_at": "2026-11-06T13:00:00Z",
+    "links": [],
+    "tier": 2,
+    "proposals": [
+      {
+        "proposal_id": "prop-ppr-q2-1",
+        "question_id": "d2e3f4a5b6c74d8e9f0a1b2c3d4e5f60",
+        "body": "A reviewed tag: the set is then a fact of the source, not of the last run.",
+        "proposed_by": "planner-7c2a",
+        "created_at": "2026-11-06T12:40:00Z"
+      }
+    ],
+    "accepted_proposal_id": null
+  },
+  {
+    "question_id": "e3f4a5b6c7d84e9fa0b1c2d3e4f5a6b7",
+    "plan_id": "ppr-p2",
+    "workspace_id": "ppr-demo",
+    "repo_id": null,
+    "title": "Q3: start Wave 1 as soon as lanes free up, or wait for the whole plan's promotion?",
+    "body": null,
+    "options": [],
+    "anchor": null,
+    "status": "withdrawn",
+    "priority": 2,
+    "answer": "Asked before the plan was promoted; the promotion answered it. Nothing left to rule.",
+    "chosen_option": null,
+    "answered_by": "devuser",
+    "answered_at": "2026-11-06T10:05:00Z",
+    "ordinal": 3,
+    "author_id": "claude",
+    "created_at": "2026-11-05T16:00:00Z",
+    "updated_at": "2026-11-06T10:05:00Z",
+    "links": [],
+    "tier": 1
+  },
+  {
+    "question_id": "7e0c01a1b2c3d4e5f607182930415263",
+    "plan_id": null,
+    "workspace_id": "ppr-demo",
+    "repo_id": null,
+    "title": "Q-LANE WEB-LANE ruling needed before the next sweep: should a lane's browser scope run every scenario on the lane tip or only the files the branch touched since the merge-base, given that a shared helper change already selects all of them and the Verifier's own web attestation then covers a mixed change that touches the Questions board, the Tasks board and the plan page together?",
+    "body": "No plan owns this one: it concerns how every lane is gated.\n\nThe browser scope is advisory (never an attestation), so the choice only changes how long a Verifier waits and what a green browser job proves.",
+    "options": [
+      {
+        "label": "A — touched files only (the default today); a shared helper or any other web/ change already selects all of them, and the Verifier adds `all` for a sweep",
+        "body": "Cheapest: a lane that touches one view runs one scenario. The risk is a scenario that depends on a file nobody touched.",
+        "recommended": true
+      },
+      {
+        "label": "B — every scenario on every lane tip, always",
+        "body": "Slowest (about ten minutes of one headless browser at BELOW_NORMAL priority); it never misses a dependency.",
+        "recommended": false
+      }
+    ],
+    "anchor": null,
+    "status": "open",
+    "priority": 3,
+    "answer": null,
+    "chosen_option": null,
+    "answered_by": null,
+    "answered_at": null,
+    "ordinal": null,
+    "author_id": "claude",
+    "created_at": "2026-11-09T11:00:00Z",
+    "updated_at": "2026-11-09T11:00:00Z",
+    "links": [],
+    "tier": 2,
+    "proposals": [
+      {
+        "proposal_id": "prop-ppr-lane-1",
+        "question_id": "7e0c01a1b2c3d4e5f607182930415263",
+        "body": "Propose A with a sweep before each merge into main.",
+        "proposed_by": "overseer-014e",
+        "created_at": "2026-11-09T11:20:00Z"
+      }
+    ]
+  },
+  {
+    "question_id": "7e0c02a1b2c3d4e5f607182930415263",
+    "plan_id": null,
+    "workspace_id": "ppr-demo",
+    "repo_id": null,
+    "title": "Q-DOC-HOME WEB-LANE ruling needed before the next sweep: should a lane's document reader's outline run every scenario on the lane tip or only the files the branch touched since the merge-base, given that a shared helper change already selects all of them and the Verifier's own web attestation then covers a mixed change that touches the Questions board, the Tasks board and the plan page together?",
+    "body": null,
+    "options": [],
+    "anchor": null,
+    "status": "answered",
+    "priority": 2,
+    "answer": "Unfold in place, outline pinned beside the text. The reader keeps its own box until the owner unfolds it; the choice is remembered per browser. The reader keeps its own box until the owner unfolds it; the choice is remembered per browser. The reader keeps its own box until the owner unfolds it; the choice is remembered per browser. ",
+    "chosen_option": null,
+    "answered_by": "devuser",
+    "answered_at": "2026-11-09T12:10:00Z",
+    "ordinal": null,
+    "author_id": "claude",
+    "created_at": "2026-11-09T10:00:00Z",
+    "updated_at": "2026-11-09T12:10:00Z",
+    "links": [],
+    "tier": 1
+  },
+  {
+    "question_id": "7e0c03a1b2c3d4e5f607182930415263",
+    "plan_id": null,
+    "workspace_id": "ppr-demo",
+    "repo_id": null,
+    "title": "Q-OLD-IDEA the first idea for the Questions board was a tab per plan, which a workspace with forty plans would have made unusable; this one was withdrawn when the grouped panels replaced it WEB-LANE ruling needed before the next sweep: should a lane's browser scope run every scenario on the lane tip or only t",
+    "body": null,
+    "options": [],
+    "anchor": null,
+    "status": "withdrawn",
+    "priority": 2,
+    "answer": "Withdrawn: superseded by the grouped panels. Nothing left to rule. Nothing left to rule. Nothing left to rule. Nothing left to rule. Nothing left to rule. Nothing left to rule. Nothing left to rule. Nothing left to rule. ",
+    "chosen_option": null,
+    "answered_by": "devuser",
+    "answered_at": "2026-11-09T12:30:00Z",
+    "ordinal": null,
+    "author_id": "claude",
+    "created_at": "2026-11-09T09:30:00Z",
+    "updated_at": "2026-11-09T12:30:00Z",
+    "links": [],
+    "tier": 1
+  }
+]

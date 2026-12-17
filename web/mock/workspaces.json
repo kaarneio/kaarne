@@ -1,0 +1,54 @@
+[
+  { "slug": "game-projects", "label": "Game Projects", "projectCount": 2, "memberCount": 3 },
+  { "slug": "tooling", "label": "Tooling & Infra", "projectCount": 2, "memberCount": 2 },
+  { "slug": "delegation-demo", "label": "Delegation Depth Demo (fixture)", "projectCount": 0, "memberCount": 1 },
+  { "slug": "tabstrip-demo", "label": "Session Tab Strip Demo (fixture)", "projectCount": 0, "memberCount": 1 },
+  {
+    "slug": "board-demo",
+    "label": "Orchestrator Board Demo (fixture)",
+    "projectCount": 0,
+    "memberCount": 1
+  },
+  {
+    "slug": "graph-demo",
+    "label": "Graph x Releases Demo (fixture)",
+    "projectCount": 0,
+    "memberCount": 1
+  },
+  {
+    "slug": "plans-demo",
+    "label": "Plans Ladder Demo (fixture)",
+    "projectCount": 0,
+    "memberCount": 1
+  },
+  {
+    "slug": "builder-demo",
+    "label": "Release Builder Demo (fixture)",
+    "projectCount": 0,
+    "memberCount": 1
+  },
+  {
+    "slug": "maintenance-demo",
+    "label": "Session Maintenance Demo (fixture)",
+    "projectCount": 0,
+    "memberCount": 1
+  },
+  {
+    "slug": "select-bulk",
+    "label": "Select Mode Bulk Demo (fixture)",
+    "projectCount": 0,
+    "memberCount": 1
+  },
+  {
+    "slug": "org-demo",
+    "label": "Org Chart Demo (fixture)",
+    "projectCount": 0,
+    "memberCount": 1
+  },
+  {
+    "slug": "ppr-demo",
+    "label": "Plan Page Redesign Demo (fixture)",
+    "projectCount": 0,
+    "memberCount": 1
+  }
+]

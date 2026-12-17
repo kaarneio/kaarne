@@ -1,0 +1,12 @@
+{
+  "nodes": [
+    { "id": "sym-1-main", "name": "main", "qualifiedName": "main", "kind": "function", "startLine": 5, "endLine": 12, "inDegree": 0, "outDegree": 2 },
+    { "id": "sym-1-init", "name": "init_server", "qualifiedName": "init_server", "kind": "function", "startLine": 14, "endLine": 22, "inDegree": 1, "outDegree": 1 },
+    { "id": "sym-1-run", "name": "run", "qualifiedName": "run", "kind": "function", "startLine": 24, "endLine": 40, "inDegree": 1, "outDegree": 0 }
+  ],
+  "edges": [
+    { "src": "sym-1-main", "dst": "sym-1-init", "kind": "calls", "weight": 1 },
+    { "src": "sym-1-main", "dst": "sym-1-run", "kind": "calls", "weight": 1 }
+  ],
+  "truncated": false
+}

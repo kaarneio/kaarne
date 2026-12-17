@@ -1,0 +1,76 @@
+{
+  "changes": [
+    {
+      "changeId": "ch_8f09",
+      "status": "gated",
+      "headSha": "5d7e01c30123456789abcdef0123456789abcdef",
+      "baseSha": "9eb972230123456789abcdef0123456789abcdef",
+      "mergedTip": null,
+      "branch": "kaarne/session-c41e7b02",
+      "sessionId": "a0d93c1e",
+      "createdAt": "2026-10-12T14:00:00Z",
+      "landedAt": null,
+      "workspace": "graph-demo",
+      "task": {
+        "taskId": "t-gd-f96",
+        "title": "F9-6 — queue the needs-you event, flush on the next /api/events stream"
+      },
+      "plan": {
+        "planId": "p-gd-81",
+        "title": "81 — The Mobile Channel"
+      },
+      "goal": {
+        "goalId": "g-gd3",
+        "title": "V3 — Going All In",
+        "tag": "v3.0.0"
+      },
+      "stage": {
+        "stageId": "s-gd3-5",
+        "title": "Grinding the Edges"
+      },
+      "attestation": {
+        "attestationId": "ga_e4b8",
+        "scope": "full",
+        "casesTotal": 2724,
+        "buildJobId": "bj_e4b81c07",
+        "createdAt": "2026-10-12T14:01:00Z"
+      }
+    },
+    {
+      "changeId": "ch_3e71",
+      "status": "landed",
+      "headSha": "9eb972230123456789abcdef0123456789abcdef",
+      "baseSha": "4d59f2b00123456789abcdef0123456789abcdef",
+      "mergedTip": "9eb972230123456789abcdef0123456789abcdef",
+      "branch": "kaarne/session-7d2e91a0",
+      "sessionId": "3b8e2f10",
+      "createdAt": "2026-10-12T13:00:00Z",
+      "landedAt": "2026-10-12T13:07:00Z",
+      "workspace": "graph-demo",
+      "task": {
+        "taskId": "t-gd-effort",
+        "title": "CODEX-EFFORT-PICKERS — effort pickers list the model’s advertised levels"
+      },
+      "plan": {
+        "planId": "p-gd-75",
+        "title": "75 — Codex Re-Port"
+      },
+      "goal": {
+        "goalId": "g-gd3",
+        "title": "V3 — Going All In",
+        "tag": "v3.0.0"
+      },
+      "stage": {
+        "stageId": "s-gd3-5",
+        "title": "Grinding the Edges"
+      },
+      "attestation": {
+        "attestationId": "ga_5a7c",
+        "scope": "full",
+        "casesTotal": 2721,
+        "buildJobId": "bj_0c41d9e2",
+        "createdAt": "2026-10-12T13:05:00Z"
+      }
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+# Experimental. Before the first `up`, create the first administrator with a
+# one-off container: see docs/docker.md.
+#
+# No registry push: this references a locally built image tag
+# (`docker compose build` builds it from the Dockerfile alongside this file).
+#
+# The project name is fixed, so the data volume is always kaarne_kaarne-data,
+# whatever the folder this file is run from is called. The host port is
+# KAARNE_HOST_PORT (default 8779); the container always listens on 8779.
+#
+# TLS: deliberately absent. Plaintext LAN behind bearer tokens is the
+# accepted interim; the trigger for adding it is a reverse
+# proxy in front of this container (nginx/Caddy/Traefik terminating TLS),
+# never OpenSSL linked into kaarne itself.
+# A proxy makes every remote party a loopback peer to kaarne (no trusted-proxy notion yet):
+# revisit that before one is supported.
+
+name: kaarne
+
+services:
+  kaarned:
+    build: .
+    image: kaarne:local
+    restart: unless-stopped
+    ports:
+      - "${KAARNE_HOST_PORT:-8779}:8779"
+    volumes:
+      # Named volume, not a bind mount to a host path — keeps the database
+      # off whatever the host filesystem happens to be (the SQLite rule:
+      # never a network mount). If the host path backing this volume is
+      # ever itself a network share, that rule is being violated one layer
+      # up from what compose can see or prevent.
+      - kaarne-data:/var/lib/kaarne
+    healthcheck:
+      test: ["CMD", "curl", "--fail", "--silent", "http://127.0.0.1:8779/healthz"]
+      interval: 30s
+      timeout: 3s
+      start_period: 5s
+      retries: 3
+
+volumes:
+  kaarne-data:

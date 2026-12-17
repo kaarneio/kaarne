@@ -1,0 +1,63 @@
+{
+  "nodes": [
+    {
+      "id": 48210,
+      "name": "list_backlinks",
+      "qualifiedName": "WorkStore::list_backlinks",
+      "kind": "function",
+      "startLine": 3534,
+      "endLine": 3594,
+      "inDegree": 2,
+      "outDegree": 0,
+      "backlinkCount": 0
+    },
+    {
+      "id": 48377,
+      "name": "origin_task_for_session",
+      "qualifiedName": "origin_task_for_session",
+      "kind": "function",
+      "startLine": 5120,
+      "endLine": 5160,
+      "inDegree": 0,
+      "outDegree": 1,
+      "backlinkCount": 0
+    },
+    {
+      "id": 48555,
+      "name": "answer_question",
+      "qualifiedName": "answer_question",
+      "kind": "function",
+      "startLine": 4210,
+      "endLine": 4300,
+      "inDegree": 0,
+      "outDegree": 1,
+      "backlinkCount": 0
+    },
+    {
+      "id": 90001,
+      "name": "fan_out_symbol",
+      "qualifiedName": "fan_out_symbol",
+      "kind": "function",
+      "startLine": 100,
+      "endLine": 140,
+      "inDegree": 0,
+      "outDegree": 0,
+      "backlinkCount": 0
+    }
+  ],
+  "edges": [
+    {
+      "src": 48377,
+      "dst": 48210,
+      "kind": "calls",
+      "weight": 1
+    },
+    {
+      "src": 48555,
+      "dst": 48210,
+      "kind": "calls",
+      "weight": 2
+    }
+  ],
+  "truncated": false
+}

@@ -6,8 +6,6 @@ speaks the Model Context Protocol (MCP), such as Claude Code or Codex. kaarne ke
 your own machine or server, and it only talks to other services (for example an embedding server) when you configure
 it to. It also tracks the work itself as plans, tasks and questions that a person answers, and it can launch and supervise agent sessions that carry that work out.
 
-**Status (December 2026).** This repository currently holds this README, the licence, the notice file and the trademark policy. The source code is planned to be added on 2026-12-19; if the final checks are not clean that day, it follows within days. The build steps below apply once the source is here.
-
 It is for developers who work with coding agents and are tired of re-explaining their code base in every session, and
 for small teams that want one shared, self-hosted place for that knowledge.
 
@@ -42,8 +40,8 @@ for small teams that want one shared, self-hosted place for that knowledge.
 
 ## Build and run from source
 
-The source code is not in this repository yet (see the status note at the top). This first release is source only: there
-are no prebuilt binaries yet (see "What is not here yet"), so kaarne will be built from source once the source is here.
+This first release is source only: there are no prebuilt binaries yet (see "What is not here yet"), so kaarne is built
+from source.
 
 You need Git, CMake, Ninja, a C++23 compiler (Visual Studio with the C++ tools on Windows, GCC 13 or newer on
 Linux) and a network connection for the first configure, which downloads the dependencies (tree-sitter and its
@@ -69,6 +67,10 @@ build/kaarne --version
 
 It prints `kaarne <version> (<commit>, built <timestamp>)`; a build from source carries a `-dev` version suffix.
 
+### Tests
+
+The test suite is not part of this release. We are rebuilding it as Test Lab and will publish it there.
+
 ### Connect an agent over stdio
 
 The simplest set-up is one person on one machine: the agent starts kaarne itself and no token is involved. For Claude
@@ -92,7 +94,7 @@ With `KAARNE_PROJECT_ROOT` set like this, the database is created in `<your proj
 `.kaarne` in your home directory. Then ask your agent to index the project with the `index` tool (`action` `directory`,
 the project's path, and a `repo` name of the form `workspace/name`, for example `main/myproject`), and use `search`,
 `graph` and `remember` from then on. Over stdio kaarne creates the workspace and repository on first use. Codex is
-wired the same way in its own configuration file; see docs/codex-mcp.md (arrives with the source).
+wired the same way in its own configuration file; see [docs/codex-mcp.md](docs/codex-mcp.md).
 
 ### Run it as a server for a team
 
@@ -116,6 +118,13 @@ build/kaarne-index --server http://127.0.0.1:8779 --token <token> --workspace te
 An administrator is made with `build/kaarne --add-principal <name> --admin`; `build/kaarne --backup <dir>` needs one to
 exist.
 
+Running it in Docker is experimental: see [docs/docker.md](docs/docker.md).
+
+## Privacy and data retention
+
+kaarne stores full agent session transcripts in its database. Instance administrators can read every transcript; any other signed-in member can read
+the transcripts of sessions in the workspaces they belong to. If you run kaarne for a team, you are responsible for complying with the privacy and data-retention laws that apply to you.
+Agree with everyone on the instance that transcripts are retained and visible to administrators and to the members of the session's workspace before they use it.
 ## What is not here yet
 
 - **Binaries and installers.** Prebuilt packages and installers come with a first tagged release, after one dry run of
@@ -131,10 +140,14 @@ kaarne is free software under the GNU Affero General Public License, version 3 o
 source code in this repository is published under that licence. You may use, study,
 change and share it under those terms; if you run a modified version as a network service, the AGPL requires you to
 offer that version's source to its users. The full text is in [LICENSE](LICENSE); copyright and notices are in [NOTICE](NOTICE) and
-THIRD_PARTY_NOTICES.md (arrives with the source).
+[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 The licence grants no trademark rights. The name and logo are covered by the [trademark policy](TRADEMARK.md).
 
 Copyright (C) 2026 Juri Malinen and kaarne contributors.
 
-Security reports: use GitHub's private vulnerability reporting on this repository.
+To report a security problem, see [SECURITY.md](SECURITY.md).
+
+## Acknowledgements
+
+Parts of the storage and symbol model were designed after studying bitloops (Apache-2.0), including its source. The code is written independently; none was copied.

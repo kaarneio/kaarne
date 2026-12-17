@@ -1,0 +1,26 @@
+# Shell scripts must keep LF line endings regardless of core.autocrlf —
+# a CRLF shebang line breaks `sh`/`bash` execution outright (Windows
+# checkouts default core.autocrlf=true, which would otherwise silently
+# corrupt install.sh and scripts/package-release.sh on every checkout).
+*.sh text eol=lf
+packaging/systemd/*.service text eol=lf
+
+# The FSF licence text is distributed byte-for-byte (tests/spdx_header_test.cpp pins its sha256);
+# without this, core.autocrlf=true checkouts on Windows would rewrite it to CRLF.
+LICENSE text eol=lf
+
+# Files a Linux package ships (scripts/package-release.sh) keep LF on every checkout and in every `git archive`
+# export, whatever core.autocrlf says: a CRLF shebang (`#!/usr/bin/env python3\r`) cannot be executed on Linux, and
+# CRLF in INSTALL.md, the profiles, briefs, charts and the web tree is noise in every file an agent or user reads.
+# The tracked blobs already hold LF only; this pins the checkout/export side (git add --renormalize changes nothing).
+packaging/hooks/* text eol=lf
+packaging/profiles/* text eol=lf
+packaging/briefs/* text eol=lf
+packaging/charts/* text eol=lf
+packaging/codex/* text eol=lf
+docs/install.md text eol=lf
+docs/install-linux.md text eol=lf
+# web/ mixes text and (future) binary assets: text=auto keeps binaries untouched.
+web/** text=auto eol=lf
+# Embedded verbatim into the setup-written CLAUDE.md section: a CR here lands in the user's file.
+src/kaarne/ClaudeMdSectionTemplate.cpp.in text eol=lf

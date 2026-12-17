@@ -1,0 +1,253 @@
+[
+  {
+    "plan_id": "ppr-p1",
+    "workspace_id": "ppr-demo",
+    "repo_id": null,
+    "title": "PPR-DEMO — a plan with forty-eight tasks, titles of three hundred characters and every state, for the plan-page redesign browser scenario",
+    "summary": "Fixture of the PLAN-PAGE-REDESIGN rows and cards (W2).",
+    "status": "active",
+    "superseded_by": null,
+    "doc_path": null,
+    "author_id": "claude",
+    "created_at": "2026-11-01T08:00:00Z",
+    "updated_at": "2026-11-09T09:30:00Z",
+    "task_counts": {
+      "total": 48,
+      "done": 12,
+      "cancelled": 1,
+      "deferred": 1
+    },
+    "links": [],
+    "goal_id": null,
+    "stage_id": null,
+    "importance": 2,
+    "doc": null,
+    "notes": [
+      {
+        "note": "CHIEF (rot 3) 09:30Z: ppr lane, day 2 — twelve landings yesterday, 34ab12cd through 39ab12cd, every merge Chief-verified (reflog + the Verifier's own log, cmp-identical). 12/48 done; FIT 10a7c3e9 stays gated on ch_10a1b2c3 until the lane sweep bj_10c0ffee00 is green. Owner items: none today.",
+        "edited_by": "operator",
+        "edited_at": "2026-11-09T09:30:00Z"
+      },
+      {
+        "note": "Overseer: GROUPS 39a7c3e9 landed — MERGED tip 39ab12cd34 on a green web gate ga_39feed0022 (bj_39c0ffee00, 3401 | 3401 passed | 0 failed). The Verifier 1c2d3e4f ran the full browser scope on the tip as well: 0 wrapped, 0 pushed out at all four sizes. Nothing left open on this task.",
+        "edited_by": "operator",
+        "edited_at": "2026-11-08T17:31:00Z"
+      },
+      {
+        "note": "VERIFIER (1c2d3e4f) — STOPPED at a red exclusive case on 11a7c3e9; NOT READY, no merge. server_log_concurrency_test.cpp:360 failed once in bj_11c0ffee00 and passed 3x alone; a crash is never a flake, so the job log is kept under evidence and the Implementer was asked for a second full run.",
+        "edited_by": "operator",
+        "edited_at": "2026-11-08T12:30:00Z"
+      },
+      {
+        "note": "CHIEF 16:00Z end-of-day: HANDOFF — the lane stops here for today. Tomorrow: relaunch one Implementer for FIT 10a7c3e9, then the four gated changes in order. Worktrees persist; their sessions are stopped, not deleted.",
+        "edited_by": "operator",
+        "edited_at": "2026-11-07T16:00:00Z"
+      },
+      {
+        "note": "Q1 51c0a7e2 is answered by the owner in thread th_demo1: two columns from 1900 px, Sessions and History on the right. The page frame task takes it from here; no task waits on a question any more.",
+        "edited_by": "devuser",
+        "edited_at": "2026-11-06T09:40:00Z",
+        "note_kind": "ruling",
+        "note_title": "Owner ruled Q1: two columns from 1900 px"
+      },
+      {
+        "note": "<img src=x onerror=alert(1)> <script>alert(2)</script> **not markup** — a note with angle brackets, written by an agent that quoted a web page. It is shown as the text it is; nothing in it is run or drawn.",
+        "edited_by": "operator",
+        "edited_at": "2026-11-05T11:00:00Z"
+      },
+      {
+        "note": "Overseer: wave 1 started under Q1 — ROWS 34a7c3e9 and CARDS 35a7c3e9 launched as two Implementers; the rest of the wave waits for the row grid to settle.",
+        "edited_by": "operator",
+        "edited_at": "2026-11-03T08:20:00Z"
+      },
+      {
+        "note": "Plan activated; decomposed into 48 tasks.",
+        "edited_by": "devuser",
+        "edited_at": "2026-11-02T08:10:00Z"
+      }
+    ],
+    "edit_history": [
+      {
+        "field": "status",
+        "old_value": "draft",
+        "edited_by": "devuser",
+        "edited_at": "2026-11-02T08:05:00Z",
+        "reason": null
+      }
+    ]
+  },
+  {
+    "plan_id": "ppr-p2",
+    "workspace_id": "ppr-demo",
+    "repo_id": null,
+    "title": "PPR-READER — a plan with an open question, ruled and withdrawn ones, and an indexed reasoning document of over thirty kilobytes with a wide table, for the Questions and Document sections",
+    "summary": "Fixture of the PLAN-PAGE-REDESIGN Questions and Document sections (W5).",
+    "status": "active",
+    "superseded_by": null,
+    "doc_path": "kaarne/Plans/Active/PPR-DEMO - Reader fixture.md",
+    "author_id": "claude",
+    "created_at": "2026-11-05T08:00:00Z",
+    "updated_at": "2026-11-09T10:10:00Z",
+    "task_counts": {
+      "total": 0,
+      "done": 0,
+      "cancelled": 0,
+      "deferred": 0
+    },
+    "links": [],
+    "goal_id": null,
+    "stage_id": null,
+    "importance": 2,
+    "doc": {
+      "repo_id": 3,
+      "path": "Plans/Active/PPR-DEMO - Reader fixture.md",
+      "file_id": 4211
+    },
+    "notes": [
+      {
+        "note": "Overseer: Q4 is open since 08:56Z — two full gates went red on the same case; the fix task is in pre-gate. Yours to rule.",
+        "edited_by": "operator",
+        "edited_at": "2026-11-09T09:02:00Z"
+      }
+    ],
+    "edit_history": [
+      {
+        "field": "status",
+        "old_value": "draft",
+        "edited_by": "devuser",
+        "edited_at": "2026-11-05T08:30:00Z",
+        "reason": null
+      }
+    ]
+  },
+  {
+    "plan_id": "1e0edd0f3a7483ed93c4422177f7b5f0",
+    "workspace_id": "tags-demo",
+    "repo_id": null,
+    "title": "WORK-TAGS — tags on tasks and plans, shaped like git issue labels: tell polish, follow-up, idea and bug work apart, group, order and filter by tag; the flow view becomes a grouping mode of the Plans board",
+    "summary": "DRAFT on the owner's order of 2026-11-19 (thread th_b3f5be571cec0f561628f386c48ec50b: \"I think tags are a go\"). Binds idea task 2cd971fe. Only the owner sets it active; nothing is built before that.\n\nWHAT: a task and a plan carry tags, shaped like git issue labels (a list per workspace: name, description, colour). The plan page and the Tasks board show them on each row, group \"by tag\", filter by tag.\n\nWHAT A PLAN CAN CARRY TODAY: one docPath, and links[] that may be a `path` (absolute), a `file` or a `url`; WT-D lists the supporting ones in the Document section.",
+    "status": "active",
+    "superseded_by": null,
+    "doc_path": "kaarne/Plans/Drafts/WORK-TAGS - tags on tasks and plans, shaped like git issue labels.md",
+    "author_id": "claude",
+    "created_at": "2026-11-19T08:40:00Z",
+    "updated_at": "2026-11-23T02:45:00Z",
+    "task_counts": {
+      "total": 0,
+      "done": 0,
+      "cancelled": 0,
+      "deferred": 0
+    },
+    "links": [
+      {
+        "owner_kind": "plan",
+        "owner_id": "1e0edd0f3a7483ed93c4422177f7b5f0",
+        "target_kind": "memory",
+        "target_id": "bafd2388ebb76ac76fa120314e50d2fd",
+        "relation": "relates_to",
+        "target_label": "Owner 2026-11-18: template V6 and the fixed SITE mock-ups are APPROVED; every page that is touched migrates to the new style",
+        "target_memory": null
+      },
+      {
+        "owner_kind": "plan",
+        "owner_id": "1e0edd0f3a7483ed93c4422177f7b5f0",
+        "target_kind": "path",
+        "target_id": "C:/Projects/vault/kaarne/Plans/Active/SITE-MOCKUPS - mockups/SITE-releases-COMPARE.md",
+        "relation": "document"
+      },
+      {
+        "owner_kind": "plan",
+        "owner_id": "1e0edd0f3a7483ed93c4422177f7b5f0",
+        "target_kind": "path",
+        "target_id": "C:/Projects/vault/kaarne/Plans/Active/SITE-MOCKUPS - mockups/SITE-releases-builder-planned.html",
+        "relation": "mockup"
+      },
+      {
+        "owner_kind": "plan",
+        "owner_id": "1e0edd0f3a7483ed93c4422177f7b5f0",
+        "target_kind": "path",
+        "target_id": "C:/Projects/vault/kaarne/Plans/Active/SITE-MOCKUPS - mockups/SITE-releases-release-planned.html",
+        "relation": "mockup"
+      },
+      {
+        "owner_kind": "plan",
+        "owner_id": "1e0edd0f3a7483ed93c4422177f7b5f0",
+        "target_kind": "path",
+        "target_id": "C:/Projects/vault/kaarne/Plans/Active/SITE-MOCKUPS - mockups/SITE-releases-stages-planned.html",
+        "relation": "mockup"
+      },
+      {
+        "owner_kind": "plan",
+        "owner_id": "1e0edd0f3a7483ed93c4422177f7b5f0",
+        "target_kind": "path",
+        "target_id": "C:/Projects/vault/kaarne/Plans/Active/SITE-MOCKUPS - mockups/SITE-work-COMPARE.md",
+        "relation": "document"
+      },
+      {
+        "owner_kind": "plan",
+        "owner_id": "1e0edd0f3a7483ed93c4422177f7b5f0",
+        "target_kind": "path",
+        "target_id": "C:/Projects/vault/kaarne/Plans/Active/SITE-MOCKUPS - mockups/SITE-work-next-flow-plan.html",
+        "relation": "mockup"
+      },
+      {
+        "owner_kind": "plan",
+        "owner_id": "1e0edd0f3a7483ed93c4422177f7b5f0",
+        "target_kind": "path",
+        "target_id": "C:/Projects/vault/kaarne/Plans/Active/SITE-MOCKUPS - mockups/SITE-work-next-flow.html",
+        "relation": "mockup"
+      },
+      {
+        "owner_kind": "plan",
+        "owner_id": "1e0edd0f3a7483ed93c4422177f7b5f0",
+        "target_kind": "path",
+        "target_id": "C:/Projects/vault/kaarne/Plans/Active/SITE-MOCKUPS - mockups/SITE-work-plans-ideas.html",
+        "relation": "mockup"
+      },
+      {
+        "owner_kind": "plan",
+        "owner_id": "1e0edd0f3a7483ed93c4422177f7b5f0",
+        "target_kind": "path",
+        "target_id": "C:/Projects/vault/kaarne/Plans/Active/SITE-MOCKUPS - mockups/SITE-work-plans-released.html",
+        "relation": "mockup"
+      },
+      {
+        "owner_kind": "plan",
+        "owner_id": "1e0edd0f3a7483ed93c4422177f7b5f0",
+        "target_kind": "path",
+        "target_id": "C:/Projects/vault/kaarne/Plans/Active/SITE-MOCKUPS - mockups/SITE-work-plans.html",
+        "relation": "mockup"
+      },
+      {
+        "owner_kind": "plan",
+        "owner_id": "1e0edd0f3a7483ed93c4422177f7b5f0",
+        "target_kind": "path",
+        "target_id": "C:/Projects/vault/kaarne/Plans/Drafts/WORK-TAGS - tags on tasks and plans, shaped like git issue labels.md",
+        "relation": "draft"
+      },
+      {
+        "owner_kind": "plan",
+        "owner_id": "1e0edd0f3a7483ed93c4422177f7b5f0",
+        "target_kind": "plan",
+        "target_id": "cc5814786fbbad0b46b16b1e526ea3eb",
+        "relation": "relates_to",
+        "target_label": "Plan page redesign"
+      },
+      {
+        "owner_kind": "plan",
+        "owner_id": "1e0edd0f3a7483ed93c4422177f7b5f0",
+        "target_kind": "task",
+        "target_id": "2cd971fe489fbc919972fcb36f4098a9",
+        "relation": "relates_to",
+        "target_label": "Tags on tasks (idea)",
+        "target_plan_id": null
+      }
+    ],
+    "goal_id": null,
+    "stage_id": null,
+    "importance": 2,
+    "doc": null,
+    "notes": [],
+    "edit_history": []
+  }
+]

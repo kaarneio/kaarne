@@ -1,0 +1,147 @@
+<!doctype html>
+<!--
+  Manual verification fixture for web/render/markdown.js.
+  Not wired into app.js's router and not a shipped page — this
+  project has no JS unit-test framework and no existing mock-mode Playwright
+  harness for a brand-new, view-less module like this one, so this is the
+  "standalone HTML fixture, screenshot it" path instead. Exercises both static and streaming mode
+  against one sample containing a heading, bold/italic, a nested list, a
+  fenced code block, a safe link, and two deliberately hostile bits (a raw
+  <script> tag and a javascript: link) to make sanitization failures visible
+  at a glance rather than only in a diff.
+
+  Extended for fenced-code syntax highlighting (web/render/highlight.js):
+  two more blocks below exercise
+  Python/C++/SQL/plain-text fences through BOTH render paths, since
+  highlighting re-runs on every streaming flush independently of the
+  original static-vs-streaming split above.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../style.css">
+<title>markdown.js fixture</title>
+<style>
+  body { margin: 0; padding: 24px; max-width: 820px; background: var(--page); color: var(--text-primary); font: 14px system-ui, sans-serif; }
+  h1 { font-size: 15px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-muted); margin: 1.5em 0 0.5em; }
+  .fixture-block { border: 1px solid var(--hairline); border-radius: 6px; padding: 12px 16px; background: var(--surface); }
+</style>
+</head>
+<body>
+  <h1>Static mode</h1>
+  <div class="fixture-block" id="static"></div>
+
+  <h1>Streaming mode (fed as deltas, then finalized)</h1>
+  <div class="fixture-block" id="stream"></div>
+
+  <h1>Syntax highlighting: static (Python, C++, SQL, no-language fence)</h1>
+  <div class="fixture-block" id="hl-static"></div>
+
+  <h1>Syntax highlighting: streaming (same sample, fed as deltas)</h1>
+  <div class="fixture-block" id="hl-stream"></div>
+
+  <script type="module">
+    import { renderMarkdown, createStreamingMarkdown } from './markdown.js';
+
+    const SAMPLE = `# Sample heading
+
+Some **bold** and *italic* text, plus \`inline code\`.
+
+- item one
+- item two
+  - nested item
+
+\`\`\`js
+function hello() {
+  console.log("hi");
+}
+\`\`\`
+
+Visit [Kaarne](https://example.com/kaarne) for more.
+
+Hostile bits that must NOT survive sanitization:
+<script>window.__xssRan = true;<\/script>
+[bad link](javascript:window.__xssRan = true)
+<img src=x onerror="window.__xssRan = true">
+`;
+
+    document.getElementById('static').append(renderMarkdown(SAMPLE));
+
+    const stream = createStreamingMarkdown();
+    document.getElementById('stream').append(stream.element);
+
+    // Simulate SSE deltas: small chunks, async between each.
+    const chunks = SAMPLE.match(/[\s\S]{1,10}/g) ?? [];
+    let i = 0;
+    function pump() {
+      if (i >= chunks.length) {
+        stream.finalize();
+        window.__streamDone = true;
+        return;
+      }
+      stream.append(chunks[i++]);
+      setTimeout(pump, 0);
+    }
+    pump();
+
+    const SAMPLE_HL = `# Syntax highlighting
+
+Explicit fence tags for the languages task a84ebeccbd names: Python, C++,
+SQL (JavaScript is already covered by the sample above), and a no-language
+fence, which must render as plain monospace text rather than crash.
+
+\`\`\`python
+def greet(name: str) -> str:
+    # a comment
+    return f"hello, {name}!"
+
+class Greeter:
+    def __init__(self, times=1):
+        self.times = times
+\`\`\`
+
+\`\`\`cpp
+#include <string>
+
+namespace kaarne {
+  // a comment
+  std::string greet(const std::string& name) {
+    return "hello, " + name + "!";
+  }
+}
+\`\`\`
+
+\`\`\`sql
+SELECT id, title FROM plan WHERE status = 'active' ORDER BY created_at DESC;
+\`\`\`
+
+\`\`\`
+plain fenced text, no language tag at all - must not crash or look broken
+\`\`\`
+`;
+
+    document.getElementById('hl-static').append(renderMarkdown(SAMPLE_HL));
+
+    const hlStream = createStreamingMarkdown();
+    document.getElementById('hl-stream').append(hlStream.element);
+    const hlChunks = SAMPLE_HL.match(/[\s\S]{1,10}/g) ?? [];
+    let hlI = 0;
+    function pumpHl() {
+      if (hlI >= hlChunks.length) {
+        hlStream.finalize();
+        window.__streamHlDone = true;
+        return;
+      }
+      hlStream.append(hlChunks[hlI++]);
+      setTimeout(pumpHl, 0);
+    }
+    pumpHl();
+
+    window.__setTheme = (t) => {
+      if (t) document.documentElement.setAttribute('data-theme', t);
+      else document.documentElement.removeAttribute('data-theme');
+    };
+    window.__xssRan = window.__xssRan ?? false;
+  </script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+# The committed desktop deliverable: a THIN Tauri 2
+# shell. No npm, no bundled frontend, no IPC surface; the webview loads the
+# dashboard straight off kaarned (same origin as the browser gets), so the
+# entire SPA and /api/* surface are reused unchanged. Rust is a build-time
+# dependency of this one directory only — kaarned stays pure C++.
+
+[package]
+name = "kaarne-desktop"
+version = "0.3.0"
+description = "Thin desktop shell around the kaarne dashboard"
+authors = ["kaarne"]
+edition = "2021"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+# Default features plus `tray-icon` (desktop/docs/tray-alert-plan.md:
+# the daemon-down alert is a tray notification; Rust API only, and no capability
+# grants the tray commands to the webview) -- no updater, no notification plugin.
+# Every plugin's JS surface
+# would need explicit capability grants to reach a remote-origin page
+# anyway (verified against the Tauri v2 docs), and the shell
+# grants none (see capabilities/default.json).
+# Layer D: `devtools` is
+# needed so WebviewWindow::open_devtools()/close_devtools() exist at all in
+# a release build -- tauri gates those methods behind
+# `cfg(any(debug_assertions, feature = "devtools"))` (confirmed against the
+# vendored tauri-2.11.5 source), and this shell wants a release-build
+# escape hatch (KAARNE_DESKTOP_DEVTOOLS env var) for production
+# troubleshooting, not just a debug-build-only DevTools menu item. Enabled
+# unconditionally rather than per-profile -- Cargo has no clean way to key
+# a feature off debug_assertions, so main.rs's own devtools_enabled()
+# runtime check (cfg!(debug_assertions) || the env var) is the only gate on
+# whether the item/action is actually offered.
+tauri = { version = "2", features = ["devtools", "tray-icon"] }
+serde_json = "1"
+# Remembers window
+# size/position between runs. Used entirely from the Rust side — the
+# remote page gets NO window-state permission (see capabilities/
+# default.json), so this adds zero webview-reachable surface.
+tauri-plugin-window-state = "2"
+# The ONE HTTP client for
+# the Rust-side /api/version probe — never tauri-plugin-http (that's a
+# webview-reachable plugin surface the remote page would need a capability
+# grant for; this crate makes the request itself, entirely off-webview).
+# Default features off (no TLS/cookies/JSON extras) — the probe is a single
+# plain-HTTP GET against a loopback/LAN kaarned, matching the crate's own
+# default-off posture that this repo's other deps already follow above.
+ureq = { version = "2", default-features = false }
+# Hands an
+# external http(s) link to the OS default browser from the Rust side
+# (main.rs open_in_os_browser). A plain crate, not the opener plugin: no
+# plugin is registered, so there is no command a capability could ever grant
+# to the page. `shellexecute-on-windows` makes `open::that_detached` one
+# in-process ShellExecuteExW call (read in open-5.4.5 src/windows.rs) instead
+# of a powershell.exe/explorer.exe child; the crate's cmd.exe launcher
+# (`insecure`) stays off. new_window.rs pins this line.
+open = { version = "5", features = ["shellexecute-on-windows"] }
+
+# MessageBoxW for the
+# native-only "Restart Kaarne server…" confirm/outcome dialogs (restart.rs).
+# Already in Cargo.lock through tauri's own tree; no webview surface.
+# Win32_System_Threading/Win32_Foundation serve the daemon
+# watcher's process handle (exit code of the dead daemon, creation-time check).
+# Win32_UI_Shell: Shell_NotifyIconW for the tray balloon.
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.59", features = ["Win32_UI_WindowsAndMessaging", "Win32_Foundation", "Win32_System_Threading", "Win32_UI_Shell"] }
+# The shell clears the web caches only, so localStorage
+# survives an update of the web files (main.rs clear_web_caches). wry offers
+# only ICoreWebView2Profile2::ClearBrowsingDataAll; the selective
+# ClearBrowsingData(kinds) call needs the COM types themselves. Both crates are
+# already in Cargo.lock through tauri/wry (same versions), which do not
+# re-export them; windows-core is only for `Interface::cast`. No webview surface.
+webview2-com = "0.38"
+windows-core = "0.61"
+
+# The accelerator-vs-hidden-menu regression test (menu_bar.rs) drives
+# muda directly, the crate tauri's own menu API wraps. Same version tauri already
+# pulls in (Cargo.lock), test builds only.
+[target.'cfg(windows)'.dev-dependencies]
+muda = { version = "0.19", default-features = false }

@@ -1,0 +1,33 @@
+{
+  "ok": false,
+  "sampledAt": "2026-10-11T13:46:36Z",
+  "stalls": [
+    {
+      "kind": "periodic",
+      "name": "transcript-drain",
+      "site": "",
+      "ageMs": 7003505,
+      "limitMs": 30000,
+      "severity": "critical",
+      "dumpPath": ".kaarne\\hang-20261011T115455Z.dmp"
+    },
+    {
+      "kind": "slow-io",
+      "name": "background transcript drain",
+      "site": "ToolsOrchestrator.cpp:4930",
+      "ageMs": 400000,
+      "limitMs": 330000,
+      "severity": "critical",
+      "dumpPath": ""
+    }
+  ],
+  "leads": [
+    {
+      "sessionId": "42e439f0afa391b8b18c090e53bb1c8b",
+      "role": "Chief",
+      "contextTokens": 341245,
+      "ageMs": 2400000,
+      "warned": true
+    }
+  ]
+}

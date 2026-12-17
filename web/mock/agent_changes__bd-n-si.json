@@ -1,0 +1,10 @@
+{
+  "sessionId": "bd-n-si",
+  "workingDir": "C:/Projects/ws/worktrees/kaarne/session-bd-n-si",
+  "status": " M tests/embedding_backfill_test.cpp\n?? scratch/cosine-ranges.txt\n",
+  "diffStat": " tests/embedding_backfill_test.cpp | 18 ++++++++++++++----\n 1 file changed, 14 insertions(+), 4 deletions(-)\n",
+  "touchedFiles": [
+    "C:/Projects/ws/worktrees/kaarne/session-bd-n-si/tests/embedding_backfill_test.cpp",
+    "C:/Projects/ws/worktrees/kaarne/session-bd-n-si/scratch/cosine-ranges.txt"
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "turns": [
+    {
+      "index": 0,
+      "label": "Read the board and the mock layer",
+      "toolCalls": 6,
+      "groups": [
+        {
+          "tool": "Read",
+          "calls": 5,
+          "files": [
+            "web/api.js",
+            "web/views/orchestratorBoard.js"
+          ]
+        },
+        {
+          "tool": "Grep",
+          "calls": 1,
+          "files": []
+        }
+      ],
+      "questions": []
+    },
+    {
+      "index": 1,
+      "label": "Add the build-jobs and worktrees mock routes",
+      "toolCalls": 11,
+      "groups": [
+        {
+          "tool": "Edit",
+          "calls": 4,
+          "files": [
+            "web/api.js"
+          ]
+        },
+        {
+          "tool": "Write",
+          "calls": 3,
+          "files": [
+            "web/mock/build_jobs.json",
+            "web/mock/agent_worktrees.json",
+            "web/boardFixtures.test.mjs"
+          ]
+        },
+        {
+          "tool": "Bash",
+          "calls": 4,
+          "files": []
+        }
+      ],
+      "questions": []
+    }
+  ],
+  "counts": {
+    "turns": 2,
+    "toolCalls": 17,
+    "filesTouched": 4
+  }
+}

@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Rail, next, pinned (mock-up)</title>
+<link rel="stylesheet" href="site-mock.css">
+<script src="site-shell.js"></script>
+</head>
+<body>
+<img id="site-pic" src="site-mock.png" width="120" height="80" alt="the mock-up's picture">
+<h1 id="site-heading">Rail, next, pinned</h1>
+<p>A page of the SITE-MOCKUPS kind: a sibling stylesheet, a sibling picture and a script. In the viewer's Balanced mode the page has the colour and the picture; the script does not run.</p>
+<script>
+  document.documentElement.style.background = 'rgb(255, 0, 0)';
+  try { window.parent.postMessage('site-mock-script-ran', '*'); } catch (e) { /* none */ }
+</script>
+</body>
+</html>

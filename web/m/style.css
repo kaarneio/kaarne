@@ -1,0 +1,1222 @@
+@charset "utf-8";
+/* web/m/style.css — phone layout for web/m.html.
+ *
+ * Loaded AFTER ../style.css, which stays read-only: colours, buttons, cards,
+ * badges, notices, the kit's dialog and toast all come from there. This file
+ * only lays things out for a 360 px wide touch screen.
+ *
+ * Old-browser rules (the Sailfish browser is an older Gecko of
+ * unknown version): flexbox only (no grid), no CSS nesting, no :has(), no
+ * container queries, no min()/max()/clamp(), no `inset`, no `gap` on flex
+ * (margins instead). Every newer value is declared AFTER a plain fallback, so
+ * a browser that does not know it drops that one line and keeps the fallback:
+ *   height: 100vh;  then  height: 100dvh  (via html.m-dvh, set by a feature test)
+ *   padding-bottom: 0;  then  padding-bottom: env(safe-area-inset-bottom)
+ */
+
+html, body.m-app {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+body.m-app {
+  margin: 0;
+  height: 100vh;
+  font-size: 15px;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+/* dvh tracks the browser's collapsing address bar; html.m-dvh is added by
+   app.js only when CSS.supports('height','100dvh'). */
+html.m-dvh body.m-app { height: 100dvh; }
+
+body.m-app #app {
+  height: 100%;
+  width: 100%;
+}
+
+/* --- the shell: top bar, optional banner and segments, scrolling page, tab bar -- */
+
+.m-shell {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
+  background: var(--page);
+}
+.m-hidden { display: none !important; }
+
+/* Top bar: 44 px of content plus the top inset. The back and status buttons are
+   48 x 48 touch targets; their margins pull the extra 4 px back into the bar. */
+.m-topbar {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  height: 44px;
+  padding: 0 4px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+.m-topbar { box-sizing: content-box; padding-top: 0; padding-top: env(safe-area-inset-top); }
+
+.m-back {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  min-width: 48px;
+  height: 48px;
+  margin: -2px 0;
+  font-size: 32px;
+  line-height: 1;
+  color: var(--text-primary);
+}
+.m-back:hover { text-decoration: none; }
+
+.m-title {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0 8px;
+  font-size: 17px;
+  font-weight: 650;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.m-actions { flex: 0 0 auto; display: flex; align-items: center; }
+.m-actions .btn { margin-left: 4px; }
+
+.m-dot {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  min-width: 48px;
+  height: 48px;
+  margin: -2px 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+}
+.m-dot-glyph { font-size: 18px; line-height: 1; }
+.m-dot-fresh .m-dot-glyph { color: var(--status-good); }
+.m-dot-late .m-dot-glyph { color: var(--status-warning); }
+.m-dot-offline .m-dot-glyph { color: var(--status-critical); }
+
+.m-banner {
+  flex: 0 0 auto;
+  padding: 6px 12px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--text-primary);
+  background: var(--accent-wash);
+  border-bottom: 1px solid var(--status-critical);
+}
+
+/* "The server was updated" under the connection banner — quiet, one Reload button, 44px tap target. */
+.m-version-notice {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 12px;
+  font-size: 13px;
+  color: var(--text-primary);
+  background: var(--accent-wash);
+  border-bottom: 1px solid var(--border);
+}
+.m-version-notice[hidden] { display: none; }
+.m-version-notice-text { min-width: 0; overflow-wrap: anywhere; }
+.m-version-notice-reload { flex: 0 0 auto; min-height: 44px; }
+
+/* Inbox tab: Threads | Feed. */
+.m-segments {
+  flex: 0 0 auto;
+  display: flex;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+.m-seg {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  border-bottom: 3px solid transparent;
+}
+.m-seg:hover { text-decoration: none; }
+.m-seg-active { color: var(--accent); border-bottom-color: var(--accent); }
+.m-seg-count {
+  min-width: 18px;
+  margin-left: 6px;
+  padding: 0 5px;
+  border-radius: 9px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-size: 11px;
+  line-height: 18px;
+  text-align: center;
+}
+
+/* The page: the only part that scrolls, and only vertically. */
+.m-main {
+  flex: 1 1 auto;
+  min-height: 0;
+  min-width: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  padding: 12px;
+}
+.m-page { min-width: 0; max-width: 100%; }
+.m-page img, .m-page svg, .m-page video { max-width: 100%; height: auto; }
+/* Wide content (tables, code) scrolls sideways inside its own box. */
+.m-page pre, .m-page table { max-width: 100%; overflow-x: auto; display: block; }
+.m-page .card { margin-bottom: 12px; }
+.m-page .loading-card { min-height: 160px; }
+
+/* Tab bar: 56 px of content plus the bottom inset; four equal targets. */
+.m-tabbar {
+  flex: 0 0 auto;
+  display: flex;
+  box-sizing: content-box;
+  height: 56px;
+  padding-bottom: 0;
+  padding-bottom: env(safe-area-inset-bottom);
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+}
+.m-shell-pair .m-tabbar,
+.m-shell-pair .m-dot,
+.m-shell-pair .m-segments { display: none; }
+
+.m-tab {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 56px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 600;
+}
+.m-tab:hover { text-decoration: none; }
+.m-tab-active { color: var(--accent); background: var(--accent-wash); }
+.m-tab-icon { position: relative; display: block; width: 24px; height: 24px; }
+.m-tab-label {
+  max-width: 100%;
+  margin-top: 2px;
+  padding: 0 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.m-tab-badge {
+  position: absolute;
+  top: -6px;
+  left: 14px;
+  min-width: 18px;
+  padding: 0 5px;
+  border-radius: 9px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-size: 11px;
+  line-height: 18px;
+  text-align: center;
+}
+
+/* --- the kit at 360 px (layout only; the kit's own files are untouched) --- */
+
+body.m-app .btn { min-height: 48px; }
+.m-wide-btn { display: block; width: 100%; margin-top: 8px; }
+body.m-app input[type="text"], body.m-app input[type="password"], body.m-app input[type="search"], body.m-app select {
+  max-width: 100%;
+  min-height: 48px;
+  font-size: 16px; /* 16 px stops a phone browser zooming the page on focus */
+}
+body.m-app textarea { font-size: 16px; }
+.m-code-input { text-transform: uppercase; letter-spacing: 2px; }
+.m-pair .field-help { max-width: 100%; }
+
+/* dialog.js: modal() and confirm() */
+body.m-app .modal-overlay {
+  top: 0; right: 0; bottom: 0; left: 0; /* the kit's `inset: 0` needs a newer engine */
+  padding: 12px;
+  align-items: flex-end; /* a bottom sheet, within thumb reach */
+}
+body.m-app .modal-dialog {
+  max-width: 100%;
+  max-height: 100%;
+  overflow-y: auto;
+  padding: 16px;
+}
+body.m-app .modal-close { min-width: 48px; min-height: 48px; font-size: 28px; }
+body.m-app .ui-confirm-actions { justify-content: stretch; }
+body.m-app .ui-confirm-actions .btn { flex: 1 1 120px; }
+
+/* dialog.js: toast() — above the tab bar, full width. */
+body.m-app .ui-toast-region {
+  /* UX-NOTICES: the desktop stack is top-centred; the phone keeps its bottom dock above the tab bar. */
+  top: auto;
+  transform: none;
+  width: auto;
+  left: 8px;
+  right: 8px;
+  bottom: 64px;
+  bottom: calc(64px + env(safe-area-inset-bottom));
+  max-width: none;
+}
+body.m-app .ui-toast-close { width: 48px; height: 48px; margin: -12px -12px -12px 0; font-size: 22px; }
+
+/* === inbox/feed/questions === (views: inbox.js, notifications.js, questions.js)
+   Flexbox only, no gap, no nesting, no :has(). Layout only: colours and the
+   kit's own components come from ../style.css. */
+
+/* Thread list: the desktop's threadRowNode(), laid out for a phone. The identity
+   block ("Role · title") moves above the badges, the preview takes two lines, the
+   origin links (desktop hashes) are hidden, and the whole row is one tap target
+   (the head's ::after covers the row). */
+.m-threads { list-style: none; margin: 0; padding: 0; }
+.m-thread-row {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 48px;
+  padding: 12px 4px;
+  border-bottom: 1px solid var(--hairline);
+}
+.m-thread-row .inbox-sender { order: -1; margin: 0 0 4px; font-size: 15px; }
+.m-thread-row .inbox-sender-meta,
+.m-thread-row .inbox-thread-origin { display: none; }
+.m-thread-row .inbox-sender-role { color: var(--text-primary); }
+.m-thread-row .task-row-head { align-items: center; cursor: pointer; }
+.m-thread-row .task-row-head > .badge { margin-right: 6px; }
+.m-thread-row .task-row-head::after {
+  content: '';
+  position: absolute;
+  top: 0; right: 0; bottom: 0; left: 0;
+}
+.m-thread-row .inbox-thread-preview {
+  order: 3;
+  flex: 1 1 100%;
+  min-width: 0;
+  margin-top: 4px;
+  white-space: normal;
+  overflow: hidden;
+  text-overflow: clip;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  max-height: 2.9em;
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+}
+.m-thread-row .task-row-head > .small { margin-left: auto; order: 2; }
+.m-thread-ws { order: 4; margin-top: 2px; font-size: 12px; }
+
+/* One thread */
+.m-thread-page { display: flex; flex-direction: column; }
+.m-messages-slot { flex: 1 1 auto; min-width: 0; }
+.m-messages .inbox-message { max-width: 100%; overflow-wrap: break-word; word-wrap: break-word; }
+.m-messages .inbox-message-text { white-space: pre-wrap; }
+.m-sender { margin-bottom: 8px; }
+.m-sender-toggle {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 48px;
+  padding: 0 4px;
+  border: 0;
+  border-bottom: 1px solid var(--hairline);
+  background: none;
+  font: inherit;
+  font-weight: 650;
+  text-align: left;
+  color: var(--text-primary);
+  cursor: pointer;
+}
+.m-sender-line { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.m-sender-caret { flex: 0 0 auto; margin-left: 8px; color: var(--text-muted); }
+.m-sender-details { padding: 8px 4px; overflow-wrap: break-word; word-wrap: break-word; }
+.m-sender-details div { margin-bottom: 4px; }
+.m-state-err { margin-bottom: 8px; }
+.m-state-err:empty { display: none; }
+
+/* A page whose last element is a bar fixed to the bottom: the page fills the area
+   (flex column), so the bar sits at the bottom even when the content is short. */
+.m-fill { display: flex; flex-direction: column; min-height: 100%; }
+.m-fill > .m-thread-page { flex: 1 1 auto; min-height: 0; }
+.m-fill > .m-answerbar,
+.m-thread-page > .m-reply-slot { margin-top: auto; }
+
+/* Fixed to the bottom of the page while the messages scroll above it. */
+.m-reply-slot,
+.m-answerbar {
+  position: -webkit-sticky;
+  position: sticky;
+  bottom: -12px; /* the page has 12 px of padding */
+  margin-right: -12px;
+  margin-bottom: -12px;
+  margin-left: -12px;
+  padding: 8px 12px;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+}
+.m-reply { display: flex; align-items: flex-end; }
+.m-reply-input { flex: 1 1 auto; min-width: 0; width: 100%; box-sizing: border-box; resize: none; }
+.m-send-btn { flex: 0 0 auto; margin-left: 8px; min-width: 72px; }
+.m-reply-note { margin: 0; padding: 4px 0; }
+/* Attach button + pending-image strip in the reply bar (a tap-sized Attach). */
+.m-reply > .btn-small { flex: 0 0 auto; margin-left: 8px; min-height: 44px; }
+.m-reply-slot > .composer-attachments { margin-bottom: 6px; }
+.m-messages .message-attachment-image img,
+.m-channel-page .message-attachment-image img { max-height: 200px; max-width: 100%; }
+.m-send-fail { margin-top: 6px; color: var(--status-critical); font-weight: 600; }
+.m-retry {
+  min-height: 48px;
+  padding: 0 12px;
+  border: 1px solid var(--status-critical);
+  border-radius: 6px;
+  background: none;
+  font: inherit;
+  font-weight: 650;
+  color: var(--status-critical);
+  cursor: pointer;
+}
+
+/* Feed */
+.m-feed { list-style: none; margin: 0; padding: 0; }
+.m-feed-row { border-bottom: 1px solid var(--hairline); padding: 4px 0 8px; }
+.m-feed-head {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  padding: 8px 4px;
+  border: 0;
+  background: none;
+  font: inherit;
+  text-align: left;
+  color: var(--text-primary);
+  cursor: pointer;
+}
+.m-feed-meta { display: flex; flex-wrap: wrap; align-items: center; font-size: 12px; margin-bottom: 4px; }
+.m-feed-meta > * { margin-right: 8px; }
+.m-feed-kind { text-transform: uppercase; letter-spacing: 0.02em; color: var(--text-muted); font-weight: 650; }
+.m-feed-ws { padding: 0 6px; border: 1px solid var(--border); border-radius: 8px; }
+.m-feed-age { margin-left: auto; margin-right: 0 !important; }
+.m-feed-title { display: block; overflow-wrap: break-word; word-wrap: break-word; }
+.m-feed-unread .m-feed-title { font-weight: 650; }
+.m-unread-mark { color: var(--accent); }
+.m-feed-detail { padding: 0 4px; overflow-wrap: break-word; word-wrap: break-word; }
+.m-feed-detail p { margin: 4px 0; }
+.m-feed-dismiss { display: block; width: 100%; margin-top: 4px; }
+.m-feed-fail { margin: 4px 4px 0; color: var(--status-critical); font-weight: 600; }
+
+/* Questions */
+.m-q-list { list-style: none; margin: 0; padding: 0; }
+.m-q-row { border-bottom: 1px solid var(--hairline); }
+.m-q-link { display: block; min-height: 48px; padding: 12px 4px; color: var(--text-primary); }
+.m-q-link:hover { text-decoration: none; }
+.m-q-title { display: block; font-weight: 650; overflow-wrap: break-word; word-wrap: break-word; }
+.m-q-meta { display: flex; flex-wrap: wrap; align-items: center; margin-top: 6px; font-size: 12px; }
+.m-q-meta > * { margin-right: 10px; }
+.m-q-h { margin: 0 0 8px; font-size: 18px; overflow-wrap: break-word; word-wrap: break-word; }
+.m-q-body { margin: 12px 0; overflow-wrap: break-word; word-wrap: break-word; }
+.m-q-sub { display: block; margin: 12px 0 6px; font-size: 13px; font-weight: 650; color: var(--text-secondary); }
+.m-options { margin: 12px 0; }
+.m-option {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 48px;
+  margin: 0 0 8px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  font: inherit;
+  text-align: left;
+  color: var(--text-primary);
+  cursor: pointer;
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+}
+.m-option-picked { border: 2px solid var(--accent); background: var(--accent-wash); padding: 11px; }
+.m-option-static { cursor: default; }
+.m-option-label { display: block; font-weight: 650; }
+.m-option-label .rec-tag, .m-option .chosen-tag { margin-left: 8px; }
+.m-option-body { display: block; margin-top: 4px; color: var(--text-secondary); font-weight: 400; }
+.m-q-box { display: block; }
+.m-answer-input { display: block; width: 100%; box-sizing: border-box; resize: vertical; }
+.m-q-hint { min-height: 0; margin-top: 6px; color: var(--status-warning); font-weight: 600; }
+.m-proposal { margin: 0 0 8px; }
+.m-proposal-body { overflow-wrap: break-word; word-wrap: break-word; }
+.m-proposal.accepted { border-color: var(--status-good); }
+.m-ruling { overflow-wrap: break-word; word-wrap: break-word; }
+/* QUESTION-IMAGES: the images of a question, its ruling and each proposal (thumbnails, a tap opens the full image) */
+.m-q-images { margin: 8px 0 12px; }
+.m-q-images .message-attachments { margin-top: 0; }
+.m-q-images .message-attachment-image img { max-height: 160px; max-width: 100%; }
+.m-proposal > .m-q-images, .m-ruling + .m-q-images { margin-top: 8px; }
+.m-answer-btn { display: block; width: 100%; }
+.m-confirm { display: block; overflow-wrap: break-word; word-wrap: break-word; }
+.m-confirm-line { display: block; margin-bottom: 8px; }
+.m-confirm-q { font-weight: 650; }
+.m-confirm-text { white-space: pre-wrap; max-height: 40vh; overflow-y: auto; }
+/* === end M5 === */
+
+/* The status sheet. */
+.m-status-list { margin: 0 0 8px; }
+.m-status-list dt { margin-top: 10px; font-size: 12px; color: var(--text-muted); }
+.m-status-list dd { margin: 2px 0 0; overflow-wrap: break-word; word-wrap: break-word; }
+
+/* === plans/ask === (m/plans.js and m/ask.js only; inbox/feed/questions has its own block) */
+
+/* Plans: the Active / Draft / Done chips. */
+.m-filters { display: flex; margin-bottom: 10px; }
+.m-filter {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 48px;
+  margin-right: 6px;
+  padding: 0 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font: inherit;
+  color: var(--text-primary);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  cursor: pointer;
+}
+.m-filter:last-child { margin-right: 0; }
+.m-filter-on { border-color: var(--accent); background: var(--accent-wash); font-weight: 650; }
+.m-filter .chip { border: 0; background: none; padding: 0; white-space: nowrap; }
+
+/* Plans: the list. A card is one link; the title wraps to two lines. */
+.m-plan-list .ui-card-link { display: block; color: inherit; margin-bottom: 12px; }
+.m-plan-list .ui-card-link:hover { text-decoration: none; }
+.m-plan-list .ui-card-title-row h2 {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.3;
+  max-height: 2.6em;
+  overflow: hidden;
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+.m-plan-list .ui-card-chips, .m-plan-summary .m-chip-row { display: flex; flex-wrap: wrap; align-items: center; margin-top: 6px; }
+.m-plan-list .ui-card-chips > *, .m-plan-summary .m-chip-row > * { margin-right: 6px; }
+.m-plan-list .ui-card-body > * { margin-top: 6px; }
+.m-plan-list .meter-row, .m-plan-summary .meter-row { display: flex; align-items: center; }
+.m-plan-list .meter-row .meter, .m-plan-summary .meter-row .meter { flex: 1 1 auto; margin-right: 8px; }
+.m-plan-meta { margin-top: 6px; overflow-wrap: break-word; word-wrap: break-word; }
+
+/* Plans: one plan. The segment bar runs edge to edge over the page's padding. */
+.m-plan-segs { margin: -12px -12px 12px; }
+button.m-seg {
+  padding: 0;
+  font: inherit;
+  font-weight: 600;
+  background: none;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  cursor: pointer;
+}
+button.m-seg.m-seg-active { border-bottom-color: var(--accent); }
+.m-seg-count-quiet { background: var(--border); color: var(--text-secondary); }
+.m-plan-summary-text { margin: 10px 0; overflow-wrap: break-word; word-wrap: break-word; white-space: pre-wrap; }
+
+.m-task-list { list-style: none; margin: 0; padding: 0; }
+.m-task { padding: 4px 0; border-bottom: 1px solid var(--border); min-width: 0; }
+.m-task-head {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 48px;
+  padding: 0;
+  font: inherit;
+  text-align: left;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+.m-task-head .badge { flex: 0 0 auto; }
+.m-task-title { flex: 1 1 auto; min-width: 0; margin-left: 8px; overflow-wrap: break-word; word-wrap: break-word; }
+.m-task-note, .m-task .task-close-note, .m-task .task-attestation { overflow-wrap: break-word; word-wrap: break-word; }
+.m-task-body { margin-top: 4px; padding: 8px 10px; background: var(--surface); border-radius: 8px; }
+.m-task-body-text { white-space: pre-wrap; overflow-wrap: break-word; word-wrap: break-word; }
+.m-load-error .btn { margin-top: 8px; }
+
+/* Plans: the document. Tables and code scroll inside their own box (the shell's
+   `.m-page pre, .m-page table` rule); the text wraps. */
+.m-plan-doc { min-width: 0; max-width: 100%; }
+.m-plan-doc .markdown-body { max-width: 100%; font-size: 15px; overflow-wrap: break-word; word-wrap: break-word; }
+.m-plan-doc .m-scroll-x { max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 0.6em 0; }
+/* ../style.css turns every table below 800 px into stacked cards (and the shell turns it into a
+   block box); a document table needs to stay a table, so both are undone inside markdown. */
+.m-plan-doc .markdown-body table, .m-ask-transcript .markdown-body table { display: table; width: auto; max-width: none; margin: 0; overflow: visible; border: 0; }
+.m-plan-doc .markdown-body thead, .m-ask-transcript .markdown-body thead { display: table-header-group; }
+.m-plan-doc .markdown-body tbody, .m-ask-transcript .markdown-body tbody { display: table-row-group; width: auto; }
+.m-plan-doc .markdown-body tr, .m-ask-transcript .markdown-body tr { display: table-row; width: auto; margin: 0; padding: 0; border: 0; background: none; }
+.m-plan-doc .markdown-body th, .m-plan-doc .markdown-body td,
+.m-ask-transcript .markdown-body th, .m-ask-transcript .markdown-body td {
+  display: table-cell; text-align: left; vertical-align: top; padding: 0.3em 0.6em;
+  border: 1px solid var(--hairline); overflow-wrap: break-word; word-wrap: break-word;
+}
+.m-plan-doc .markdown-body th, .m-plan-doc .markdown-body td { min-width: 6em; }
+.m-ask-transcript .markdown-body table { max-width: 100%; }
+
+/* Ask AI: the page is a column that does not scroll; the transcript box does. */
+.m-main > .m-ask-page { height: 100%; display: flex; flex-direction: column; min-height: 0; }
+.m-ask { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; height: 100%; }
+.m-ask-transcript { flex: 1 1 auto; min-height: 0; margin-bottom: 8px; padding: 8px; overflow-x: hidden; }
+.m-ask-transcript .transcript-body, .m-ask-transcript .transcript-pane { min-width: 0; max-width: 100%; }
+.m-ask-transcript .markdown-body { max-width: 100%; font-size: 15px; overflow-wrap: break-word; word-wrap: break-word; }
+.m-ask-transcript .transcript-user-message { max-width: 92%; overflow-wrap: break-word; word-wrap: break-word; }
+.m-ask-transcript .tool-call-block { max-width: 100%; min-width: 0; }
+.m-ask-transcript .tool-call-header { flex-wrap: wrap; }
+.m-ask-transcript .tool-call-name { overflow-wrap: anywhere; }
+/* A permission request is decided on the phone's own card under the transcript
+   (.m-perm, behind a confirmation), never by the pane's block: its buttons would post at once and
+   its edit-before-approve box is desktop-only (the server refuses updatedInput from a phone). */
+.m-ask-transcript .tool-call-output-slot > .actions { display: none; }
+.m-ask-transcript .permission-form .permission-edit-field,
+.m-ask-transcript .permission-form .actions,
+.m-ask-transcript .permission-form .permission-edit-error { display: none; }
+.m-perm { max-height: 40vh; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+.m-perm .notice { margin: 0 0 8px; }
+.m-perm-card { margin: 0 0 8px; padding: 8px 10px; border: 1px solid var(--status-warning); border-radius: 8px; background: var(--surface); min-width: 0; }
+.m-perm-head { display: flex; align-items: center; flex-wrap: wrap; min-width: 0; }
+.m-perm-head svg { flex: 0 0 auto; margin-right: 6px; color: var(--status-warning); }
+.m-perm-label { margin-right: 6px; font-weight: 650; }
+.m-perm-tool { min-width: 0; overflow-wrap: anywhere; word-break: break-all; }
+.m-perm-args { margin: 6px 0 8px; font-size: 13px; color: var(--text-secondary); overflow-wrap: anywhere; word-break: break-all; }
+.m-perm-actions { display: flex; }
+.m-perm-actions .btn { flex: 1 1 0; min-width: 0; }
+.m-perm-actions .btn + .btn { margin-left: 8px; }
+body.m-app .m-actions .m-new-chat { min-height: 40px; /* out-ranks body.m-app .btn (48 px): the bar content is 44 px */ margin: 0 2px 0 4px; padding: 0 10px; white-space: nowrap; }
+.m-ask-slot { flex: 0 0 auto; }
+.m-ask-slot .notice { margin: 0 0 8px; }
+.m-ask-composer-slot { flex: 0 0 auto; }
+.m-ask-composer { display: flex; align-items: flex-end; }
+.m-ask-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  box-sizing: border-box;
+  min-height: 48px;
+  max-height: 140px;
+  padding: 10px;
+  resize: none;
+  font-family: inherit;
+}
+.m-ask-send { flex: 0 0 auto; min-width: 72px; margin-left: 8px; }
+.m-ask-ended { margin: 8px 0; text-align: center; }
+.m-ask-fallback-bar { display: flex; align-items: center; margin-bottom: 8px; }
+.m-ask-fallback-bar > span { flex: 1 1 auto; min-width: 0; margin-right: 8px; }
+.m-ask-fallback-bar .btn { flex: 0 0 auto; }
+.m-ask-fallback-body { min-width: 0; }
+.m-ask-bubble { margin: 8px 0 8px auto; max-width: 92%; }
+.m-ask-tool { display: flex; align-items: center; margin: 6px 0; padding: 4px 8px; border: 1px solid var(--border); border-radius: 12px; font-size: 13px; color: var(--text-secondary); }
+.m-ask-tool .mono { margin-left: 6px; overflow-wrap: anywhere; }
+/* === end M6 === */
+
+/* === HOME ===
+   The phone landing page, #/home. Flexbox only, margins instead of gap, no min()/clamp():
+   same old-browser rules as the rest of this file. Every tap target is >= 48 px. */
+
+/* The title in the top bar goes home: a 48 px target inside the 44 px bar (as .m-back). */
+.m-title { min-height: 48px; line-height: 48px; margin-top: -2px; margin-bottom: -2px; cursor: pointer; }
+
+.m-home { min-width: 0; }
+.m-home-hello { margin: 0; font-size: 22px; font-weight: 650; line-height: 1.2; }
+.m-home-when { margin-top: 2px; font-size: 13px; color: var(--text-secondary); }
+.m-home-quote {
+  margin: 8px 0 0;
+  padding-left: 10px;
+  border-left: 3px solid var(--accent);
+  font-size: 13px;
+  font-style: italic;
+  line-height: 1.35;
+  color: var(--text-secondary);
+}
+.m-home-quote cite { font-style: normal; color: var(--text-muted); }
+.m-home-wait { display: flex; align-items: center; margin: 12px 0 0; font-size: 15px; font-weight: 650; }
+.m-home-wait .m-home-dot { margin-right: 8px; }
+.m-home-failed { margin: 10px 0 0; font-size: 12px; color: var(--text-muted); }
+
+.m-home-dot { flex: 0 0 auto; display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--baseline); }
+.m-home-dot-needs { background: var(--state-needs-you); box-shadow: var(--glow-needs-you); }
+.m-home-dot-working { background: var(--state-working, var(--accent)); }
+.m-home-dot-done { background: var(--status-good); }
+.m-home-dot-warn { background: var(--status-warning); }
+
+.m-home-badge {
+  display: inline-block;
+  padding: 0 6px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-size: 11px;
+  line-height: 18px;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+.m-home-badge-needs { border-color: var(--state-needs-you); color: var(--state-needs-you); }
+.m-home-badge-warn { border-color: var(--status-warning); }
+.m-home-badge-good { border-color: var(--status-good); }
+.m-home-chip {
+  display: inline-block;
+  max-width: 100%;
+  padding: 0 6px;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  background: var(--accent-wash);
+  font-size: 11px;
+  line-height: 18px;
+  color: var(--accent);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.m-home-panel { margin-top: 12px; border: 1px solid var(--hairline); border-radius: 8px; background: var(--surface); min-width: 0; }
+.m-home-panel-head { display: flex; align-items: center; min-height: 48px; padding: 0 10px; }
+.m-home-panel-title { flex: 0 0 auto; margin: 0 8px 0 0; font-size: 15px; font-weight: 650; white-space: nowrap; }
+.m-home-panel-sum { flex: 1 1 auto; min-width: 0; font-size: 12px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.m-home-count {
+  flex: 0 0 auto;
+  min-width: 20px;
+  margin-left: 8px;
+  padding: 0 6px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-size: 12px;
+  line-height: 20px;
+  text-align: center;
+  color: var(--text-secondary);
+}
+.m-home-panel-body { padding: 0 10px; border-top: 1px solid var(--hairline); min-width: 0; }
+.m-home-empty { margin: 0; padding: 12px 0; font-size: 13px; color: var(--text-muted); }
+.m-home-foot { margin: 0; padding: 8px 10px 10px; border-top: 1px solid var(--hairline); font-size: 12px; color: var(--text-muted); }
+
+.m-home-row {
+  display: flex;
+  align-items: flex-start;
+  min-height: 48px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--hairline);
+  color: inherit;
+}
+.m-home-row:last-child { border-bottom: 0; }
+.m-home-row:hover { text-decoration: none; }
+.m-home-row > .m-home-dot { margin: 6px 8px 0 0; }
+.m-home-row > .m-home-badge { margin: 2px 8px 0 0; min-width: 40px; text-align: center; }
+.m-home-row-main { flex: 1 1 auto; min-width: 0; }
+.m-home-row-title { display: block; line-height: 1.3; overflow-wrap: anywhere; }
+.m-home-unread { font-weight: 650; }
+.m-home-row-meta { display: flex; flex-wrap: wrap; align-items: center; margin-top: 4px; font-size: 12px; color: var(--text-muted); }
+.m-home-row-meta > * { margin: 0 8px 2px 0; }
+.m-home-row-right { flex: 0 0 auto; display: flex; flex-direction: column; align-items: flex-end; margin-left: 8px; }
+.m-home-age { margin-top: 4px; font-size: 11px; color: var(--text-muted); white-space: nowrap; }
+.m-home-chev { flex: 0 0 auto; margin-left: 8px; font-size: 18px; line-height: 1; color: var(--text-muted); }
+.m-home-row > .m-home-chev { margin-top: 4px; }
+
+.m-home-more {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 48px;
+  padding: 0 10px;
+  border: 0;
+  border-top: 1px solid var(--hairline);
+  background: none;
+  font: inherit;
+  font-weight: 600;
+  color: var(--accent);
+  text-align: left;
+  cursor: pointer;
+}
+.m-home-more:hover { text-decoration: none; }
+
+/* Inbox and Notifications: two tiles, side by side. */
+.m-home-tiles { display: flex; margin-top: 12px; }
+.m-home-tile {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 48px;
+  display: flex;
+  flex-direction: column;
+  padding: 8px 10px;
+  border: 1px solid var(--hairline);
+  border-radius: 8px;
+  background: var(--surface);
+  color: inherit;
+}
+.m-home-tile + .m-home-tile { margin-left: 8px; }
+.m-home-tile:hover { text-decoration: none; }
+.m-home-tile-needs { border-color: var(--state-needs-you); box-shadow: var(--glow-needs-you); }
+.m-home-tile-label { font-size: 11px; text-transform: uppercase; letter-spacing: .04em; color: var(--text-muted); }
+.m-home-tile-n { margin-top: 2px; font-size: 26px; font-weight: 650; line-height: 1.15; }
+.m-home-tile-note { margin-top: 2px; font-size: 12px; line-height: 1.3; color: var(--text-muted); }
+
+/* The workspace strip: one row of cards that scrolls sideways. */
+.m-home-strip-wrap { margin: 12px -12px 0; padding: 0 12px 4px; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.m-home-strip { display: flex; flex-wrap: nowrap; }
+.m-home-wcard {
+  flex: 0 0 200px;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  min-height: 48px;
+  margin-right: 8px;
+  padding: 8px 10px;
+  border: 1px solid var(--hairline);
+  border-left: 3px solid var(--baseline);
+  border-radius: 8px;
+  background: var(--surface);
+  font-size: 12px;
+  color: inherit;
+}
+.m-home-wcard:hover { text-decoration: none; }
+.m-home-wcard-needs { border-color: var(--state-needs-you); box-shadow: var(--glow-needs-you); }
+.m-home-wcard-top { display: flex; align-items: center; min-width: 0; }
+.m-home-wcard-name { flex: 1 1 auto; min-width: 0; margin-right: 6px; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.m-home-wcard-line { display: flex; align-items: center; margin-top: 3px; color: var(--text-muted); }
+.m-home-wcard-line .m-home-dot { margin-right: 6px; }
+
+.m-home-omitted { margin: 12px 0 4px; font-size: 12px; line-height: 1.35; color: var(--text-muted); }
+/* === end HOME === */
+
+/* === TASK EDIT (F10): the status select and the note box of an opened task === */
+.m-task-edit { margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--border); min-width: 0; }
+.m-task-edit-label { display: block; margin-bottom: 8px; min-width: 0; }
+.m-task-edit-label .m-q-sub { margin: 0 0 4px; }
+.m-task-status { display: block; width: 100%; box-sizing: border-box; min-width: 0; }
+.m-task-note-input { min-height: 72px; }
+.m-task-edit .m-q-hint { margin-top: 6px; }
+/* === end TASK EDIT === */
+
+/* === SESSIONS (card depth) ===
+   The read-only session list (#/sessions, m/sessions.js), one session (#/sessions/:id,
+   m/session.js), the Home panel's rows (they reuse the HOME row, badge, chip and dot), the
+   feed's "Open session" link and the Inbox sender's session link. Flexbox only, margins
+   instead of gap, no min()/clamp(), no sticky: the old-browser rules of this file. Every tap
+   target is >= 48 px. */
+.m-home-dot-failed { background: var(--status-critical); }
+.m-home-badge-working { border-color: var(--state-working, var(--accent)); color: var(--state-working, var(--accent)); }
+.m-home-badge-failed { border-color: var(--status-critical); color: var(--status-critical); }
+
+.m-ses { min-width: 0; }
+.m-ses-sum { margin: 0 0 8px; font-size: 13px; color: var(--text-muted); }
+.m-ses-chips { display: flex; flex-wrap: wrap; margin: 0 -3px 4px; }
+.m-ses-chip {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  margin: 0 3px 6px;
+  padding: 0 8px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  font: inherit;
+  font-size: 13px;
+  color: inherit;
+  cursor: pointer;
+}
+.m-ses-chip-on { border-color: var(--accent); background: var(--accent-wash); color: var(--accent); font-weight: 650; }
+.m-ses-chip-n { margin-left: 6px; padding: 0 6px; border-radius: 999px; background: var(--hairline); font-size: 11px; line-height: 18px; }
+.m-ses-group { margin-top: 8px; }
+.m-ses-group-title { display: flex; align-items: center; margin: 8px 0 0; font-size: 12px; font-weight: 650; letter-spacing: .04em; text-transform: uppercase; color: var(--text-muted); }
+.m-ses-group-n { margin-left: 8px; }
+.m-ses-group-body { border-top: 1px solid var(--hairline); }
+.m-ses-foot { margin: 12px 0 4px; font-size: 12px; line-height: 1.35; color: var(--text-muted); }
+
+.m-ses-head { padding: 10px; border: 1px solid var(--hairline); border-radius: 8px; background: var(--surface); }
+.m-ses-head-needs { border-color: var(--state-needs-you); box-shadow: var(--glow-needs-you); }
+.m-ses-title { margin: 0; font-size: 19px; font-weight: 650; line-height: 1.25; overflow-wrap: anywhere; }
+.m-ses-state { display: flex; align-items: center; flex-wrap: wrap; margin-top: 6px; font-size: 14px; }
+.m-ses-state .m-home-dot { margin-right: 8px; }
+.m-ses-state-detail { margin-left: 6px; color: var(--text-muted); }
+.m-ses-chips-line { margin-top: 8px; }
+.m-ses-card { margin-top: 12px; padding: 0 10px 10px; border: 1px solid var(--hairline); border-radius: 8px; background: var(--surface); min-width: 0; overflow-wrap: anywhere; }
+.m-ses-card-title { display: flex; align-items: center; flex-wrap: wrap; min-height: 40px; margin: 0; font-size: 12px; font-weight: 650; letter-spacing: .04em; text-transform: uppercase; color: var(--text-muted); }
+.m-ses-card p { margin: 0 0 8px; font-size: 14px; line-height: 1.4; }
+.m-ses-card > .m-home-more { margin: 0 -10px -10px; width: auto; }
+.m-ses-asks { border-color: var(--state-needs-you); }
+.m-ses-asks-n { margin-left: 8px; text-transform: none; letter-spacing: 0; }
+.m-ses-kv { margin-bottom: 6px; font-size: 13px; }
+.m-ses-k { display: block; color: var(--text-muted); }
+.m-ses-list { margin: 2px 0 0; padding-left: 18px; }
+.m-ses-paths { font-family: var(--font-mono, monospace); font-size: 12px; overflow-wrap: anywhere; }
+.m-ses-tiles { margin-top: 12px; }
+.m-ses-tiles-row { display: flex; }
+.m-ses-tiles-row + .m-ses-tiles-row { margin-top: 8px; }
+.m-ses-tile {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 8px 10px;
+  border: 1px solid var(--hairline);
+  border-radius: 8px;
+  background: var(--surface);
+}
+.m-ses-tile + .m-ses-tile { margin-left: 8px; }
+.m-ses-tile-label { font-size: 11px; text-transform: uppercase; letter-spacing: .04em; color: var(--text-muted); }
+.m-ses-tile-n { margin-top: 2px; font-size: 24px; font-weight: 650; line-height: 1.15; }
+.m-ses-tile-note { margin-top: 2px; font-size: 12px; line-height: 1.3; color: var(--text-muted); overflow-wrap: anywhere; }
+.m-ses-origin a { display: inline-block; min-height: 48px; line-height: 48px; font-weight: 600; }
+.m-ses-chain { display: flex; flex-wrap: wrap; align-items: center; font-size: 13px; }
+.m-ses-hop { display: inline-block; min-height: 48px; line-height: 48px; }
+.m-ses-hop-self { font-weight: 650; }
+.m-ses-sep { margin: 0 4px; color: var(--text-muted); }
+.m-ses-muted { color: var(--text-muted); }
+.m-ses-gone { margin: 0 0 8px; }
+
+/* The feed's expanded notify / watch row and the Inbox sender: the session link. */
+.m-feed-open { display: flex; align-items: center; min-height: 48px; font-weight: 600; }
+.m-feed-open-chev { margin-left: 6px; }
+.m-sender-session { display: inline-block; min-height: 48px; line-height: 48px; font-weight: 600; }
+/* === end SESSIONS === */
+
+/* === ASK AI PARITY: Resume, the sub-agent roster, the context-usage line === */
+/* The roster is the desktop's renderAgentRoster chips (web/style.css), kept to ONE line:
+   no wrapping, the strip scrolls sideways when the chips do not fit 360 px. */
+.m-ask-roster { flex: 0 0 auto; flex-wrap: nowrap; overflow-x: auto; margin: 0 0 6px; padding-bottom: 2px; -webkit-overflow-scrolling: touch; }
+.m-ask-roster .agent-roster-chip { flex: 0 0 auto; max-width: 70vw; }
+.m-ask-usage { flex: 0 0 auto; margin: 0 0 6px; text-align: right; }
+.m-ask-usage:empty { display: none; }
+.m-ask-ended-panel { display: flex; flex-direction: column; align-items: stretch; }
+.m-ask-ended-panel .m-ask-resume { width: 100%; }
+.m-ask-resume-msg { margin-top: 8px; }
+.m-ask-resume-msg:empty { display: none; }
+.m-ask-resume-msg .notice { margin: 0; }
+/* === end ASK AI PARITY === */
+
+/* === ASK AI ABOUT AN ITEM === */
+.m-ask-about-btn { display: inline-flex; align-items: center; justify-content: center; margin: 8px 0 0; }
+.m-ask-about-btn .icon { margin-right: 6px; }
+.m-plan-ask { margin: 0 0 8px; }
+.m-plan-ask:empty { display: none; }
+.m-task-ask { margin: 0 0 8px; }
+.m-task-ask:empty { display: none; }
+/* === end ASK AI ABOUT AN ITEM === */
+
+/* === CHANNELS (packed cards) ===
+   The Inbox list's Direct / Channels groups, the channel card and the channel page. Flexbox only, margins
+   instead of gap, no grid, no nesting, no :has() (the file's old-browser rules). Colours and the kit's
+   badges come from ../style.css. */
+.m-group { min-width: 0; }
+.m-group-head {
+  display: flex;
+  align-items: center;
+  margin: 14px 4px 6px;
+  font-size: 12px;
+  font-weight: 650;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+.m-group-count {
+  margin-left: 8px;
+  padding: 0 6px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-size: 11px;
+  line-height: 18px;
+  letter-spacing: 0;
+}
+.m-group-mention { margin-left: 8px; letter-spacing: 0; text-transform: none; }
+.m-group-empty { margin: 0; padding: 8px 4px; font-size: 13px; }
+.m-join-err,
+.m-channel-err { margin: 0 4px 6px; color: var(--status-critical); font-size: 13px; }
+.m-join-err:empty,
+.m-channel-err:empty { display: none; }
+
+/* Two cards to a row where the phone is wide enough, one where it is not. */
+.m-channels { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; }
+.m-channel-card {
+  position: relative;
+  box-sizing: border-box;
+  width: 49%;
+  min-width: 0;
+  margin: 0 2% 8px 0;
+  padding: 8px 10px;
+  border: 1px solid var(--hairline);
+  border-left: 3px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  overflow: hidden;
+}
+.m-channel-card:nth-child(2n) { margin-right: 0; }
+.m-channel-needs { border-left-color: var(--state-needs-you); }
+.m-channel-away { opacity: 0.85; }
+.m-channel-top { display: flex; align-items: baseline; min-width: 0; }
+.m-channel-open {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-weight: 650;
+  color: var(--text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.m-channel-open:hover { text-decoration: none; }
+.m-channel-open::after { content: ''; position: absolute; top: 0; right: 0; bottom: 0; left: 0; }
+.m-channel-chips { display: flex; flex-wrap: wrap; align-items: center; margin-top: 4px; }
+.m-channel-chips > * { margin: 0 4px 4px 0; }
+.m-channel-chips .channel-join-btn { position: relative; z-index: 1; min-height: 44px; padding: 0 14px; }
+.m-channel-line {
+  margin-top: 4px;
+  font-size: 13px;
+  color: var(--text-secondary);
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  max-height: 2.9em;
+}
+.m-channel-ws { margin-top: 4px; font-size: 12px; }
+@media (max-width: 339px) {
+  .m-channel-card { width: 100%; margin-right: 0; }
+}
+
+/* One channel: the thread page's layout with a topic line and a Load older button. */
+.m-channel-topic { margin: 0 0 2px; font-weight: 600; overflow-wrap: break-word; word-wrap: break-word; }
+.m-channel-meta { margin: 0 0 8px; }
+.m-channel-older { text-align: center; }
+.m-load-older { min-height: 44px; margin: 0 0 8px; }
+.m-messages .channel-post-head { flex-wrap: wrap; }
+.m-messages .channel-post-own { border-left: 3px solid var(--accent); }
+.m-messages .channel-post-mentions-me { border-left: 3px solid var(--state-needs-you); }
+.m-channel-page .channel-post-session { display: inline-block; min-height: 44px; line-height: 44px; }
+.m-unresolved-mentions,
+.m-ignored-mentions { margin: 6px 0 0; }
+.m-participants-slot:empty { display: none; }
+.m-participants-slot .inbox-participants { margin: 0 4px 8px; }
+
+/* The @ dropdown (a body-level popup, views/mentionDropdown.js). The page's CSP (style-src 'self')
+   drops the inline `style` that script sets to float it over the caret, so on the phone it is a
+   sheet under the top bar instead: always on screen, whatever the soft keyboard does. Rows a finger
+   can hit. */
+.m-app .mention-dropdown {
+  position: fixed;
+  top: 52px;
+  right: 8px;
+  left: 8px;
+  transform: none;
+  max-width: none;
+  min-width: 0;
+  max-height: 40%;
+  -webkit-overflow-scrolling: touch;
+}
+.m-app .mention-dropdown-row { min-height: 44px; box-sizing: border-box; }
+/* === end CHANNELS === */
+
+/* THREADS-PAGE — the phone twin of the Threads page
+   (m/inbox.js, m/notifications.js): the list's groups as the kit's panel markup over the desktop's list cards, a thread / a channel as
+   post cards, the reply bar a strip. The ladder's paint comes from ../style.css's V2-BASE under the cards-v2 cards-v3 the phone page
+   roots carry (the groups' header rule, the state cards' surface, edge and corner shadow); this block is the phone's own lines under
+   this file's old-browser rules: flexbox and margins, no gap, no grid, no :has(). The shell (top bar, segments, tab bar) is chrome
+   and is not touched. */
+/* the groups: flow panels, one column, no height of their own; the body draws no scroll box (the shadows stay whole) */
+.m-threads-list .m-group.panel { min-height: 0; margin: 0 0 14px; }
+.m-threads-list .m-group.panel > .panel-body { overflow: visible; padding: 8px 0 2px; }
+.m-threads-list .panel-header { min-height: 32px; }
+.m-threads-list .panel-header > * + * { margin-left: 8px; }
+.m-threads-list .panel-summary { font-size: 12px; }
+/* the cards of a group: full width, stacked by margins */
+.m-threads-list .inbox-card-list { display: block; list-style: none; margin: 0; padding: 0; }
+.m-threads-list .inbox-card-list > li + li { margin-top: 8px; }
+/* a thread card: the kit state card (V2-BASE paints it a leaf); the title is the link and its ::after covers the card */
+.m-threads-list .m-thread-row { display: block; position: relative; min-height: 48px; margin: 0; padding: 8px 10px; }
+.m-thread-open { color: inherit; text-decoration: none; }
+.m-thread-open:hover { text-decoration: none; }
+.m-thread-open::after { content: ''; position: absolute; top: 0; right: 0; bottom: 0; left: 0; }
+.m-threads-list .card--state-title { font-weight: 650; }
+.m-threads-list .card--state-dot { margin-right: 6px; }
+.m-threads-list .card--state-meta { margin-left: 6px; font-size: 12px; }
+.m-threads-list .card--state-chips { display: block; margin: 4px 0 0; }
+.m-threads-list .card--state-chips > * { margin: 0 4px 4px 0; }
+/* its body: rows — LAST · WITH — a short uppercase label, then the text; no box */
+.m-threads-list .card--state-line { margin-top: 2px; font-family: inherit; color: var(--text-secondary); white-space: normal; overflow: visible; }
+.m-threads-list .inbox-card-row { display: flex; align-items: baseline; padding: 3px 0; font-size: 13px; }
+.m-threads-list .inbox-card-k { flex: 0 0 44px; margin-right: 8px; font-size: 11px; font-weight: 650; letter-spacing: 0.04em; text-transform: uppercase; color: var(--text-muted); }
+.m-threads-list .inbox-card-v { flex: 1 1 auto; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; overflow-wrap: break-word; word-wrap: break-word; }
+.m-threads-list .inbox-card-v > * { margin: 0 6px 2px 0; }
+.m-threads-list .inbox-card-last { flex: 1 1 100%; min-width: 0; color: var(--text-primary); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; max-height: 2.9em; }
+.m-threads-list .inbox-card-v .inbox-participant-chip { font-size: 11px; }
+.m-threads-list .inbox-card-meta { font-size: 12px; }
+.m-threads-list .inbox-card-ws { margin-left: auto; margin-right: 0; font-size: 11px; }
+/* a channel card: the same paint, still packed two to a row (the CHANNELS block above sizes it); the state edge from the kit */
+.m-threads-list .m-channel-card { border-left-color: var(--text-muted); }
+.m-threads-list .m-channel-card.card--state-needs-you { border-left-color: var(--state-needs-you); }
+.m-threads-list .m-channel-top .card--state-title { font-weight: 650; }
+/* a thread / a channel: the sender line is the heading and carries the state badge */
+.m-sender-toggle > .badge { flex: 0 0 auto; margin-left: 8px; }
+/* the posts: the desktop's post cards — a leaf (V2-BASE: surface, hairline, the corner shadow), full width, stacked by margins,
+   their 3px edge the author and the attention: person = baseline (the own post too), agent = accent, new / mentions you =
+   needs-you, deleted = hairline; the header line glyph · author · title · id · chips · time */
+.m-thread-page .m-messages { gap: 0; }
+.m-thread-page .m-messages > .inbox-post + .inbox-post { margin-top: 8px; }
+.m-thread-page .m-messages .inbox-post { max-width: 100%; margin-left: 0; margin-bottom: 0; padding: 8px 10px; background: var(--surface); border-left: 3px solid var(--baseline); outline: 0; }
+.m-thread-page .m-messages .inbox-post[data-kind="agent"] { border-left-color: var(--accent); }
+.m-thread-page .m-messages .inbox-post[data-unread="true"],
+.m-thread-page .m-messages .inbox-post.channel-post-mentions-me { border-left-color: var(--state-needs-you); }
+.m-thread-page .m-messages .inbox-post[data-deleted="true"] { border-left-color: var(--hairline); }
+.m-thread-page .inbox-post-head { display: flex; flex-wrap: wrap; align-items: center; margin-bottom: 4px; }
+.m-thread-page .inbox-post-head > * { margin-right: 6px; }
+.m-thread-page .inbox-post-glyph { font-size: 0.7em; line-height: 1; color: var(--baseline); }
+.m-thread-page .inbox-post-glyph-agent { color: var(--accent); }
+.m-thread-page .inbox-post-head > .inbox-post-time { margin-left: auto; margin-right: 0; white-space: nowrap; }
+/* a post's attachments: the inset (V2-BASE: --well, no border); nothing framed inside it */
+.m-thread-page .inbox-post .inbox-post-att { margin-top: 6px; padding: 6px 8px; }
+.m-thread-page .inbox-post-att .message-attachments { margin-top: 0; }
+.m-thread-page .inbox-post-att .message-attachment-image img { border: 0; max-height: 120px; }
+.m-thread-page .inbox-post-att .message-attachment-file,
+.m-thread-page .inbox-post-att .message-attachment-failed { border: 0; background: transparent; padding: 2px 0; }
+/* the reply / post bar is the strip pinned above the tab bar: --page and a hairline instead of --surface and --border */
+.m-reply-slot.m-strip { background: var(--page); border-top: 1px solid var(--hairline); }
+/* end THREADS-PAGE */
+/* SESSION-STATE-COLOURS (phone) */
+/* idle = the quiet baseline dot (the base .m-home-dot); sleeping = the violet of the codex chip (--state-provider). */
+.m-home-dot-sleeping { background: var(--state-provider); }
+.m-home-badge-sleeping { border-color: var(--state-provider); color: var(--state-provider); }
+/* end SESSION-STATE-COLOURS */
+
+/* PHONE-CARD-LADDER — the phone twin on the card ladder (V2-BASE §3, §4, §9.2;
+   V2-BASE R1–R6): Home, Questions, Plans, Ask AI, Sessions, Session and Pair. The shell mounts every view into .m-page with the root classes
+   "cards-v2 cards-v3" (m/app.js), so web/style.css's V2-BASE — read-only for the phone — already paints the kit's own nodes inside it (.card,
+   .notice, .panel); this block is the phone's own lines for the .m-* classes V2-BASE does not know, under this file's old-browser rules: flexbox
+   and margins, no gap, no grid, no :has(), no min() / max() / clamp(), no inset, no inline style, every newer value after a plain fallback.
+   Because V2-BASE's rules lean on :is() / :has() / gap, an old engine drops them whole; nothing below depends on one.
+   THE LADDER on the phone:  L0 the page · L1 a heading over a list (the Home panels, the Sessions groups, the Ask AI transcript) — transparent, no
+   frame, no divider · L2 a leaf — --surface + 1px --hairline on four sides + --r-sm + the corner shadow, its state a 3px bar on the left edge
+   (needs-you adds the glow; never a coloured frame) · L3 an inset — --well, no border (an opened task) · L4 a row — no paint, a hairline between
+   rows. A control (badge, chip, button, input, option) keeps its own frame: card → control = one frame.
+   HEADERS (V2-BASE R3): the L1 headings read the --hdr-* tokens V2-BASE sets on the .cards-v3 root from html[data-headers] — always ★ = the
+   --faint strip at all times, hidden = a hairline rule under the heading. The phone's panels do not collapse, so the collapsed strip is not reached.
+   CHROME: .m-topbar, .m-banner, .m-segments (the shell's), .m-tabbar are outside .m-page and are not touched here; the
+   content bars that look like chrome — .m-plan-segs, .m-answerbar, the Ask AI composer, .m-filters — are strips on --page with a hairline rule. */
+
+/* ---- the leaves: every L2 card of the phone's own markup ---- */
+.cards-v3 .m-home-tile,
+.cards-v3 .m-home-wcard,
+.cards-v3 .m-ses-head,
+.cards-v3 .m-ses-card,
+.cards-v3 .m-ses-tile,
+.cards-v3 .m-plan-summary,
+.cards-v3 .m-perm-card {
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-sm);
+  box-shadow: var(--card-shadow);
+}
+/* state = a bar on the card's left edge; the other three sides stay the hairline */
+.cards-v3 .m-home-wcard,
+.cards-v3 .m-ses-head { border-left: 3px solid var(--baseline); }
+.cards-v3 .m-perm-card { border-left: 3px solid var(--status-warning); }
+.cards-v3 .m-home-tile-needs,
+.cards-v3 .m-home-wcard-needs,
+.cards-v3 .m-ses-head-needs,
+.cards-v3 .m-ses-asks {
+  border-color: var(--hairline);
+  border-left: 3px solid var(--state-needs-you);
+}
+.cards-v3 .m-home-tile-needs,
+.cards-v3 .m-home-wcard-needs,
+.cards-v3 .m-ses-head-needs { box-shadow: var(--glow-needs-you), var(--card-shadow); }
+.cards-v3 .m-plan-summary { padding: 8px 10px; min-width: 0; }
+
+/* ---- Home: a panel is an L1 heading over L4 rows ---- */
+.cards-v3 .m-home-panel { margin-top: 14px; background: transparent; border: 0; border-radius: 0; box-shadow: none; }
+.cards-v3 .m-home-panel-head {
+  padding: 0 8px;
+  background: var(--hdr-bg);
+  border-bottom: 1px solid var(--hdr-rule);
+  border-radius: var(--hdr-r);
+}
+.cards-v3 .m-home-panel-body { padding: 0 4px; border-top: 0; }
+.cards-v3 .m-home-row { padding: 9px 4px; }
+.cards-v3 .m-home-panel .m-home-foot { padding: 8px 4px 10px; }
+.cards-v3 .m-home-panel .m-home-more { padding: 0 4px; }
+.cards-v3 .m-home-empty { padding: 12px 4px; }
+/* the workspace strip scrolls sideways: its box would cut the leaves' shadow, so it keeps room for it */
+.cards-v3 .m-home-strip-wrap { margin: 8px -12px 0; padding: 4px 12px 18px; }
+.cards-v3 .m-home-wcard { margin-bottom: 0; }
+
+/* ---- Questions: the ruling and the proposals are leaves; the options stay card-shaped CONTROLS; the answer bar is a content strip ---- */
+.cards-v3 .m-proposal.accepted { border-color: var(--hairline); border-left: 3px solid var(--status-good); }
+.cards-v3 .m-ruling { border-left: 3px solid var(--state-done); }
+.cards-v3 .m-answerbar { background: var(--page); border-top: 1px solid var(--hairline); }
+
+/* ---- Plans: the filters are a strip, the list rows are leaves (V2-BASE paints the kit card), the tasks are L4, an opened task an inset ---- */
+.cards-v3 .m-filters { margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--hairline); }
+.cards-v3 .m-plan-list .ui-card-title-row > h2 { font-size: 16px; font-weight: 650; }
+.cards-v3 .m-plan-segs { background: var(--page); border-bottom: 1px solid var(--hairline); }
+.cards-v3 .m-task { border-bottom: 1px solid var(--hairline); }
+.cards-v3 .m-task-body { background: var(--well); border-radius: var(--r-sm); }
+.cards-v3 .m-task-edit { border-top: 1px solid var(--hairline); }
+/* a document's table header reads as the document wrote it, not as a card-system label */
+.cards-v3 .markdown-body th { text-transform: none; letter-spacing: 0; font-size: inherit; font-weight: 650; color: inherit; }
+
+/* ---- Ask AI: the transcript is an unframed L1, a tool call an L2 leaf with its bar, the permission card a leaf with the warning bar,
+   the composer a strip. The boxes that scroll keep a little room so the shadows of their leaves are not cut off at the sides. ---- */
+.cards-v3 .m-ask-transcript { padding: 4px 8px 8px; background: transparent; border: 0; border-radius: 0; box-shadow: none; }
+.cards-v3 .m-ask-transcript .tool-call-block {
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  border-left: 3px solid var(--baseline);
+  border-radius: var(--r-sm);
+  box-shadow: var(--card-shadow);
+}
+.cards-v3 .m-perm { padding: 0 8px 12px; }
+.cards-v3 .m-ask-composer-slot { padding-top: 8px; border-top: 1px solid var(--hairline); }
+
+/* ---- Sessions: the group titles are L1 headings (the same Headers mapping as Home), the rows L4 (the HOME row), the cards leaves ---- */
+.cards-v3 .m-ses-group-title {
+  min-height: 36px;
+  margin-top: 12px;
+  padding: 0 8px;
+  background: var(--hdr-bg);
+  border-bottom: 1px solid var(--hdr-rule);
+  border-radius: var(--hdr-r);
+}
+.cards-v3 .m-ses-group-body { border-top: 0; padding: 0 4px; }
+/* end PHONE-CARD-LADDER */
+/* SESSION-CANVAS (phone) */
+/* A tool call on the phone's Ask page read the
+   legacy body (--page + a hairline on four sides) — a frame inside the card. The same reading as the desktop session page:
+   the card's ▸ Input / ▸ Output sections are its insets (--well, no border), what they open is no second inset,
+   a diff inside one is no frame; a body outside a section (a permission's command or message) is the inset itself. This file's
+   old-browser rules hold: no :has(), no :is(), no gap, no grid. NOT done here: the state edge by status (the desktop reads it with
+   :has(), which this file may not use) — the phone card keeps its --baseline edge until the tool-call block carries a state
+   class. */
+.cards-v3 .m-ask-transcript .tool-call-body { background: var(--well); border: 0; border-radius: var(--r-sm); }
+.cards-v3 .m-ask-transcript .tool-call-section { margin-top: 6px; padding: 4px 8px; background: var(--well); border: 0; border-radius: var(--r-sm); }
+.cards-v3 .m-ask-transcript .tool-call-section > .tool-call-body { margin: 0; padding: 4px 0 2px; background: transparent; }
+.cards-v3 .m-ask-transcript .tool-call-section .diff-block { margin: 4px 0 2px; background: transparent; border: 0; }
+/* end SESSION-CANVAS (phone) */

@@ -1,0 +1,468 @@
+{
+  "changes": [
+    {
+      "changeId": "ch_10a1b2c3",
+      "status": "gated",
+      "headSha": "10e07b44c10123456789abcdef0123456789abcd",
+      "baseSha": "9eb972230123456789abcdef0123456789abcdef",
+      "mergedTip": null,
+      "branch": "kaarne/session-10",
+      "sessionId": "s-impl-10",
+      "createdAt": "2026-11-08T12:10:00Z",
+      "landedAt": null,
+      "workspace": "ppr-demo",
+      "task": {
+        "taskId": "10a7c3e970b4d1f0825c6e93a0d7",
+        "title": "FIT — build the fit part of the plan page covering every call site in the dashboard, the daemon routes and the tests that pin them, so that a reader who opens the row sees the whole sentence in the card while the one-line row stays cut with an ellipsis and carries the same text in its tooltip, and nothing at all pushes the right-hand cells out of the row"
+      },
+      "plan": {
+        "planId": "ppr-p1",
+        "title": "PPR demo plan"
+      },
+      "goal": null,
+      "stage": null,
+      "attestation": {
+        "attestationId": "ga_10feed0022",
+        "scope": "web",
+        "casesTotal": 1200,
+        "buildJobId": "bj_10c0ffee00",
+        "createdAt": "2026-11-08T12:11:00Z"
+      }
+    },
+    {
+      "changeId": "ch_11a1b2c3",
+      "status": "gated",
+      "headSha": "11e07b44c10123456789abcdef0123456789abcd",
+      "baseSha": "9eb972230123456789abcdef0123456789abcdef",
+      "mergedTip": null,
+      "branch": "kaarne/session-11",
+      "sessionId": "s-impl-11",
+      "createdAt": "2026-11-08T12:11:00Z",
+      "landedAt": null,
+      "workspace": "ppr-demo",
+      "task": {
+        "taskId": "11a7c3e977b4d1f0825c6e93a0d7",
+        "title": "DARK — short follow-up for dark"
+      },
+      "plan": {
+        "planId": "ppr-p1",
+        "title": "PPR demo plan"
+      },
+      "goal": null,
+      "stage": null,
+      "attestation": {
+        "attestationId": "ga_11feed0022",
+        "scope": "web",
+        "casesTotal": 1200,
+        "buildJobId": "bj_11c0ffee00",
+        "createdAt": "2026-11-08T12:12:00Z"
+      }
+    },
+    {
+      "changeId": "ch_12a1b2c3",
+      "status": "gated",
+      "headSha": "12e07b44c10123456789abcdef0123456789abcd",
+      "baseSha": "9eb972230123456789abcdef0123456789abcdef",
+      "mergedTip": null,
+      "branch": "kaarne/session-12",
+      "sessionId": "s-impl-12",
+      "createdAt": "2026-11-08T12:12:00Z",
+      "landedAt": null,
+      "workspace": "ppr-demo",
+      "task": {
+        "taskId": "12a7c3e984b4d1f0825c6e93a0d7",
+        "title": "LIGHT — build the light part of the plan page covering every call site in the dashboard, the daemon routes and the tests that pin them, so that a reader who opens the row sees the whole sentence in the card while the one-line row stays cut with an ellipsis and carries the same text in its tooltip, and nothing at all pushes the right-hand cells out of the row"
+      },
+      "plan": {
+        "planId": "ppr-p1",
+        "title": "PPR demo plan"
+      },
+      "goal": null,
+      "stage": null,
+      "attestation": {
+        "attestationId": "ga_12feed0022",
+        "scope": "web",
+        "casesTotal": 1200,
+        "buildJobId": "bj_12c0ffee00",
+        "createdAt": "2026-11-08T12:13:00Z"
+      }
+    },
+    {
+      "changeId": "ch_13a1b2c3",
+      "status": "gated",
+      "headSha": "13e07b44c10123456789abcdef0123456789abcd",
+      "baseSha": "9eb972230123456789abcdef0123456789abcdef",
+      "mergedTip": null,
+      "branch": "kaarne/session-13",
+      "sessionId": "s-impl-13",
+      "createdAt": "2026-11-08T12:13:00Z",
+      "landedAt": null,
+      "workspace": "ppr-demo",
+      "task": {
+        "taskId": "13a7c3e991b4d1f0825c6e93a0d7",
+        "title": "EDGE — build the edge part of the plan page covering every call site in the dashboard, the daemon routes and the tests that pin them, so that a reader who opens the row sees the whole sentence in the card while the one-line row stays cut with an ellipsis and carries the same text in its tooltip, and nothing at all pushes the right-hand cells out of the row"
+      },
+      "plan": {
+        "planId": "ppr-p1",
+        "title": "PPR demo plan"
+      },
+      "goal": null,
+      "stage": null,
+      "attestation": {
+        "attestationId": "ga_13feed0022",
+        "scope": "web",
+        "casesTotal": 1200,
+        "buildJobId": "bj_13c0ffee00",
+        "createdAt": "2026-11-08T12:14:00Z"
+      }
+    },
+    {
+      "changeId": "ch_34d4e5f6",
+      "status": "landed",
+      "headSha": "34ab12cd340123456789abcdef0123456789abcd",
+      "baseSha": "9eb972230123456789abcdef0123456789abcdef",
+      "mergedTip": "34ab12cd340123456789abcdef0123456789abcd",
+      "branch": "kaarne/session-34",
+      "sessionId": "s-impl-34",
+      "createdAt": "2026-11-08T09:34:00Z",
+      "landedAt": "2026-11-08T12:22:00Z",
+      "workspace": "ppr-demo",
+      "task": {
+        "taskId": "34a7c3e938b4d1f0825c6e93a0d7",
+        "title": "COUNT — build the count part of the plan page covering every call site in the dashboard, the daemon routes and the tests that pin them, so that a reader who opens the row sees the whole sentence in the card while the one-line row stays cut with an ellipsis and carries the same text in its tooltip, and nothing at all pushes the right-hand cells out of the row"
+      },
+      "plan": {
+        "planId": "ppr-p1",
+        "title": "PPR demo plan"
+      },
+      "goal": null,
+      "stage": null,
+      "attestation": {
+        "attestationId": "ga_34beef0011",
+        "scope": "full",
+        "casesTotal": 3401,
+        "buildJobId": "bj_34c0ffee00",
+        "createdAt": "2026-11-08T12:22:00Z"
+      }
+    },
+    {
+      "changeId": "ch_35d4e5f6",
+      "status": "landed",
+      "headSha": "35ab12cd340123456789abcdef0123456789abcd",
+      "baseSha": "9eb972230123456789abcdef0123456789abcdef",
+      "mergedTip": "35ab12cd340123456789abcdef0123456789abcd",
+      "branch": "kaarne/session-35",
+      "sessionId": "s-impl-35",
+      "createdAt": "2026-11-08T09:35:00Z",
+      "landedAt": "2026-11-08T13:35:00Z",
+      "workspace": "ppr-demo",
+      "task": {
+        "taskId": "35a7c3e945b4d1f0825c6e93a0d7",
+        "title": "LAST — short follow-up for last"
+      },
+      "plan": {
+        "planId": "ppr-p1",
+        "title": "PPR demo plan"
+      },
+      "goal": null,
+      "stage": null,
+      "attestation": {
+        "attestationId": "ga_35beef0011",
+        "scope": "full",
+        "casesTotal": 3401,
+        "buildJobId": "bj_35c0ffee00",
+        "createdAt": "2026-11-08T13:35:00Z"
+      }
+    },
+    {
+      "changeId": "ch_36d4e5f6",
+      "status": "landed",
+      "headSha": "36ab12cd340123456789abcdef0123456789abcd",
+      "baseSha": "9eb972230123456789abcdef0123456789abcdef",
+      "mergedTip": "36ab12cd340123456789abcdef0123456789abcd",
+      "branch": "kaarne/session-36",
+      "sessionId": "s-impl-36",
+      "createdAt": "2026-11-08T09:36:00Z",
+      "landedAt": "2026-11-08T14:48:00Z",
+      "workspace": "ppr-demo",
+      "task": {
+        "taskId": "36a7c3e952b4d1f0825c6e93a0d7",
+        "title": "EXTRA — build the extra part of the plan page covering every call site in the dashboard, the daemon routes and the tests that pin them, so that a reader who opens the row sees the whole sentence in the card while the one-line row stays cut with an ellipsis and carries the same text in its tooltip, and nothing at all pushes the right-hand cells out of the row"
+      },
+      "plan": {
+        "planId": "ppr-p1",
+        "title": "PPR demo plan"
+      },
+      "goal": null,
+      "stage": null,
+      "attestation": {
+        "attestationId": "ga_36beef0011",
+        "scope": "full",
+        "casesTotal": 3401,
+        "buildJobId": "bj_36c0ffee00",
+        "createdAt": "2026-11-08T14:48:00Z"
+      }
+    },
+    {
+      "changeId": "ch_37d4e5f6",
+      "status": "landed",
+      "headSha": "37ab12cd340123456789abcdef0123456789abcd",
+      "baseSha": "9eb972230123456789abcdef0123456789abcdef",
+      "mergedTip": "37ab12cd340123456789abcdef0123456789abcd",
+      "branch": "kaarne/session-37",
+      "sessionId": "s-impl-37",
+      "createdAt": "2026-11-08T09:37:00Z",
+      "landedAt": "2026-11-08T15:01:00Z",
+      "workspace": "ppr-demo",
+      "task": {
+        "taskId": "37a7c3e959b4d1f0825c6e93a0d7",
+        "title": "ROWS — build the rows part of the plan page covering every call site in the dashboard, the daemon routes and the tests that pin them, so that a reader who opens the row sees the whole sentence in the card while the one-line row stays cut with an ellipsis and carries the same text in its tooltip, and nothing at all pushes the right-hand cells out of the row"
+      },
+      "plan": {
+        "planId": "ppr-p1",
+        "title": "PPR demo plan"
+      },
+      "goal": null,
+      "stage": null,
+      "attestation": {
+        "attestationId": "ga_37beef0011",
+        "scope": "full",
+        "casesTotal": 3401,
+        "buildJobId": "bj_37c0ffee00",
+        "createdAt": "2026-11-08T15:01:00Z"
+      }
+    },
+    {
+      "changeId": "ch_38d4e5f6",
+      "status": "landed",
+      "headSha": "38ab12cd340123456789abcdef0123456789abcd",
+      "baseSha": "9eb972230123456789abcdef0123456789abcdef",
+      "mergedTip": "38ab12cd340123456789abcdef0123456789abcd",
+      "branch": "kaarne/session-38",
+      "sessionId": "s-impl-38",
+      "createdAt": "2026-11-08T09:38:00Z",
+      "landedAt": "2026-11-08T16:14:00Z",
+      "workspace": "ppr-demo",
+      "task": {
+        "taskId": "38a7c3e966b4d1f0825c6e93a0d7",
+        "title": "CARDS — short follow-up for cards"
+      },
+      "plan": {
+        "planId": "ppr-p1",
+        "title": "PPR demo plan"
+      },
+      "goal": null,
+      "stage": null,
+      "attestation": {
+        "attestationId": "ga_38beef0011",
+        "scope": "full",
+        "casesTotal": 3401,
+        "buildJobId": "bj_38c0ffee00",
+        "createdAt": "2026-11-08T16:14:00Z"
+      }
+    },
+    {
+      "changeId": "ch_39d4e5f6",
+      "status": "landed",
+      "headSha": "39ab12cd340123456789abcdef0123456789abcd",
+      "baseSha": "9eb972230123456789abcdef0123456789abcdef",
+      "mergedTip": "39ab12cd340123456789abcdef0123456789abcd",
+      "branch": "kaarne/session-39",
+      "sessionId": "s-impl-39",
+      "createdAt": "2026-11-08T09:39:00Z",
+      "landedAt": "2026-11-08T17:27:00Z",
+      "workspace": "ppr-demo",
+      "task": {
+        "taskId": "39a7c3e973b4d1f0825c6e93a0d7",
+        "title": "GROUPS — build the groups part of the plan page covering every call site in the dashboard, the daemon routes and the tests that pin them, so that a reader who opens the row sees the whole sentence in the card while the one-line row stays cut with an ellipsis and carries the same text in its tooltip, and nothing at all pushes the right-hand cells out of the row"
+      },
+      "plan": {
+        "planId": "ppr-p1",
+        "title": "PPR demo plan"
+      },
+      "goal": null,
+      "stage": null,
+      "attestation": {
+        "attestationId": "ga_39beef0011",
+        "scope": "full",
+        "casesTotal": 3401,
+        "buildJobId": "bj_39c0ffee00",
+        "createdAt": "2026-11-08T17:27:00Z"
+      }
+    },
+    {
+      "changeId": "ch_40d4e5f6",
+      "status": "landed",
+      "headSha": "40ab12cd340123456789abcdef0123456789abcd",
+      "baseSha": "9eb972230123456789abcdef0123456789abcdef",
+      "mergedTip": "40ab12cd340123456789abcdef0123456789abcd",
+      "branch": "kaarne/session-40",
+      "sessionId": "s-impl-40",
+      "createdAt": "2026-11-08T09:40:00Z",
+      "landedAt": "2026-11-08T10:40:00Z",
+      "workspace": "ppr-demo",
+      "task": {
+        "taskId": "40a7c3e980b4d1f0825c6e93a0d7",
+        "title": "SHOW-MORE — build the show-more part of the plan page covering every call site in the dashboard, the daemon routes and the tests that pin them, so that a reader who opens the row sees the whole sentence in the card while the one-line row stays cut with an ellipsis and carries the same text in its tooltip, and nothing at all pushes the right-hand cells out of the row"
+      },
+      "plan": {
+        "planId": "ppr-p1",
+        "title": "PPR demo plan"
+      },
+      "goal": null,
+      "stage": null,
+      "attestation": {
+        "attestationId": "ga_40beef0011",
+        "scope": "full",
+        "casesTotal": 3401,
+        "buildJobId": "bj_40c0ffee00",
+        "createdAt": "2026-11-08T10:40:00Z"
+      }
+    },
+    {
+      "changeId": "ch_41d4e5f6",
+      "status": "landed",
+      "headSha": "41ab12cd340123456789abcdef0123456789abcd",
+      "baseSha": "9eb972230123456789abcdef0123456789abcdef",
+      "mergedTip": "41ab12cd340123456789abcdef0123456789abcd",
+      "branch": "kaarne/session-41",
+      "sessionId": "s-impl-41",
+      "createdAt": "2026-11-08T09:41:00Z",
+      "landedAt": "2026-11-08T11:53:00Z",
+      "workspace": "ppr-demo",
+      "task": {
+        "taskId": "41a7c3e987b4d1f0825c6e93a0d7",
+        "title": "WORKED-IN — short follow-up for worked-in"
+      },
+      "plan": {
+        "planId": "ppr-p1",
+        "title": "PPR demo plan"
+      },
+      "goal": null,
+      "stage": null,
+      "attestation": {
+        "attestationId": "ga_41beef0011",
+        "scope": "full",
+        "casesTotal": 3401,
+        "buildJobId": "bj_41c0ffee00",
+        "createdAt": "2026-11-08T11:53:00Z"
+      }
+    },
+    {
+      "changeId": "ch_42d4e5f6",
+      "status": "landed",
+      "headSha": "42ab12cd340123456789abcdef0123456789abcd",
+      "baseSha": "9eb972230123456789abcdef0123456789abcdef",
+      "mergedTip": "42ab12cd340123456789abcdef0123456789abcd",
+      "branch": "kaarne/session-42",
+      "sessionId": "s-impl-42",
+      "createdAt": "2026-11-08T09:42:00Z",
+      "landedAt": "2026-11-08T12:06:00Z",
+      "workspace": "ppr-demo",
+      "task": {
+        "taskId": "42a7c3e994b4d1f0825c6e93a0d7",
+        "title": "TOOLTIPS — build the tooltips part of the plan page covering every call site in the dashboard, the daemon routes and the tests that pin them, so that a reader who opens the row sees the whole sentence in the card while the one-line row stays cut with an ellipsis and carries the same text in its tooltip, and nothing at all pushes the right-hand cells out of the row"
+      },
+      "plan": {
+        "planId": "ppr-p1",
+        "title": "PPR demo plan"
+      },
+      "goal": null,
+      "stage": null,
+      "attestation": {
+        "attestationId": "ga_42beef0011",
+        "scope": "full",
+        "casesTotal": 3401,
+        "buildJobId": "bj_42c0ffee00",
+        "createdAt": "2026-11-08T12:06:00Z"
+      }
+    },
+    {
+      "changeId": "ch_43d4e5f6",
+      "status": "landed",
+      "headSha": "43ab12cd340123456789abcdef0123456789abcd",
+      "baseSha": "9eb972230123456789abcdef0123456789abcdef",
+      "mergedTip": "43ab12cd340123456789abcdef0123456789abcd",
+      "branch": "kaarne/session-43",
+      "sessionId": "s-impl-43",
+      "createdAt": "2026-11-08T09:43:00Z",
+      "landedAt": "2026-11-08T13:19:00Z",
+      "workspace": "ppr-demo",
+      "task": {
+        "taskId": "43a7c3e901b4d1f0825c6e93a0d7",
+        "title": "FACTS — build the facts part of the plan page covering every call site in the dashboard, the daemon routes and the tests that pin them, so that a reader who opens the row sees the whole sentence in the card while the one-line row stays cut with an ellipsis and carries the same text in its tooltip, and nothing at all pushes the right-hand cells out of the row"
+      },
+      "plan": {
+        "planId": "ppr-p1",
+        "title": "PPR demo plan"
+      },
+      "goal": null,
+      "stage": null,
+      "attestation": {
+        "attestationId": "ga_43beef0011",
+        "scope": "full",
+        "casesTotal": 3401,
+        "buildJobId": "bj_43c0ffee00",
+        "createdAt": "2026-11-08T13:19:00Z"
+      }
+    },
+    {
+      "changeId": "ch_44d4e5f6",
+      "status": "landed",
+      "headSha": "44ab12cd340123456789abcdef0123456789abcd",
+      "baseSha": "9eb972230123456789abcdef0123456789abcdef",
+      "mergedTip": "44ab12cd340123456789abcdef0123456789abcd",
+      "branch": "kaarne/session-44",
+      "sessionId": "s-impl-44",
+      "createdAt": "2026-11-08T09:44:00Z",
+      "landedAt": "2026-11-08T14:32:00Z",
+      "workspace": "ppr-demo",
+      "task": {
+        "taskId": "44a7c3e908b4d1f0825c6e93a0d7",
+        "title": "TRAY — short follow-up for tray"
+      },
+      "plan": {
+        "planId": "ppr-p1",
+        "title": "PPR demo plan"
+      },
+      "goal": null,
+      "stage": null,
+      "attestation": {
+        "attestationId": "ga_44beef0011",
+        "scope": "full",
+        "casesTotal": 3401,
+        "buildJobId": "bj_44c0ffee00",
+        "createdAt": "2026-11-08T14:32:00Z"
+      }
+    },
+    {
+      "changeId": "ch_45d4e5f6",
+      "status": "landed",
+      "headSha": "45ab12cd340123456789abcdef0123456789abcd",
+      "baseSha": "9eb972230123456789abcdef0123456789abcdef",
+      "mergedTip": "45ab12cd340123456789abcdef0123456789abcd",
+      "branch": "kaarne/session-45",
+      "sessionId": "s-impl-45",
+      "createdAt": "2026-11-08T09:45:00Z",
+      "landedAt": "2026-11-08T15:45:00Z",
+      "workspace": "ppr-demo",
+      "task": {
+        "taskId": "45a7c3e915b4d1f0825c6e93a0d7",
+        "title": "BRIEF — build the brief part of the plan page covering every call site in the dashboard, the daemon routes and the tests that pin them, so that a reader who opens the row sees the whole sentence in the card while the one-line row stays cut with an ellipsis and carries the same text in its tooltip, and nothing at all pushes the right-hand cells out of the row"
+      },
+      "plan": {
+        "planId": "ppr-p1",
+        "title": "PPR demo plan"
+      },
+      "goal": null,
+      "stage": null,
+      "attestation": {
+        "attestationId": "ga_45beef0011",
+        "scope": "full",
+        "casesTotal": 3401,
+        "buildJobId": "bj_45c0ffee00",
+        "createdAt": "2026-11-08T15:45:00Z"
+      }
+    }
+  ]
+}

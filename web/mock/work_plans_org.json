@@ -1,0 +1,50 @@
+[
+ {
+  "plan_id": "p-org-mkt",
+  "workspace_id": "org-demo",
+  "repo_id": 2,
+  "title": "MKT-1 — kaarne.io launch copy",
+  "summary": "Positioning page, three feature pages and the FAQ for kaarne.io; every page reviewed before the owner sees it; nothing published by an agent.",
+  "status": "active",
+  "superseded_by": null,
+  "doc_path": null,
+  "author_id": "claude",
+  "created_at": "2026-11-04T08:00:00Z",
+  "updated_at": "2026-11-06T09:00:00Z",
+  "task_counts": {
+   "total": 4,
+   "done": 1,
+   "cancelled": 0
+  },
+  "links": [],
+  "goal_id": null,
+  "stage_id": null,
+  "importance": 1,
+  "doc": null,
+  "organisation": "marketing-v1"
+ },
+ {
+  "plan_id": "p-org-eng",
+  "workspace_id": "org-demo",
+  "repo_id": 2,
+  "title": "ENG-7 — storage lane",
+  "summary": "An engineering plan with no chart of its own: it inherits the workspace default.",
+  "status": "active",
+  "superseded_by": null,
+  "doc_path": null,
+  "author_id": "claude",
+  "created_at": "2026-11-04T08:00:00Z",
+  "updated_at": "2026-11-06T09:00:00Z",
+  "task_counts": {
+   "total": 1,
+   "done": 0,
+   "cancelled": 0
+  },
+  "links": [],
+  "goal_id": null,
+  "stage_id": null,
+  "importance": 1,
+  "doc": null,
+  "organisation": ""
+ }
+]

@@ -1,0 +1,26 @@
+{
+  "journalId": "jrn-tool-usability",
+  "title": "Tool Usability",
+  "workspace": "tooling",
+  "createdAt": "2026-08-10T14:00:00Z",
+  "entries": [
+    {
+      "entryId": "je-1",
+      "body": "search(scope=\"symbols\") returned zero hits for an exact function name that definitely exists — turned out the repo hadn't been re-indexed since the rename.",
+      "createdAt": "2026-08-10T14:22:00Z",
+      "authorId": 1
+    },
+    {
+      "entryId": "je-2",
+      "body": "work(action=\"update\") with a bare task id and no `plan` silently no-ops instead of erroring when the id doesn't resolve to anything — took a few tries to notice nothing had actually changed.",
+      "createdAt": "2026-08-12T09:05:00Z",
+      "authorId": 1
+    },
+    {
+      "entryId": "je-3",
+      "body": "graph(level=\"symbol\") on a file with no recorded calls returns an empty node list with no explanation — a one-line 'no call edges recorded for this file yet' would have saved a round trip confirming it wasn't a bug.",
+      "createdAt": "2026-08-15T17:40:00Z",
+      "authorId": 2
+    }
+  ]
+}

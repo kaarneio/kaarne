@@ -1,0 +1,17 @@
+{
+  "turns": [
+    {
+      "index": 0,
+      "label": "Quick question about backup retention",
+      "toolCalls": 3,
+      "groups": [
+        { "tool": "Bash", "calls": 2, "files": [] },
+        { "tool": "Read", "calls": 1, "files": ["scripts/backup.sh"] }
+      ],
+      "questions": [
+        { "id": "q-505", "title": "How long should NAS backups be retained before pruning?", "status": "open" }
+      ]
+    }
+  ],
+  "counts": { "turns": 3, "toolCalls": 7, "filesTouched": 2 }
+}

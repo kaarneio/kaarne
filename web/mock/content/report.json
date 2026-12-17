@@ -1,0 +1,19 @@
+{
+ "tag": "b9",
+ "shots": [],
+ "checks": [],
+ "flow": [
+  {
+   "name": "Edit Scout",
+   "result": "ok"
+  },
+  {
+   "name": "type the old prefix",
+   "result": "ok"
+  }
+ ],
+ "ok": true,
+ "failed": 0,
+ "ratio": 0.5,
+ "note": null
+}

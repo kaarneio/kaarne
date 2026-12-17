@@ -1,0 +1,22 @@
+{
+  "root": {"kind":"task","id":"t-211"},
+  "direction": "caused",
+  "nodes": [
+    {"id":"task:t-211","kind":"task","title":"Mock fixtures for the five /api/work routes","subtitle":"plan 27b · task t-211","status":"done","href":"#/work/plans/p-27b","stale":false},
+    {"id":"session:0fb8f6bf-11bb-4398-9226-955600c45362","kind":"session","title":"Implementer","subtitle":"closed_by · 0fb8f6bf","status":"done","href":null,"stale":false},
+    {"id":"commit:8f4d730f","kind":"commit","title":"Doc 34 Part 2: backlinks (list_backlinks, /api/wiki/backlinks, Linked here card)","subtitle":"8f4d730f · 2026-08-17","status":null,"href":null,"stale":false},
+    {"id":"file:2:src/kaarne/Storage/WorkStore.cpp","kind":"file","title":"WorkStore.cpp","subtitle":"src/kaarne/Storage · 3 symbols","status":null,"href":null,"stale":false},
+    {"id":"symbol:48555","kind":"symbol","title":"answer_question","subtitle":"src/kaarne/Storage/WorkStore.cpp:4210","status":null,"href":null,"stale":false,"repo":2,"path":"src/kaarne/Storage/WorkStore.cpp"},
+    {"id":"build:gate-8f4d","kind":"gate","title":"gate green","subtitle":"attested at 8f4d730f · illustrative","status":"green","href":null,"stale":false}
+  ],
+  "edges": [
+    {"src":"task:t-211","dst":"session:0fb8f6bf-11bb-4398-9226-955600c45362","kind":"ran_in","basis":"stored","source":"closed_by"},
+    {"src":"session:0fb8f6bf-11bb-4398-9226-955600c45362","dst":"commit:8f4d730f","kind":"committed","basis":"derived","source":"commit subject"},
+    {"src":"commit:8f4d730f","dst":"file:2:src/kaarne/Storage/WorkStore.cpp","kind":"touches","basis":"derived","source":"git show --name-status"},
+    {"src":"file:2:src/kaarne/Storage/WorkStore.cpp","dst":"symbol:48555","kind":"contains","basis":"stored","source":"edge_current"},
+    {"src":"commit:8f4d730f","dst":"build:gate-8f4d","kind":"verified_by","basis":"stored","source":"gate_attestation"},
+    {"src":"commit:8f4d730f","dst":"symbol:48555","kind":"changed","basis":"derived","source":"git log -L"}
+  ],
+  "truncated": {},
+  "warnings": []
+}

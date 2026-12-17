@@ -1,0 +1,9 @@
+{
+  "slug": "devuser",
+  "label": "Devuser",
+  "isAdmin": true,
+  "workspaces": [
+    { "slug": "game-projects", "label": "Game Projects", "canWrite": true },
+    { "slug": "tooling", "label": "Tooling & Infra", "canWrite": true }
+  ]
+}

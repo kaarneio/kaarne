@@ -1,0 +1,109 @@
+[
+  {
+    "accepted_proposal_id": null,
+    "anchor": null,
+    "answer": null,
+    "answer_attachments": [],
+    "answered_at": null,
+    "answered_by": null,
+    "attachments": [],
+    "body": null,
+    "chosen_option": null,
+    "created_at": "2026-11-10T07:14:18Z",
+    "edit_history": [],
+    "links": [],
+    "options": [],
+    "ordinal": 0,
+    "plan_id": "bdf459b7af95047758951caa1874479a",
+    "priority": 1,
+    "proposals": [],
+    "question_id": "8ac0c329b5d13de1076ca8575716d21f",
+    "ruled_by": "user",
+    "status": "open",
+    "tier": 2,
+    "tier_source": "asker",
+    "title": "an earlier question",
+    "updated_at": "2026-11-10T07:14:18Z",
+    "workspace_id": "ws-a"
+  },
+  {
+    "accepted_proposal_id": null,
+    "anchor": null,
+    "answer": null,
+    "answer_attachments": [],
+    "answered_at": null,
+    "answered_by": null,
+    "attachments": [],
+    "body": null,
+    "chosen_option": null,
+    "created_at": "2026-11-10T07:14:18Z",
+    "edit_history": [],
+    "links": [],
+    "options": [],
+    "ordinal": 1,
+    "plan_id": "bdf459b7af95047758951caa1874479a",
+    "priority": 1,
+    "proposals": [],
+    "question_id": "0c79e6939709d8bbe83caee1075e2672",
+    "ruled_by": "user",
+    "status": "open",
+    "tier": 2,
+    "tier_source": "asker",
+    "title": "another earlier question",
+    "updated_at": "2026-11-10T07:14:18Z",
+    "workspace_id": "ws-a"
+  },
+  {
+    "accepted_proposal_id": null,
+    "anchor": null,
+    "answer": null,
+    "answer_attachments": [],
+    "answered_at": null,
+    "answered_by": null,
+    "attachments": [
+      {
+        "bytes": 70,
+        "mediaType": "image/png",
+        "n": 0,
+        "name": "owner-crop.png",
+        "url": "/api/work/questions/9236450d5661103f801b9001f6a85177/attachments/0"
+      },
+      {
+        "bytes": 134,
+        "mediaType": "image/jpeg",
+        "n": 1,
+        "name": "proposal.jpg",
+        "url": "/api/work/questions/9236450d5661103f801b9001f6a85177/attachments/1"
+      }
+    ],
+    "body": "The block is the line MERGED TIP / LAST GATE / CHANGE. Inside an opened card it has its own border and reads as a second card.",
+    "chosen_option": null,
+    "created_at": "2026-11-10T07:14:18Z",
+    "edit_history": [],
+    "links": [],
+    "options": [
+      {
+        "body": "The facts are a plain line of the card.",
+        "label": "A: no box",
+        "recommended": true
+      },
+      {
+        "body": "A tinted band, no border.",
+        "label": "B: a band",
+        "recommended": false
+      }
+    ],
+    "ordinal": 2,
+    "plan_id": "bdf459b7af95047758951caa1874479a",
+    "priority": 1,
+    "proposals": [],
+    "question_id": "9236450d5661103f801b9001f6a85177",
+    "ruled_by": "user",
+    "status": "open",
+    "tier": 2,
+    "tier_source": "asker",
+    "title": "Q-FACTS: the facts block inside an opened task card reads as a card inside a card",
+    "updated_at": "2026-11-10T07:14:18Z",
+    "workspace_id": "ws-a"
+  }
+]

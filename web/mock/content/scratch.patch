@@ -1,0 +1,15 @@
+diff --git a/tests/api_routes_test.cpp b/tests/api_routes_test.cpp
+index 3ed42d29..6287674a 100644
+--- a/tests/api_routes_test.cpp
++++ b/tests/api_routes_test.cpp
+@@ -19221,5 +19221,9 @@ namespace
+     constexpr long long kBoundedBoardWallCeilingMs = 3000;
+ } // namespace
+ 
+-#include <vector>
++#ifdef _WIN32
++#include <tlhelp32.h>
++#include <map>
++#include <algorithm>
++#endif
+ namespace scratchcpu

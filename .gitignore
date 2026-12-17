@@ -1,0 +1,31 @@
+build/
+build-linux/
+*.o
+*.obj
+*.exe
+*.pdb
+.idea/
+.vs/
+**/.kaarne/*
+!/.kaarne/build.json
+# Committed launch briefs, expanded by the daemon for orchestrator launch/fanout/handoff briefRef="<name>@v<N>".
+!/.kaarne/briefs/
+bench/results/
+bench/*.db
+
+.mcp.json
+
+# Everything under .codex is local: the MCP connection (machine paths, optional private settings) and the guard rules
+# kaarne installs from the release package (packaging/codex/rules). No file under .codex is tracked.
+/.codex/
+
+.user/
+kaarne-server.log
+
+.claude/settings.json
+
+# Each real run of reap-build-dirs.ps1 leaves a timestamp-suffixed
+# reap-build-dirs.<timestamp>.log. One log per real invocation --
+# packaging/windows/reap-build-dirs.ps1 itself is the tracked artifact, its
+# own run output never should be.
+packaging/windows/reap-build-dirs.*.log

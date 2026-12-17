@@ -1,0 +1,4 @@
+[
+  { "eventId": 1, "body": "{\"type\":\"assistant\",\"message\":{\"role\":\"assistant\",\"content\":[{\"type\":\"text\",\"text\":\"The NAS backup script currently keeps 30 daily snapshots with no weekly/monthly rollup — is that the retention policy you want, or should I add a rollup tier?\\n\"}]},\"session_id\":\"sess-adhoc-question\"}\n" },
+  { "eventId": 2, "body": "{\"type\":\"result\",\"subtype\":\"success\",\"is_error\":false,\"duration_ms\":1200,\"num_turns\":1,\"session_id\":\"sess-adhoc-question\",\"result\":\"Waiting on an answer before touching the script.\"}\n" }
+]

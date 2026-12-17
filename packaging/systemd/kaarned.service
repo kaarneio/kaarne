@@ -1,0 +1,59 @@
+# kaarne server unit -- a systemd USER unit: it runs as the
+# installing user, so there is no dedicated account, no root and no
+# /etc/systemd/system. `kaarne setup --role server` fills the placeholders
+# below and writes the result to a path the user confirms (default
+# ~/.config/systemd/user/kaarned.service). Setup never calls systemctl; it
+# prints the `systemctl --user` commands for you to run.
+#
+# By hand instead: replace every KAARNE_* placeholder written between two
+# at-signs below, copy the file to ~/.config/systemd/user/kaarned.service, then
+#   systemctl --user daemon-reload && systemctl --user enable --now kaarned
+#   loginctl enable-linger "$USER"   # optional: keep it running after logout
+#
+# Run it in the foreground (Type=simple): never put --detach in ExecStart.
+# `systemctl --user stop kaarned` sends SIGTERM, which the daemon turns into the
+# same drain a `kaarne --stop` does (on Linux `kaarne --stop`
+# is itself a SIGTERM, sent only after the pid's start token and the
+# KAARNE_HOME the port's singleton lock records were checked). Without a user
+# systemd (a container, WSL without systemd) `kaarne --detach --port N` and
+# `kaarne --stop --port N` work on Linux as on Windows.
+#
+# No ProtectHome / ProtectSystem / ReadOnlyPaths: agent
+# sessions write worktrees under ~/.kaarne, ~/.claude, ~/.codex and run git and
+# compilers anywhere in the home directory; a read-only home breaks them.
+#
+# Placeholders (each is filled by kaarne setup; the test for the fill logic
+# fails if one is left over):
+#   KAARNE_EXEC_PATH    absolute path to the installed `kaarne` binary
+#   KAARNE_WORKING_DIR  the install directory containing `web/` alongside the
+#                      binary (the web root defaults to "web" relative to the
+#                      working directory, which a service has none of)
+#   KAARNE_HTTP_PORT    port the dashboard/API listens on
+#   KAARNE_HTTP_BIND    bind address (127.0.0.1 for loopback-only; a LAN
+#                      address only once a principal exists to guard it)
+#   KAARNE_PROJECT_ROOT the workspace/repo root this instance indexes
+#   KAARNE_REPO_ROOT    the directory holding the data root (.kaarne/kaarne.db)
+#                      that `kaarne` run from your shell resolves -- normally
+#                      your home directory. It outranks KAARNE_PROJECT_ROOT for
+#                      the database, so the service and the CLI open ONE
+#                      kaarne.db and a token minted with `kaarne
+#                      --add-principal` is accepted. Without
+#                      it the daemon would open <project>/.kaarne/kaarne.db.
+
+[Unit]
+Description=kaarne MCP/dashboard server
+
+[Service]
+Type=simple
+WorkingDirectory=@KAARNE_WORKING_DIR@
+Environment="KAARNE_HTTP_PORT=@KAARNE_HTTP_PORT@"
+Environment="KAARNE_HTTP_BIND=@KAARNE_HTTP_BIND@"
+Environment="KAARNE_PROJECT_ROOT=@KAARNE_PROJECT_ROOT@"
+Environment="KAARNE_REPO_ROOT=@KAARNE_REPO_ROOT@"
+ExecStart="@KAARNE_EXEC_PATH@"
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+
+[Install]
+WantedBy=default.target

@@ -1,0 +1,6 @@
+# These texts are pinned byte for byte -- the sha256 table in
+# docs/role-policy-prompts-macroised.md, the test that compares each document's prompt with its .prompt file,
+# and the PATCH fallback that stores a .prompt file as read. A core.autocrlf=true checkout would turn every
+# LF into CRLF in the working tree and break all three, so they keep LF in every checkout.
+*.prompt text eol=lf
+*.role-policy.json text eol=lf

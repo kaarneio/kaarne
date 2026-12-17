@@ -1,0 +1,50 @@
+[
+  {
+    "role": "embeddings",
+    "endpointId": "ep-ollama-local",
+    "model": "nomic-embed-text",
+    "effort": null,
+    "permissionMode": null,
+    "updatedAt": "2026-08-19T12:00:00Z"
+  },
+  {
+    "role": "summarization",
+    "endpointId": "ep-ollama-local",
+    "model": "llama3",
+    "effort": null,
+    "permissionMode": null,
+    "updatedAt": "2026-08-19T12:00:00Z"
+  },
+  {
+    "role": "wiki_generation",
+    "endpointId": null,
+    "model": null,
+    "effort": null,
+    "permissionMode": null,
+    "updatedAt": null
+  },
+  {
+    "role": "commit_messages",
+    "endpointId": "ep-ollama-local",
+    "model": "llama3",
+    "effort": null,
+    "permissionMode": null,
+    "updatedAt": "2026-08-19T12:00:00Z"
+  },
+  {
+    "role": "memory_distillation",
+    "endpointId": null,
+    "model": null,
+    "effort": null,
+    "permissionMode": null,
+    "updatedAt": null
+  },
+  {
+    "role": "session_default",
+    "endpointId": "ep-anthropic-api",
+    "model": "claude-sonnet-5",
+    "effort": "medium",
+    "permissionMode": "default",
+    "updatedAt": "2026-08-20T16:31:00Z"
+  }
+]

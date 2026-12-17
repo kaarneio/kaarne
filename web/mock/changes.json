@@ -1,0 +1,325 @@
+{
+  "changes": [
+    {
+      "changeId": "ch_1a5d",
+      "status": "gated",
+      "headSha": "e07b44c10123456789abcdef0123456789abcdef",
+      "baseSha": "9eb972230123456789abcdef0123456789abcdef",
+      "mergedTip": null,
+      "branch": "kaarne/session-9b47d2e6",
+      "sessionId": "4c1f8a77",
+      "createdAt": "2026-10-10T09:50:00Z",
+      "landedAt": null,
+      "workspace": "board-demo",
+      "task": {
+        "taskId": "t-83-graph",
+        "title": "Graph sketch — the Code page graph card reads /api/graph for the selected folder"
+      },
+      "plan": {
+        "planId": "p-83",
+        "title": "83 — The Whole Window in the Card and Panel Style"
+      },
+      "goal": {
+        "goalId": "g-v3",
+        "title": "V3 — Going All In",
+        "tag": "v3.0.0"
+      },
+      "stage": {
+        "stageId": "s-v3-5",
+        "title": "Grinding the Edges"
+      },
+      "attestation": null
+    },
+    {
+      "changeId": "ch_8f09",
+      "status": "gated",
+      "headSha": "5d7e01c30123456789abcdef0123456789abcdef",
+      "baseSha": "9eb972230123456789abcdef0123456789abcdef",
+      "mergedTip": null,
+      "branch": "kaarne/session-c41e7b02",
+      "sessionId": "a0d93c1e",
+      "createdAt": "2026-10-10T09:40:00Z",
+      "landedAt": null,
+      "workspace": "board-demo",
+      "task": {
+        "taskId": "t-81-f96",
+        "title": "F9-6 — push fires only while an /api/events stream is open: queue the needs-you event and flush on the next stream"
+      },
+      "plan": {
+        "planId": "p-81",
+        "title": "81 — The Mobile Channel"
+      },
+      "goal": {
+        "goalId": "g-v3",
+        "title": "V3 — Going All In",
+        "tag": "v3.0.0"
+      },
+      "stage": {
+        "stageId": "s-v3-5",
+        "title": "Grinding the Edges"
+      },
+      "attestation": {
+        "attestationId": "ga_e4b8",
+        "scope": "full",
+        "casesTotal": 2724,
+        "buildJobId": "bj_2e51a0d7",
+        "createdAt": "2026-10-10T09:41:00Z"
+      }
+    },
+    {
+      "changeId": "ch_3e71",
+      "status": "landed",
+      "headSha": "9eb972230123456789abcdef0123456789abcdef",
+      "baseSha": "4d59f2b00123456789abcdef0123456789abcdef",
+      "mergedTip": "9eb972230123456789abcdef0123456789abcdef",
+      "branch": "kaarne/session-7d2e91a0",
+      "sessionId": "3b8e2f10",
+      "createdAt": "2026-10-10T08:20:00Z",
+      "landedAt": "2026-10-10T08:47:00Z",
+      "workspace": "board-demo",
+      "task": {
+        "taskId": "t-75-effort",
+        "title": "CODEX-EFFORT-PICKERS — effort pickers list the model’s advertised levels"
+      },
+      "plan": {
+        "planId": "p-75",
+        "title": "75 — Codex Re-Port"
+      },
+      "goal": {
+        "goalId": "g-v3",
+        "title": "V3 — Going All In",
+        "tag": "v3.0.0"
+      },
+      "stage": {
+        "stageId": "s-v3-5",
+        "title": "Grinding the Edges"
+      },
+      "attestation": {
+        "attestationId": "ga_5a7c",
+        "scope": "full",
+        "casesTotal": 2721,
+        "buildJobId": "bj_0c41d9e2",
+        "createdAt": "2026-10-10T08:30:00Z"
+      }
+    },
+    {
+      "changeId": "ch_c77e",
+      "status": "landed",
+      "headSha": "d55f5b6c0123456789abcdef0123456789abcdef",
+      "baseSha": "2e67a2c60123456789abcdef0123456789abcdef",
+      "mergedTip": "d55f5b6c0123456789abcdef0123456789abcdef",
+      "branch": "kaarne/session-2a6f0c33",
+      "sessionId": "2a6f0c33",
+      "createdAt": "2026-10-10T07:10:00Z",
+      "landedAt": "2026-10-10T07:30:00Z",
+      "workspace": "board-demo",
+      "task": {
+        "taskId": "t-83-dot",
+        "title": "cockpit tree rows render one dot — unread is a modifier on the state dot"
+      },
+      "plan": {
+        "planId": "p-83",
+        "title": "83 — The Whole Window in the Card and Panel Style"
+      },
+      "goal": {
+        "goalId": "g-v3",
+        "title": "V3 — Going All In",
+        "tag": "v3.0.0"
+      },
+      "stage": {
+        "stageId": "s-v3-5",
+        "title": "Grinding the Edges"
+      },
+      "attestation": {
+        "attestationId": "ga_1d83",
+        "scope": "web",
+        "casesTotal": 1632,
+        "buildJobId": "bj_1d83d170",
+        "createdAt": "2026-10-10T07:20:00Z"
+      }
+    },
+    {
+      "changeId": "ch_72aa",
+      "status": "landed",
+      "headSha": "4d59f2b00123456789abcdef0123456789abcdef",
+      "baseSha": "4ffc0bab0123456789abcdef0123456789abcdef",
+      "mergedTip": "4d59f2b00123456789abcdef0123456789abcdef",
+      "branch": "kaarne/session-6d19c4e8",
+      "sessionId": "6d19c4e8",
+      "createdAt": "2026-10-10T06:40:00Z",
+      "landedAt": "2026-10-10T06:55:00Z",
+      "workspace": "board-demo",
+      "task": {
+        "taskId": "t-inbox-md",
+        "title": "INBOX-MARKDOWN — render inbox message bodies as markdown"
+      },
+      "plan": {
+        "planId": "p-threads",
+        "title": "Agent↔human message threads"
+      },
+      "goal": {
+        "goalId": "g-v3",
+        "title": "V3 — Going All In",
+        "tag": "v3.0.0"
+      },
+      "stage": {
+        "stageId": "s-v3-5",
+        "title": "Grinding the Edges"
+      },
+      "attestation": {
+        "attestationId": "ga_c0a2",
+        "scope": "web",
+        "casesTotal": 1632,
+        "buildJobId": "bj_c0a2e9b1",
+        "createdAt": "2026-10-10T06:50:00Z"
+      }
+    },
+    {
+      "changeId": "ch_b2c4",
+      "status": "landed",
+      "headSha": "32fb03ab0123456789abcdef0123456789abcdef",
+      "baseSha": "2e67a2c60123456789abcdef0123456789abcdef",
+      "mergedTip": "32fb03ab0123456789abcdef0123456789abcdef",
+      "branch": "kaarne/session-f03a7b1d",
+      "sessionId": "0e5b2c90",
+      "createdAt": "2026-10-10T05:30:00Z",
+      "landedAt": "2026-10-10T06:00:00Z",
+      "workspace": "board-demo",
+      "task": {
+        "taskId": "t-ergo-wait",
+        "title": "WAIT-WINDOW-SWALLOW — a dead wait window no longer swallows queued messages"
+      },
+      "plan": {
+        "planId": "p-ergo",
+        "title": "Orchestrator Session Ergonomics"
+      },
+      "goal": {
+        "goalId": "g-v3",
+        "title": "V3 — Going All In",
+        "tag": "v3.0.0"
+      },
+      "stage": {
+        "stageId": "s-v3-5",
+        "title": "Grinding the Edges"
+      },
+      "attestation": {
+        "attestationId": "ga_9d02",
+        "scope": "full",
+        "casesTotal": 2719,
+        "buildJobId": "bj_77a1c3e4",
+        "createdAt": "2026-10-10T05:45:00Z"
+      }
+    },
+    {
+      "changeId": "ch_40de",
+      "status": "landed",
+      "headSha": "74dea4fd0123456789abcdef0123456789abcdef",
+      "baseSha": "2fa251280123456789abcdef0123456789abcdef",
+      "mergedTip": "74dea4fd0123456789abcdef0123456789abcdef",
+      "branch": "kaarne/session-a5746e92",
+      "sessionId": "019874fd",
+      "createdAt": "2026-10-08T10:00:00Z",
+      "landedAt": "2026-10-08T11:00:00Z",
+      "workspace": "board-demo",
+      "task": {
+        "taskId": "t-80-t7",
+        "title": "T7 BROWSER-JOB — build action=webtest scope=\"browser\": browser scenarios as a recorded job with screenshots beside the log"
+      },
+      "plan": {
+        "planId": "p-80",
+        "title": "80 — The Web Lane"
+      },
+      "goal": {
+        "goalId": "g-v3",
+        "title": "V3 — Going All In",
+        "tag": "v3.0.0"
+      },
+      "stage": {
+        "stageId": "s-v3-4",
+        "title": "Worktree Isolation"
+      },
+      "attestation": {
+        "attestationId": "ga_8f6e",
+        "scope": "full",
+        "casesTotal": 2655,
+        "buildJobId": "bj_8f6ed82e",
+        "createdAt": "2026-10-08T10:40:00Z"
+      }
+    },
+    {
+      "changeId": "ch_2b9e",
+      "status": "landed",
+      "headSha": "7e2d44a10123456789abcdef0123456789abcdef",
+      "baseSha": "a14153a40123456789abcdef0123456789abcdef",
+      "mergedTip": "7e2d44a10123456789abcdef0123456789abcdef",
+      "branch": "kaarne/session-d07b1db3",
+      "sessionId": "1e9c44b0",
+      "createdAt": "2026-10-06T11:30:00Z",
+      "landedAt": "2026-10-06T14:21:00Z",
+      "workspace": "board-demo",
+      "task": {
+        "taskId": "t-80-t2",
+        "title": "T2 WEB-ATTESTATION — gate_attestation.scope full|web, base_sha (v97)"
+      },
+      "plan": {
+        "planId": "p-80",
+        "title": "80 — The Web Lane"
+      },
+      "goal": {
+        "goalId": "g-v3",
+        "title": "V3 — Going All In",
+        "tag": "v3.0.0"
+      },
+      "stage": {
+        "stageId": "s-v3-4",
+        "title": "Worktree Isolation"
+      },
+      "attestation": {
+        "attestationId": "ga_2b9e",
+        "scope": "full",
+        "casesTotal": 2711,
+        "buildJobId": "bj_3c7f",
+        "createdAt": "2026-10-06T14:01:00Z"
+      }
+    },
+    {
+      "changeId": "ch_6235",
+      "status": "landed",
+      "headSha": "6235b83e0123456789abcdef0123456789abcdef",
+      "baseSha": "5b0c2d440123456789abcdef0123456789abcdef",
+      "mergedTip": "6235b83e0123456789abcdef0123456789abcdef",
+      "branch": "kaarne/session-4f10bb27",
+      "sessionId": "6a2d9c11",
+      "createdAt": "2026-09-29T12:00:00Z",
+      "landedAt": "2026-09-29T13:10:00Z",
+      "workspace": "board-demo",
+      "task": {
+        "taskId": "t-70-cost",
+        "title": "BOARD-BASE-COST — batch the per-row lookups of the session board"
+      },
+      "plan": {
+        "planId": "p-70",
+        "title": "70 — Contention and Orchestration Bug-Squash"
+      },
+      "goal": {
+        "goalId": "g-v3",
+        "title": "V3 — Going All In",
+        "tag": "v3.0.0"
+      },
+      "stage": {
+        "stageId": "s-v3-3",
+        "title": "Orchestrator Assembly"
+      },
+      "attestation": {
+        "attestationId": "ga_0b3d",
+        "scope": "full",
+        "casesTotal": 2540,
+        "buildJobId": "bj_0b3d77e2",
+        "createdAt": "2026-09-29T12:50:00Z"
+      }
+    }
+  ],
+  "total": 9,
+  "limit": 50,
+  "offset": 0
+}

@@ -1,0 +1,13 @@
+{
+  "body": {
+    "error": {
+      "code": "not_found",
+      "message": "No such task."
+    }
+  },
+  "request": {
+    "method": "DELETE",
+    "path": "/api/work/tasks/no-such-task/links/waits_on/task/af5349f9a95b86aca329dd98f15e859d"
+  },
+  "status": 404
+}

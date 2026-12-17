@@ -1,0 +1,357 @@
+{
+  "direction": "why",
+  "edges": [
+    {
+      "basis": "derived",
+      "dst": "commit:56472b3b",
+      "kind": "written_by",
+      "source": "git log -L",
+      "src": "symbol:a8a415bbfcb7d0c7e51e454612e7933dc7a610a9629537dc3869c1fc8ee6f1f5"
+    },
+    {
+      "basis": "stored",
+      "dst": "plan:25a90ae171e93540ba20dc4a0ebda686",
+      "kind": "asked_on",
+      "source": "question.plan_id",
+      "src": "question:68e94e0019576fe9a1a4653e0851a955"
+    },
+    {
+      "basis": "stored",
+      "dst": "memory:3e0d8e077e8266dfd12928e5dedc9cf4",
+      "kind": "ruled",
+      "source": "produced link",
+      "src": "question:68e94e0019576fe9a1a4653e0851a955"
+    },
+    {
+      "basis": "stored",
+      "dst": "plan:25a90ae171e93540ba20dc4a0ebda686",
+      "kind": "asked_on",
+      "source": "question.plan_id",
+      "src": "question:e5b7327707b42a0b0633830ee668d1d9"
+    },
+    {
+      "basis": "stored",
+      "dst": "memory:3ce897438376f997551e053f4dc7d9fd",
+      "kind": "ruled",
+      "source": "produced link",
+      "src": "question:e5b7327707b42a0b0633830ee668d1d9"
+    },
+    {
+      "basis": "stored",
+      "dst": "plan:25a90ae171e93540ba20dc4a0ebda686",
+      "kind": "asked_on",
+      "source": "question.plan_id",
+      "src": "question:713e5074e3bfd18fb330b3a5b0b5f011"
+    },
+    {
+      "basis": "stored",
+      "dst": "memory:9254528896761b797c40ccc161afb9ea",
+      "kind": "ruled",
+      "source": "produced link",
+      "src": "question:713e5074e3bfd18fb330b3a5b0b5f011"
+    },
+    {
+      "basis": "derived",
+      "dst": "plan:25a90ae171e93540ba20dc4a0ebda686",
+      "kind": "for",
+      "source": "commit subject",
+      "src": "commit:56472b3b"
+    },
+    {
+      "basis": "stored",
+      "dst": "plan:25a90ae171e93540ba20dc4a0ebda686",
+      "kind": "in",
+      "source": "task.plan_id",
+      "src": "task:f631dbf5d44258bb0e41438a17c38528"
+    },
+    {
+      "basis": "heuristic",
+      "dst": "session:0fb8f6bf-11bb-4398-9226-955600c45362",
+      "kind": "ran_in",
+      "source": "work_link worked_in",
+      "src": "task:f631dbf5d44258bb0e41438a17c38528"
+    },
+    {
+      "basis": "heuristic",
+      "dst": "session:bb0db807-48df-45bc-a41f-8e7c71a361cb",
+      "kind": "ran_in",
+      "source": "work_link worked_in",
+      "src": "task:f631dbf5d44258bb0e41438a17c38528"
+    },
+    {
+      "basis": "heuristic",
+      "dst": "session:d8a17eeb-0938-4b62-920c-a376d976e970",
+      "kind": "ran_in",
+      "source": "work_link worked_in",
+      "src": "task:f631dbf5d44258bb0e41438a17c38528"
+    },
+    {
+      "basis": "derived",
+      "dst": "task:f631dbf5d44258bb0e41438a17c38528",
+      "kind": "for",
+      "source": "commit subject",
+      "src": "commit:56472b3b"
+    },
+    {
+      "basis": "derived",
+      "dst": "commit:8f4d730f",
+      "kind": "written_by",
+      "source": "git log -L",
+      "src": "symbol:a8a415bbfcb7d0c7e51e454612e7933dc7a610a9629537dc3869c1fc8ee6f1f5"
+    },
+    {
+      "basis": "stored",
+      "dst": "plan:328275cee6c77c552f930cef1010a02f",
+      "kind": "asked_on",
+      "source": "question.plan_id",
+      "src": "question:cd14f0a3dcedd2ed2c0c914d04b338a2"
+    },
+    {
+      "basis": "stored",
+      "dst": "memory:94d97cb3c37398cb2f6f463fc0ca29ff",
+      "kind": "ruled",
+      "source": "produced link",
+      "src": "question:cd14f0a3dcedd2ed2c0c914d04b338a2"
+    },
+    {
+      "basis": "stored",
+      "dst": "plan:328275cee6c77c552f930cef1010a02f",
+      "kind": "asked_on",
+      "source": "question.plan_id",
+      "src": "question:7b55245b6730dcf9cc78f5d55417e122"
+    },
+    {
+      "basis": "stored",
+      "dst": "memory:79abc2e63b1c16b33d39bf945ffc5de7",
+      "kind": "ruled",
+      "source": "produced link",
+      "src": "question:7b55245b6730dcf9cc78f5d55417e122"
+    },
+    {
+      "basis": "stored",
+      "dst": "plan:328275cee6c77c552f930cef1010a02f",
+      "kind": "asked_on",
+      "source": "question.plan_id",
+      "src": "question:2da7d8d78ea8b2f6774021040ad799f0"
+    },
+    {
+      "basis": "stored",
+      "dst": "memory:4dc57e2908854361088ae985b327259e",
+      "kind": "ruled",
+      "source": "produced link",
+      "src": "question:2da7d8d78ea8b2f6774021040ad799f0"
+    },
+    {
+      "basis": "derived",
+      "dst": "plan:328275cee6c77c552f930cef1010a02f",
+      "kind": "for",
+      "source": "commit subject",
+      "src": "commit:8f4d730f"
+    }
+  ],
+  "nodes": [
+    {
+      "href": null,
+      "id": "symbol:a8a415bbfcb7d0c7e51e454612e7933dc7a610a9629537dc3869c1fc8ee6f1f5",
+      "kind": "symbol",
+      "stale": false,
+      "status": null,
+      "subtitle": "WorkStore.cpp:4577-4637",
+      "title": "list_backlinks"
+    },
+    {
+      "href": null,
+      "id": "commit:56472b3b",
+      "kind": "commit",
+      "stale": false,
+      "status": null,
+      "subtitle": "56472b3b · 2026-08-28",
+      "title": "orchestrator: launch/send/wait/interrupt/stop (plan 60 task f631dbf5, Slice 2)"
+    },
+    {
+      "href": "#/work/plans/25a90ae171e93540ba20dc4a0ebda686",
+      "id": "plan:25a90ae171e93540ba20dc4a0ebda686",
+      "kind": "plan",
+      "stale": false,
+      "status": "done",
+      "subtitle": "done 10/10",
+      "title": "60 — Orchestrator Tools: Agents Driving Agents"
+    },
+    {
+      "href": "#/work/plans/25a90ae171e93540ba20dc4a0ebda686",
+      "id": "question:68e94e0019576fe9a1a4653e0851a955",
+      "kind": "question",
+      "stale": false,
+      "status": "answered",
+      "subtitle": "plan 60 · Q1",
+      "title": "Q1 — Who may launch sessions via the tool?"
+    },
+    {
+      "href": null,
+      "id": "memory:3e0d8e077e8266dfd12928e5dedc9cf4",
+      "kind": "ruling",
+      "stale": false,
+      "status": null,
+      "subtitle": "memory 3e0d8e07",
+      "title": "Ruled: Q1 — Who may launch sessions via the tool?"
+    },
+    {
+      "href": "#/work/plans/25a90ae171e93540ba20dc4a0ebda686",
+      "id": "question:e5b7327707b42a0b0633830ee668d1d9",
+      "kind": "question",
+      "stale": false,
+      "status": "answered",
+      "subtitle": "plan 60 · Q2",
+      "title": "Q2 — May a lead agent answer its workers' permission prompts?"
+    },
+    {
+      "href": null,
+      "id": "memory:3ce897438376f997551e053f4dc7d9fd",
+      "kind": "ruling",
+      "stale": false,
+      "status": null,
+      "subtitle": "memory 3ce89743",
+      "title": "Ruled: Q2 — May a lead agent answer its workers' permission prompts?"
+    },
+    {
+      "href": "#/work/plans/25a90ae171e93540ba20dc4a0ebda686",
+      "id": "question:713e5074e3bfd18fb330b3a5b0b5f011",
+      "kind": "question",
+      "stale": false,
+      "status": "answered",
+      "subtitle": "plan 60 · Q3",
+      "title": "Q3 — Delegation limits: depth and concurrent children per lead"
+    },
+    {
+      "href": null,
+      "id": "memory:9254528896761b797c40ccc161afb9ea",
+      "kind": "ruling",
+      "stale": false,
+      "status": "superseded",
+      "subtitle": "memory 92545288 · superseded",
+      "title": "Ruled: Q3 — Delegation limits: depth and concurrent children per lead"
+    },
+    {
+      "href": "#/work/plans/25a90ae171e93540ba20dc4a0ebda686",
+      "id": "task:f631dbf5d44258bb0e41438a17c38528",
+      "kind": "task",
+      "stale": false,
+      "status": "done",
+      "subtitle": "plan 60 · task f631dbf5",
+      "title": "Slice 2: launch + send + wait + interrupt/stop — thin over routes, spawned_by session→session work_link, depth/concurrency limits (absorbs a5501df2)"
+    },
+    {
+      "href": null,
+      "id": "session:0fb8f6bf-11bb-4398-9226-955600c45362",
+      "kind": "session",
+      "stale": false,
+      "status": null,
+      "subtitle": "no orchestrated session row",
+      "title": "session 0fb8f6bf"
+    },
+    {
+      "href": null,
+      "id": "session:bb0db807-48df-45bc-a41f-8e7c71a361cb",
+      "kind": "session",
+      "stale": false,
+      "status": null,
+      "subtitle": "no orchestrated session row",
+      "title": "session bb0db807"
+    },
+    {
+      "href": null,
+      "id": "session:d8a17eeb-0938-4b62-920c-a376d976e970",
+      "kind": "session",
+      "stale": false,
+      "status": null,
+      "subtitle": "no orchestrated session row",
+      "title": "session d8a17eeb"
+    },
+    {
+      "href": null,
+      "id": "commit:8f4d730f",
+      "kind": "commit",
+      "stale": false,
+      "status": null,
+      "subtitle": "8f4d730f · 2026-08-17",
+      "title": "Doc 34 Part 2: backlinks — the reverse of work_link, and grouped counts"
+    },
+    {
+      "href": "#/work/plans/328275cee6c77c552f930cef1010a02f",
+      "id": "plan:328275cee6c77c552f930cef1010a02f",
+      "kind": "plan",
+      "stale": false,
+      "status": "done",
+      "subtitle": "done 10/10",
+      "title": "34 — The emergent wiki: linked memories rendered in plans, knowledge that assembles itself"
+    },
+    {
+      "href": "#/work/plans/328275cee6c77c552f930cef1010a02f",
+      "id": "question:cd14f0a3dcedd2ed2c0c914d04b338a2",
+      "kind": "question",
+      "stale": false,
+      "status": "answered",
+      "subtitle": "plan 34 · Q4",
+      "title": "New #/wiki/* namespace, or upgrades to existing detail views?"
+    },
+    {
+      "href": null,
+      "id": "memory:94d97cb3c37398cb2f6f463fc0ca29ff",
+      "kind": "ruling",
+      "stale": false,
+      "status": null,
+      "subtitle": "memory 94d97cb3",
+      "title": "Ruled: New #/wiki/* namespace, or upgrades to existing detail views?"
+    },
+    {
+      "href": "#/work/plans/328275cee6c77c552f930cef1010a02f",
+      "id": "question:7b55245b6730dcf9cc78f5d55417e122",
+      "kind": "question",
+      "stale": false,
+      "status": "answered",
+      "subtitle": "plan 34 · Q1",
+      "title": "Render-on-demand or materialized pages?"
+    },
+    {
+      "href": null,
+      "id": "memory:79abc2e63b1c16b33d39bf945ffc5de7",
+      "kind": "ruling",
+      "stale": false,
+      "status": null,
+      "subtitle": "memory 79abc2e6",
+      "title": "Ruled: Render-on-demand or materialized pages?"
+    },
+    {
+      "href": "#/work/plans/328275cee6c77c552f930cef1010a02f",
+      "id": "question:2da7d8d78ea8b2f6774021040ad799f0",
+      "kind": "question",
+      "stale": false,
+      "status": "answered",
+      "subtitle": "plan 34 · Q2",
+      "title": "Where does the wiki live in the dashboard?"
+    },
+    {
+      "href": null,
+      "id": "memory:4dc57e2908854361088ae985b327259e",
+      "kind": "ruling",
+      "stale": false,
+      "status": null,
+      "subtitle": "memory 4dc57e29",
+      "title": "Ruled: Where does the wiki live in the dashboard?"
+    }
+  ],
+  "root": {
+    "id": "a8a415bbfcb7d0c7e51e454612e7933dc7a610a9629537dc3869c1fc8ee6f1f5",
+    "kind": "symbol"
+  },
+  "truncated": {
+    "build": 0,
+    "commit": 0,
+    "gate": 0,
+    "question": 6,
+    "ruling": 0,
+    "session": 0,
+    "symbol": 0
+  },
+  "warnings": []
+}

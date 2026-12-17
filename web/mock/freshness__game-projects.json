@@ -1,0 +1,29 @@
+{
+  "repos": [
+    {
+      "repoId": 1,
+      "repo": "game-projects/crawler",
+      "label": "Crawler",
+      "tracked": 896,
+      "changedCount": 3,
+      "missingCount": 1,
+      "unknownCount": 0,
+      "dirtyCount": 2,
+      "autoRepair": false,
+      "localRoot": "C:/Projects/Crawler"
+    },
+    {
+      "repoId": 2,
+      "repo": "game-projects/kaarne",
+      "label": "kaarne itself",
+      "tracked": 214,
+      "changedCount": 0,
+      "missingCount": 0,
+      "unknownCount": 0,
+      "dirtyCount": 0,
+      "autoRepair": true,
+      "localRoot": "C:/Projects/app"
+    }
+  ],
+  "totals": { "changedCount": 3, "missingCount": 1, "dirtyCount": 2 }
+}
