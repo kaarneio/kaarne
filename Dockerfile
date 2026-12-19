@@ -5,8 +5,8 @@
 # fetches every dependency from GitHub/sqlite.org at configure time — none
 # are vendored except Threadix); CPM_SOURCE_CACHE is a BuildKit cache mount
 # so a rebuild after a source-only change doesn't re-download anything.
-# Runtime stage carries only the two binaries and web/ — no compiler, no
-# CPM cache, no source tree.
+# Runtime stage carries only the programs (kaarne, kaarne-index,
+# kaarne-agent-host) and web/ — no compiler, no CPM cache, no source tree.
 #
 # Toolchain: Debian 13 "trixie" packages CMake 3.31.6 and GCC 14.2, both
 # above this project's floor of CMake >=3.12/GCC >=13.1.
@@ -33,7 +33,7 @@ RUN --mount=type=cache,target=/cpm \
     cmake -S . -B build -G Ninja \
         -DCMAKE_BUILD_TYPE=Release \
         -DENABLE_TESTING=OFF \
-    && cmake --build build --target kaarne kaarne-index
+    && cmake --build build --target kaarne-programs
 
 # ---- runtime ------------------------------------------------------------
 FROM debian:trixie-slim AS runtime
@@ -51,6 +51,8 @@ RUN apt-get update && apt-get install -y --no-install-recommends curl \
 # name, kept local to this file.
 COPY --from=builder /build/build/kaarne /usr/local/bin/kaarned
 COPY --from=builder /build/build/kaarne-index /usr/local/bin/kaarne-index
+# The per-session agent host: the server finds it beside its own executable.
+COPY --from=builder /build/build/kaarne-agent-host /usr/local/bin/kaarne-agent-host
 COPY --from=builder /build/web /usr/local/share/kaarne/web
 
 # The SQLite rule: the database must live on genuinely

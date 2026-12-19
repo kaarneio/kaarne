@@ -243,6 +243,46 @@ namespace
         return progress->status == kaarne::Tasks::TaskStatus::Failed ? 1 : 0;
     }
 
+    // The two usage lines a refused run prints (stderr, exit 1), and the same lines `-h` / `--help` print first.
+    constexpr const char* kShortUsage =
+        "usage: kaarne-index --workspace WS --repo KEY --extension .ext [--language LANG] "
+        "[--server URL --token TOKEN] [PATH]\n"
+        "       kaarne-index --init [--project-root PATH] [--mcp-json PATH] [--command CMD] "
+        "[--hooks [--claude-settings PATH] [--workspace WS [--repo KEY]]]";
+
+    // `-h` / `--help`: every argument the two parsers (main's index loop and run_init's loop) accept, to stdout.
+    void print_help()
+    {
+        std::cout << kShortUsage << "\n"
+                  << "       kaarne-index --version\n"
+                  << "       kaarne-index -h | --help\n"
+                  << "\n"
+                  << "Index mode (local database, or a running server with --server):\n"
+                  << "  --workspace WS         workspace the repo belongs to (required)\n"
+                  << "  --repo KEY             repo name within the workspace (required)\n"
+                  << "  --extension .ext       file extension to index, with its leading dot (required)\n"
+                  << "  --language LANG        language of the indexed files (default: inferred per file)\n"
+                  << "  --depth full|declarations\n"
+                  << "                         how much of each file to store (local mode only; default: the\n"
+                  << "                         project's .kaarne/index.json, else full)\n"
+                  << "  --server URL           index into a running server instead of the local database\n"
+                  << "  --token TOKEN          access token for --server (required with --server)\n"
+                  << "  PATH                   directory to index (default: .)\n"
+                  << "\n"
+                  << "Init mode (--init writes the project's .mcp.json):\n"
+                  << "  --project-root PATH    project root to record (default: the current directory)\n"
+                  << "  --mcp-json PATH        file to write (default: ./.mcp.json)\n"
+                  << "  --command CMD          server command for a new entry (default: kaarne)\n"
+                  << "  --hooks                also write the Claude Code hooks into the settings file\n"
+                  << "  --claude-settings PATH settings file for --hooks (default: ./.claude/settings.json)\n"
+                  << "  --workspace WS         workspace for the hooks\n"
+                  << "  --repo KEY             repo for the hooks (needs --workspace)\n"
+                  << "\n"
+                  << "Other:\n"
+                  << "  --version              print the version and exit\n"
+                  << "  -h, --help             print this text and exit\n";
+    }
+
     // Writes KAARNE_PROJECT_ROOT into `.mcp.json`'s env
     // block, in the shape a hand-written file has: an
     // existing `mcpServers.kaarne` entry keeps its command, args, type and
@@ -262,7 +302,12 @@ namespace
         std::string hooks_repo;
         for (std::size_t i = 0; i < args.size(); ++i)
         {
-            if (args[i] == "--project-root" && i + 1 < args.size())
+            if (args[i] == "--help" || args[i] == "-h")
+            {
+                print_help();
+                return 0;
+            }
+            else if (args[i] == "--project-root" && i + 1 < args.size())
             {
                 project_root = args[++i];
             }
@@ -357,7 +402,12 @@ int main(int argc, char** argv)
 
     for (std::size_t i = 0; i < args.size(); ++i)
     {
-        if (args[i] == "--workspace" && i + 1 < args.size())
+        if (args[i] == "--help" || args[i] == "-h")
+        {
+            print_help();
+            return 0;
+        }
+        else if (args[i] == "--workspace" && i + 1 < args.size())
         {
             workspace = args[++i];
         }
@@ -398,11 +448,7 @@ int main(int argc, char** argv)
 
     if (workspace.empty() || repo.empty())
     {
-        std::cerr << "usage: kaarne-index --workspace WS --repo KEY --extension .ext [--language LANG] "
-                     "[--server URL --token TOKEN] [PATH]\n"
-                     "       kaarne-index --init [--project-root PATH] [--mcp-json PATH] [--command CMD] "
-                     "[--hooks [--claude-settings PATH] [--workspace WS [--repo KEY]]]"
-                  << std::endl;
+        std::cerr << kShortUsage << std::endl;
         return 1;
     }
     if (extension.empty())

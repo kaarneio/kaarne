@@ -4,7 +4,7 @@ setlocal EnableExtensions
 
 rem ---------------------------------------------------------------------
 rem Owner-run, double-clickable wrapper around reap-build-dirs.ps1
-rem (task BUILD-DIR-REAP, doc 70 S3). This is the "ready-to-click"
+rem (the build-folder reaper). This is the "ready-to-click"
 rem version of the two-step dance in the README: it always dry-runs
 rem first, always shows the full candidate list before asking anything,
 rem and only ever runs for real after the exact typed word YES. It takes

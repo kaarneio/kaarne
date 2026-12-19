@@ -78,14 +78,14 @@ if (EXISTS "${_kaarne_variant_path}")
     file(READ "${_kaarne_variant_path}" _kaarne_variant_file)
     string(STRIP "${_kaarne_variant_file}" _kaarne_variant_file)
     if (_kaarne_build_variant AND _kaarne_variant_file AND NOT _kaarne_build_variant STREQUAL _kaarne_variant_file)
-        message(FATAL_ERROR "KAARNE_BUILD_VARIANT=\"${_kaarne_build_variant}\" disagrees with ${_kaarne_variant_path} (\"${_kaarne_variant_file}\") -- set one (task c7fd1d1d)")
+        message(FATAL_ERROR "KAARNE_BUILD_VARIANT=\"${_kaarne_build_variant}\" disagrees with ${_kaarne_variant_path} (\"${_kaarne_variant_file}\") -- set one")
     endif()
     if (NOT _kaarne_build_variant)
         set(_kaarne_build_variant "${_kaarne_variant_file}")
     endif()
 endif()
 if (NOT _kaarne_build_variant STREQUAL "" AND NOT _kaarne_build_variant STREQUAL "debug-tools-off")
-    message(FATAL_ERROR "Unknown kaarne build variant \"${_kaarne_build_variant}\" (KAARNE_BUILD_VARIANT / kaarne-build-variant): the only variant is \"debug-tools-off\" (task c7fd1d1d)")
+    message(FATAL_ERROR "Unknown kaarne build variant \"${_kaarne_build_variant}\" (KAARNE_BUILD_VARIANT / kaarne-build-variant): the only variant is \"debug-tools-off\"")
 endif()
 if (_kaarne_build_variant STREQUAL "debug-tools-off")
     set(KAARNE_ENABLE_DEBUG_TOOLS OFF CACHE BOOL "Compile in and register the debug-only `debug` MCP tool (dev/CI ON, release OFF)." FORCE)
@@ -97,7 +97,7 @@ elseif (_KAARNE_DEBUG_TOOLS_FORCED_BY_VARIANT)
 endif()
 message(STATUS "kaarne build variant: ${_kaarne_build_variant} (KAARNE_ENABLE_DEBUG_TOOLS=${KAARNE_ENABLE_DEBUG_TOOLS})")
 if (KAARNE_RELEASE_BUILD AND KAARNE_ENABLE_DEBUG_TOOLS)
-    message(FATAL_ERROR "KAARNE_ENABLE_DEBUG_TOOLS=ON in a release build (KAARNE_RELEASE_BUILD=ON): a release never ships the debug tool -- configure with -DKAARNE_ENABLE_DEBUG_TOOLS=OFF (task 0421d929)")
+    message(FATAL_ERROR "KAARNE_ENABLE_DEBUG_TOOLS=ON in a release build (KAARNE_RELEASE_BUILD=ON): a release never ships the debug tool -- configure with -DKAARNE_ENABLE_DEBUG_TOOLS=OFF")
 endif()
 
 set(CMAKE_CXX_STANDARD 23)
@@ -343,6 +343,7 @@ FN_Collect_Sources(KAARNE_TASKS_SOURCES KAARNE_TASKS_HEADERS
 add_library(kaarne_tasks STATIC ${KAARNE_TASKS_SOURCES} ${KAARNE_TASKS_HEADERS})
 target_include_directories(kaarne_tasks PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/src")
 Target_Set_Warnings(kaarne_tasks ${ENABLE_WARNINGS} ${ENABLE_WARNINGS_AS_ERRORS})
+
 
 # Promoted out of Tasks/ into its own module —
 # ingest-upload session state, not a task, and the future home of a more
@@ -895,6 +896,19 @@ target_include_directories(kaarne-agent-host PRIVATE "${CMAKE_BINARY_DIR}/genera
 # kaarne-index and kaarne-interrupt-helper no longer leave an old-named file beside them, and the old
 # target names are gone.
 
+# kaarne-programs: every program a running kaarne starts or needs beside itself, in one target, and nothing test-only:
+# the server (kaarne), the indexer (kaarne-index), the per-session agent host (kaarne-agent-host) and, on Windows, the
+# interrupt helper (kaarne-interrupt-helper). The daemon finds the last two beside its own executable. `cmake --build
+# build --target kaarne-programs` is the build line README.md gives. The same programs are what a release package holds:
+# scripts/package-release.sh/.ps1 build them and scripts/verify-package.sh/.ps1 require them; a test in the private tree
+# fails when those lists and KAARNE_PROGRAMS differ.
+set(KAARNE_PROGRAMS kaarne kaarne-index kaarne-agent-host)
+if (WIN32)
+    list(APPEND KAARNE_PROGRAMS kaarne-interrupt-helper)
+endif()
+add_custom_target(kaarne-programs)
+add_dependencies(kaarne-programs ${KAARNE_PROGRAMS})
+
 if (ENABLE_TESTING)
     enable_testing()
 
@@ -952,6 +966,7 @@ if (ENABLE_TESTING)
     if (NOT WIN32)
         list(REMOVE_ITEM KAARNE_TEST_SOURCES "${CMAKE_CURRENT_SOURCE_DIR}/tests/fixtures/CtrlCTrampoline.cpp")
     endif()
+
 
     # kaarne-index's remote-mode logic (KaarneIndexRemote.cpp) lives outside
     # tests/ (it's real product code, shipped in the kaarne-index binary),
@@ -1045,7 +1060,7 @@ if (ENABLE_TESTING)
         COMMAND ${CMAKE_COMMAND} -E copy_if_different
             "${CMAKE_CURRENT_SOURCE_DIR}/packaging/hooks/kaarne-guard-git.sh"
             "$<TARGET_FILE_DIR:kaarne_tests>"
-        COMMENT "Copying kaarne-guard-git.sh next to kaarne_tests.exe (task 50faeb9b -- runtime-resolved sibling file, never a compile-time baked path)"
+        COMMENT "Copying kaarne-guard-git.sh next to kaarne_tests.exe (runtime-resolved sibling file, never a compile-time baked path)"
     )
     # tests/guard_kill_script_test.cpp
     # drives the REAL kill-guard wrappers and their shared analyzer, same
@@ -1057,7 +1072,7 @@ if (ENABLE_TESTING)
             "${CMAKE_CURRENT_SOURCE_DIR}/packaging/hooks/kaarne-guard-kill.ps1"
             "${CMAKE_CURRENT_SOURCE_DIR}/packaging/hooks/kaarne-guard-kill.py"
             "$<TARGET_FILE_DIR:kaarne_tests>"
-        COMMENT "Copying the kaarne-guard-kill hook (sh/ps1/py) next to kaarne_tests.exe (task 5ffb305e)"
+        COMMENT "Copying the kaarne-guard-kill hook (sh/ps1/py) next to kaarne_tests.exe"
     )
     # tests/transcript_golden_test.cpp reads the
     # recorded transcripts and their golden projections next to the binary,
@@ -1068,7 +1083,7 @@ if (ENABLE_TESTING)
         COMMAND ${CMAKE_COMMAND} -E copy_directory
             "${CMAKE_CURRENT_SOURCE_DIR}/tests/fixtures/transcripts"
             "$<TARGET_FILE_DIR:kaarne_tests>/transcript-fixtures"
-        COMMENT "Copying tests/fixtures/transcripts next to kaarne_tests.exe (task 66419701 transcript goldens)"
+        COMMENT "Copying tests/fixtures/transcripts next to kaarne_tests.exe (transcript goldens)"
     )
     add_dependencies(kaarne_tests kaarne_tests_transcript_fixtures)
 
@@ -1082,9 +1097,10 @@ if (ENABLE_TESTING)
         COMMAND ${CMAKE_COMMAND} -E copy_directory
             "${CMAKE_CURRENT_SOURCE_DIR}/tests/fixtures/store"
             "$<TARGET_FILE_DIR:kaarne_tests>/model-host-fixtures/store"
-        COMMENT "Copying tests/fixtures/{gguf,store} next to kaarne_tests.exe (plan 77-M S-1 model store fixtures)"
+        COMMENT "Copying tests/fixtures/{gguf,store} next to kaarne_tests.exe (model store fixtures)"
     )
     add_dependencies(kaarne_tests kaarne_tests_model_host_fixtures)
+
 
     # The PowerShell
     # twin too -- guard_git_script_test.cpp now runs every gate-attestation
@@ -1315,167 +1331,8 @@ if (ENABLE_TESTING)
     # binary's own output is completely correct — this is a bug in the
     # discovery script itself, not in the tests.
     #
-    # Sharded ctest registration instead:
-    # reads tests/shard-map.json (measured per-file seconds/cases/tier —
-    # scripts/measure-tests.sh) at configure time and greedily bin-packs
-    # the files into KAARNE_TEST_SHARDS shards (largest file first, always
-    # into the currently-lightest shard — same algorithm as
-    # scripts/run-tests.sh/.ps1, so a `ctest -jN` shard and a
-    # `run-tests.sh --shards N` shard land on the same partition for the
-    # same N), registering one add_test() per shard so `ctest -j N` gets
-    # real parallelism; doctest's own report still gives full per-case
-    # detail on any shard's failure.
-    #
-    # Not file(READ)+string(JSON ...): that needs CMake >= 3.19 and this
-    # project's cmake_minimum_required (at the top of this file) is 3.12..4.0.
-    # shard-map.json's per-file objects are simple and flat enough that a
-    # plain regex extraction works back to 3.12 with no extra
-    # configure-time dependency (no python/execute_process) and no second
-    # generated artifact that would need to be kept in sync with the JSON
-    # by hand.
-    set(KAARNE_TEST_SHARDS "16" CACHE STRING
-        "Number of ctest shards to bin-pack tests/shard-map.json into (doc 67 Q2 default: max(2, cores/2) — 16 on this box's 32 logical cores)")
-    set(KAARNE_SHARD_MAP_JSON "${CMAKE_CURRENT_SOURCE_DIR}/tests/shard-map.json")
-
-    if(KAARNE_TEST_SHARDS LESS 1)
-        message(FATAL_ERROR "KAARNE_TEST_SHARDS must be >= 1, got ${KAARNE_TEST_SHARDS}")
-    endif()
-
-    file(READ "${KAARNE_SHARD_MAP_JSON}" _kaarne_shard_json_raw)
-    string(REGEX REPLACE "[\r\n]+" " " _kaarne_shard_json_flat "${_kaarne_shard_json_raw}")
-    string(REGEX MATCHALL "\"file\": \"[^\"]+\", *\"seconds\": [0-9.]+, *\"cases\": [0-9]+, *\"tier\": \"[a-z]+\""
-           _kaarne_shard_entries "${_kaarne_shard_json_flat}")
-    list(LENGTH _kaarne_shard_entries _kaarne_shard_entry_count)
-    if(_kaarne_shard_entry_count EQUAL 0)
-        message(FATAL_ERROR "kaarne_tests sharding: parsed 0 file entries from ${KAARNE_SHARD_MAP_JSON} — format changed?")
-    endif()
-
-    # Parse each entry -> parallel name/ms lists, ms as an integer (CMake's
-    # math() is integer-only) so the bin-pack comparisons below are exact.
-    set(_kaarne_shard_names "")
-    set(_kaarne_shard_ms "")
-    foreach(_kaarne_entry ${_kaarne_shard_entries})
-        string(REGEX REPLACE ".*\"file\": \"([^\"]+)\".*" "\\1" _kaarne_name "${_kaarne_entry}")
-        string(REGEX REPLACE ".*\"seconds\": ([0-9.]+).*" "\\1" _kaarne_secs "${_kaarne_entry}")
-        string(REGEX MATCH "^([0-9]+)(\\.([0-9]+))?$" _kaarne_secs_match "${_kaarne_secs}")
-        set(_kaarne_int "${CMAKE_MATCH_1}")
-        set(_kaarne_frac "${CMAKE_MATCH_3}")
-        string(SUBSTRING "${_kaarne_frac}000" 0 3 _kaarne_frac3)
-        math(EXPR _kaarne_ms "${_kaarne_int} * 1000 + ${_kaarne_frac3}")
-        list(APPEND _kaarne_shard_names "${_kaarne_name}")
-        list(APPEND _kaarne_shard_ms "${_kaarne_ms}")
-    endforeach()
-
-    # Membership from the filesystem, CMake-side: a tests/*_test.cpp file added after
-    # shard-map.json was last regenerated is otherwise never registered in
-    # ANY add_test() shard, silently excluded from `ctest -j N` forever. This
-    # is the lighter, WARNING-only treatment (not scheduling): folding an
-    # unmapped file into the bin-pack above would mean re-running the
-    # selection-sort/greedy-pack loop with a synthetic zero-duration entry,
-    # which would push this block well past a reasonable size
-    # for the scheduling version — a configure-time message(WARNING) naming
-    # the file(s) is the accepted fallback, matching what run-tests.sh's own
-    # --strict-map does (loud, never silent) without the extra complexity.
-    file(GLOB _kaarne_disk_test_files RELATIVE "${CMAKE_CURRENT_SOURCE_DIR}/tests"
-         "${CMAKE_CURRENT_SOURCE_DIR}/tests/*_test.cpp")
-    set(_kaarne_unmapped_files "")
-    foreach(_kaarne_disk_f ${_kaarne_disk_test_files})
-        list(FIND _kaarne_shard_names "${_kaarne_disk_f}" _kaarne_found_idx)
-        if(_kaarne_found_idx EQUAL -1)
-            list(APPEND _kaarne_unmapped_files "${_kaarne_disk_f}")
-        endif()
-    endforeach()
-    if(_kaarne_unmapped_files)
-        message(WARNING "kaarne_tests sharding: tests/*_test.cpp file(s) on disk but absent from "
-                "${KAARNE_SHARD_MAP_JSON} -- excluded from every ctest shard until the map is "
-                "regenerated (scripts/measure-tests.sh): ${_kaarne_unmapped_files}")
-    endif()
-
-    list(LENGTH _kaarne_shard_names _kaarne_file_count)
-    math(EXPR _kaarne_last_idx "${_kaarne_file_count} - 1")
-
-    # Selection sort by ms descending, tracked as a permutation of indices
-    # (CMake lists have no "sort by external key" primitive, and swapping
-    # list elements in place is awkward — tracking a `used` flag per index
-    # and re-scanning for the current max is simpler). File count is <=~90
-    # so the O(n^2) scan is configure-time noise (a few ms).
-    set(_kaarne_used "")
-    foreach(_i RANGE 0 ${_kaarne_last_idx})
-        list(APPEND _kaarne_used 0)
-    endforeach()
-    set(_kaarne_sorted_idx "")
-    foreach(_pick RANGE 0 ${_kaarne_last_idx})
-        set(_kaarne_best_i -1)
-        set(_kaarne_best_ms -1)
-        foreach(_i RANGE 0 ${_kaarne_last_idx})
-            list(GET _kaarne_used ${_i} _kaarne_is_used)
-            if(_kaarne_is_used EQUAL 0)
-                list(GET _kaarne_shard_ms ${_i} _kaarne_cur_ms)
-                if(_kaarne_cur_ms GREATER _kaarne_best_ms)
-                    set(_kaarne_best_ms ${_kaarne_cur_ms})
-                    set(_kaarne_best_i ${_i})
-                endif()
-            endif()
-        endforeach()
-        list(APPEND _kaarne_sorted_idx ${_kaarne_best_i})
-        list(REMOVE_AT _kaarne_used ${_kaarne_best_i})
-        list(INSERT _kaarne_used ${_kaarne_best_i} 1)
-    endforeach()
-
-    # Greedy bin-pack: largest file first, always into the currently
-    # lightest of the KAARNE_TEST_SHARDS bins.
-    foreach(_s RANGE 1 ${KAARNE_TEST_SHARDS})
-        set(_kaarne_bin_total_${_s} 0)
-        set(_kaarne_bin_files_${_s} "")
-    endforeach()
-    foreach(_idx ${_kaarne_sorted_idx})
-        list(GET _kaarne_shard_names ${_idx} _kaarne_f_name)
-        list(GET _kaarne_shard_ms ${_idx} _kaarne_f_ms)
-        set(_kaarne_min_bin 1)
-        set(_kaarne_min_total ${_kaarne_bin_total_1})
-        foreach(_s RANGE 2 ${KAARNE_TEST_SHARDS})
-            if(_kaarne_bin_total_${_s} LESS _kaarne_min_total)
-                set(_kaarne_min_total ${_kaarne_bin_total_${_s}})
-                set(_kaarne_min_bin ${_s})
-            endif()
-        endforeach()
-        list(APPEND _kaarne_bin_files_${_kaarne_min_bin} ${_kaarne_f_name})
-        math(EXPR _kaarne_new_total "${_kaarne_bin_total_${_kaarne_min_bin}} + ${_kaarne_f_ms}")
-        set(_kaarne_bin_total_${_kaarne_min_bin} ${_kaarne_new_total})
-    endforeach()
-
-    set(_kaarne_predicted_max_ms 0)
-    foreach(_s RANGE 1 ${KAARNE_TEST_SHARDS})
-        if(_kaarne_bin_total_${_s} GREATER _kaarne_predicted_max_ms)
-            set(_kaarne_predicted_max_ms ${_kaarne_bin_total_${_s}})
-        endif()
-    endforeach()
-    message(STATUS "kaarne_tests: ${KAARNE_TEST_SHARDS} ctest shards, predicted max shard ~${_kaarne_predicted_max_ms} ms (doc 67 §6 Q2 plateau)")
-
-    foreach(_s RANGE 1 ${KAARNE_TEST_SHARDS})
-        list(LENGTH _kaarne_bin_files_${_s} _kaarne_bin_count)
-        if(_kaarne_bin_count EQUAL 0)
-            message(STATUS "kaarne_tests_shard${_s}: 0 files assigned (KAARNE_TEST_SHARDS > file count?) — not registered")
-            continue()
-        endif()
-        # Anchor on a path separator, not bare "*<filename>" -- doctest's -sf
-        # match is a plain suffix glob and this suite has real
-        # filename-is-a-suffix-of-another collisions ("search_test.cpp" is a
-        # suffix of "file_search_test.cpp"; "json_test.cpp" is a suffix of
-        # "kaarne_init_mcp_json_test.cpp"). Listing both separators (comma =
-        # OR in doctest's filter syntax) is correct regardless of whether
-        # __FILE__ came out backslash- or forward-slash-style. See
-        # scripts/run-tests.sh's build_sf_arg().
-        set(_kaarne_sf_arg "")
-        foreach(_f ${_kaarne_bin_files_${_s}})
-            if(_kaarne_sf_arg STREQUAL "")
-                set(_kaarne_sf_arg "*/${_f},*\\${_f}")
-            else()
-                set(_kaarne_sf_arg "${_kaarne_sf_arg},*/${_f},*\\${_f}")
-            endif()
-        endforeach()
-        add_test(NAME "kaarne_tests_shard${_s}" COMMAND kaarne_tests "-sf=${_kaarne_sf_arg}")
-    endforeach()
+    # Sharded ctest registration instead: Cmake/KaarneTestShards.cmake (same scope).
+    include(KaarneTestShards)
 
     # known_flaky_kaarne_tests: the Windows console-attachment-flaky Ctrl+C
     # interrupt tests,

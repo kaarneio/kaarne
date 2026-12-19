@@ -184,7 +184,7 @@ namespace kaarne::Mcp::Tools::TestScope
         }
     } // namespace
 
-    std::optional<Kind> parse_kind(std::string_view text)
+    std::optional<Kind> kind_from_name(std::string_view text)
     {
         if (text == "quick")
         {
@@ -198,7 +198,17 @@ namespace kaarne::Mcp::Tools::TestScope
         {
             return Kind::Cases;
         }
+        if (text == "area")
+        {
+            return Kind::Area;
+        }
         return std::nullopt;
+    }
+
+    std::optional<Kind> parse_kind(std::string_view text)
+    {
+        // Every recorded scope name is a submittable one: the area runner exists (run_scoped_test_job, ToolsBuild.cpp).
+        return kind_from_name(text);
     }
 
     std::string_view to_string(Kind kind)
@@ -211,6 +221,8 @@ namespace kaarne::Mcp::Tools::TestScope
             return "touched";
         case Kind::Cases:
             return "cases";
+        case Kind::Area:
+            return "area";
         case Kind::Full:
             break;
         }
@@ -232,7 +244,7 @@ namespace kaarne::Mcp::Tools::TestScope
         {
             if (target.starts_with(kTargetPrefix))
             {
-                if (const auto kind = parse_kind(std::string_view(target).substr(kTargetPrefix.size())))
+                if (const auto kind = kind_from_name(std::string_view(target).substr(kTargetPrefix.size())))
                 {
                     return *kind;
                 }
@@ -439,6 +451,128 @@ namespace kaarne::Mcp::Tools::TestScope
             }
         }
         return base_from_targets(action, targets);
+    }
+
+    namespace
+    {
+        // The strings of a targets_json array; [] for anything that is not one (malformed JSON included).
+        [[nodiscard]] std::vector<std::string> targets_of_json(std::string_view targets_json)
+        {
+            std::vector<std::string> targets;
+            if (targets_json.empty())
+            {
+                return targets;
+            }
+            const auto parsed = nlohmann::json::parse(targets_json, /*cb=*/nullptr, /*allow_exceptions=*/false);
+            if (parsed.is_array())
+            {
+                for (const auto& target : parsed)
+                {
+                    if (target.is_string())
+                    {
+                        targets.push_back(target.get<std::string>());
+                    }
+                }
+            }
+            return targets;
+        }
+    } // namespace
+
+    std::optional<AreaDepth> parse_area_depth(std::string_view text)
+    {
+        if (text == "quick")
+        {
+            return AreaDepth::Quick;
+        }
+        if (text == "all")
+        {
+            return AreaDepth::All;
+        }
+        return std::nullopt;
+    }
+
+    std::string_view to_string(AreaDepth depth)
+    {
+        return depth == AreaDepth::All ? "all" : "quick";
+    }
+
+    std::vector<std::string> area_targets(std::string_view area_id, AreaDepth depth, std::string_view base_sha)
+    {
+        std::vector<std::string> out{target_for(Kind::Area), std::string(kAreaTargetPrefix) + std::string(area_id),
+            std::string(kDepthTargetPrefix) + std::string(to_string(depth))};
+        if (!base_sha.empty())
+        {
+            out.push_back(base_target_for(base_sha));
+        }
+        return out;
+    }
+
+    std::string area_from_targets(std::string_view action, const std::vector<std::string>& targets)
+    {
+        if (kind_from_targets(action, targets) != Kind::Area)
+        {
+            return {};
+        }
+        for (const auto& target : targets)
+        {
+            if (target.starts_with(kAreaTargetPrefix))
+            {
+                return target.substr(kAreaTargetPrefix.size());
+            }
+        }
+        return {};
+    }
+
+    std::string area_from_targets_json(std::string_view action, std::string_view targets_json)
+    {
+        if (action != "test")
+        {
+            return {};
+        }
+        return area_from_targets(action, targets_of_json(targets_json));
+    }
+
+    AreaDepth area_depth_from_targets(std::string_view action, const std::vector<std::string>& targets)
+    {
+        if (kind_from_targets(action, targets) != Kind::Area)
+        {
+            return AreaDepth::Quick;
+        }
+        for (const auto& target : targets)
+        {
+            if (target.starts_with(kDepthTargetPrefix))
+            {
+                return parse_area_depth(std::string_view(target).substr(kDepthTargetPrefix.size())).value_or(AreaDepth::Quick);
+            }
+        }
+        return AreaDepth::Quick;
+    }
+
+    AreaDepth area_depth_from_targets_json(std::string_view action, std::string_view targets_json)
+    {
+        if (action != "test")
+        {
+            return AreaDepth::Quick;
+        }
+        return area_depth_from_targets(action, targets_of_json(targets_json));
+    }
+
+    std::string validate_area_id(std::string_view id)
+    {
+        if (id.empty())
+        {
+            return "`area` must not be empty";
+        }
+        if (id.size() > kMaxAreaIdBytes)
+        {
+            return "`area` is longer than " + std::to_string(kMaxAreaIdBytes) + " bytes";
+        }
+        const auto lower_or_digit = [](char c) { return (c >= 'a' && c <= 'z') || (c >= '0' && c <= '9'); };
+        if (!lower_or_digit(id.front()) || !std::all_of(id.begin(), id.end(), [&](char c) { return lower_or_digit(c) || c == '-'; }))
+        {
+            return "`area` must be an area id: [a-z0-9][a-z0-9-]* (at most " + std::to_string(kMaxAreaIdBytes) + " bytes)";
+        }
+        return {};
     }
 
     const std::vector<Hub>& hubs()
@@ -763,6 +897,101 @@ namespace kaarne::Mcp::Tools::TestScope
              }()},
             {"maxImpactedTestFilesPerChange", kMaxImpactedTestFilesPerChange},
         };
+    }
+
+    bool path_always_outside_areas(std::string_view raw)
+    {
+        const std::string path = forward_slashes(std::string(raw));
+        if (path.starts_with("tests/support/") || path.starts_with("tests/fixtures/"))
+        {
+            return true;
+        }
+        if (path == ".kaarne/build.json")
+        {
+            return true;
+        }
+        // The test program (tests/main.cpp, tests/main_known_flaky.cpp): not tests, and it decides what every run selects.
+        return path.starts_with("tests/main") && path.find('/', 6) == std::string::npos && ends_with(path, ".cpp");
+    }
+
+    nlohmann::json area_selection_json(const AreaSelection& selection)
+    {
+        nlohmann::json out{
+            {"scope", std::string(to_string(Kind::Area))},
+            {"area", selection.area_id},
+            {"depth", std::string(to_string(selection.depth))},
+            {"refusal", selection.refusal.empty() ? nlohmann::json(nullptr) : nlohmann::json(selection.refusal)},
+            {"changedPaths", selection.changed_paths.size()},
+            {"outside", selection.outside},
+            {"concurrentFiles", selection.concurrent_files},
+            {"changedTestFiles", selection.changed_test_files},
+            {"listIncomplete", selection.list_incomplete},
+            {"exclusiveTestFiles", selection.exclusive_test_files},
+            {"guards", selection.guards},
+        };
+        if (selection.refusal.empty())
+        {
+            out["includeMap"] = selection_json(selection.touched);
+        }
+        return out;
+    }
+
+    std::string area_refusal_text(const AreaSelection& selection)
+    {
+        const std::string head = "area run area=" + selection.area_id + ": refused (" + selection.refusal + ") -- ";
+        if (selection.refusal == kAreaEmptyDiffReason)
+        {
+            return head + "the diff is empty: there is no change to judge, and a lane record for no change is meaningless";
+        }
+        if (selection.refusal == kAreaUnknownReason)
+        {
+            return head + "the area list has no area \"" + selection.area_id + "\"";
+        }
+        if (selection.refusal == kAreaOutsideReason)
+        {
+            std::string text = head + std::to_string(selection.outside.size()) + " changed file(s) are outside the area:";
+            for (std::size_t i = 0; i < selection.outside.size() && i < kMaxOutsideFilesNamed; ++i)
+            {
+                text += "\n  " + selection.outside[i];
+            }
+            if (selection.outside.size() > kMaxOutsideFilesNamed)
+            {
+                text += "\n  ... and " + std::to_string(selection.outside.size() - kMaxOutsideFilesNamed) + " more";
+            }
+            text += "\nuse scope=touched (an area run judges only a change inside its area; tests/support/**, tests/fixtures/**, "
+                    "tests/main.cpp, the area list and .kaarne/build.json are outside every area)";
+            return text;
+        }
+        return {};
+    }
+
+    std::string area_step_args(
+        std::string_view concurrent_args, AreaDepth depth, const std::vector<std::string>& files, const std::vector<std::string>& guards)
+    {
+        std::string args = trim(std::string(concurrent_args));
+        args += (args.empty() ? "" : " ");
+        args += depth == AreaDepth::All ? "--kaarne-files=" : "--kaarne-quick-of=";
+        args += join(files, ",");
+        std::vector<std::string> patterns;
+        for (const auto& guard : guards)
+        {
+            std::string pattern;
+            for (const unsigned char c : guard)
+            {
+                pattern += (c <= ' ' || c == 0x7f || c == '"') ? '?' : (c > 127 ? '*' : static_cast<char>(c));
+            }
+            if (!pattern.empty())
+            {
+                patterns.push_back(std::move(pattern));
+            }
+        }
+        if (!patterns.empty())
+        {
+            args += " --kaarne-guards=" + join(patterns, ",");
+        }
+        args += " ";
+        args += kFilteredRunMarker;
+        return args;
     }
 
     std::string quick_step_args(std::string_view concurrent_args, const std::vector<std::string>& impacted_test_files)

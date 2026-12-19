@@ -47,7 +47,7 @@ text ranges, bytes whole, the one 404, 400, 413 / 415 with `size` / `maxBytes`).
 large to keep in the repo (a document over the viewer's 1 MiB read) makes it itself and hands it in:
 `mockKeepContentFile(path, textOrBytes)` (`api.js`), served by the same rules for that page load.
 
-## Ground rules (from doc 11 — keep these true)
+## Ground rules (keep these true)
 
 - **No `innerHTML`, ever.** Memory bodies and search results are
   agent-authored, untrusted input. All rendering goes through `dom.js`
@@ -68,7 +68,7 @@ style.css         all styling; light + dark are both selected sets
 app.js            hash router + header/nav shell
 api.js            fetch wrapper; MOCK switch; the whole mock layer
 dom.js            element builder (textContent-only), formatters, badges
-views/            one module per screen (doc 11, Part 7)
+views/            one module per screen
   connect.js      Screen 0 — token sign-in + bootstrap case
   workspaces.js   Screen 1 — list/create; slug immutable; delete disabled
   members.js      Screen 2 — members, one-time token panel, guard rails
@@ -92,7 +92,7 @@ views/            one module per screen (doc 11, Part 7)
   search.js       Screen 4 — search + memories, read-only
   status.js       Screen 5 — health, journal mode, row counts, tasks
   atlas.js        the WebGL graph explorer
-  browse.js       doc 21 Part 3 — the file card dashboard, reached from a
+  browse.js       the file card dashboard, reached from a
                    project row's "Browse files" link. List/Cards toggle,
                    version history, breadcrumb trail in the URL.
   workPlans.js    doc 27b — the plans board (status filter, progress from
@@ -349,10 +349,10 @@ At the three widths:
 
 Two open questions concern what an area line shows, and the docs follow the
 build until they are ruled:
-- MC-Q9 (040fb2fc): the Work line shows both the slot `N questions wait` and a
+- MC-Q9: the Work line shows both the slot `N questions wait` and a
   count badge, and at the 220 px menu width the slot is cut. Option A would drop
   the badge from the header.
-- MC-Q10 (2831dfda): a long chart name in the Organisation slot is cut with "…",
+- MC-Q10: a long chart name in the Organisation slot is cut with "…",
   and the full name is in its title.
 
 **What the Appearance options draw on the menu** (plan MENU-C §1.4). The C menu
@@ -506,7 +506,7 @@ V2-BASE, before ORCHESTRATOR-CARDS, every selector under `.cards-v3` (and the pa
 class). A phone page: the line goes in `m/style.css`'s PHONE-CARD-LADDER block.
 
 **The vault template.** The V1 copies of `style.css` and `m-style.css` in the
-vault's older template folders are a snapshot of these files at tip `c4735401` (RELEASE-NESTED) — before V2-BASE, every slice and the `@charset` line. Refresh both
+vault's older template folders are a snapshot of these files at an earlier tip (RELEASE-NESTED) — before V2-BASE, every slice and the `@charset` line. Refresh both
 from the merged tip after S11 (the vault README's "Refreshing" steps); the
 current template is V6 (the vault SITE-MOCKUPS folder), not those copies.
 
@@ -595,7 +595,7 @@ desktop-specific code.
 ## The mock folder is the API spec
 
 Each file is the exact response shape the C++ `/api/*` implementation should
-produce (doc 11, Part 9). Error responses:
+produce. Error responses:
 `{ "error": { "code": "...", "message": "..." } }`; `GET /api/me` against a
 database with zero principals returns **401 with code `no_principals`** (the
 bootstrap signal).
@@ -613,17 +613,17 @@ implemented in the mock layer and flagged with comments in `api.js`:
    it also *adds* a membership, which is how Screen 2 grants a member access
    to a second workspace.
 5. `GET /api/repos/{id}/file?path=&blob=` and
-   `GET /api/repos/{id}/file/history?path=` (doc 21 Part 2) — current and
+   `GET /api/repos/{id}/file/history?path=` — current and
    historical file content for `browse.js`. The mock enforces the same
    blob-reachability rule the real handler must: a `blob` id not in that
    file's own history is refused, not silently served from another file.
    Fixture content only exists for a handful of paths in
    `mock/filecontents__1.json`; every other tracked path 404s the content
    route the same way an untracked path would.
-6. The five `/api/work/*` routes (doc 27b — the Work surface; these fixtures
-   ARE the contract 27a's C++ routes implement, written before the backend
-   per doc 28's pairing rule). Column names and enums are verbatim from
-   doc 27 Part 3; everything else here is this mock's proposal, flagged for
+6. The five `/api/work/*` routes (the Work surface; these fixtures
+   ARE the contract the C++ routes implement, written before the backend
+   by the pairing rule). Column names and enums are verbatim from
+   the work schema; everything else here is this mock's proposal, flagged for
    backend review:
    - `GET /api/work/plans?status=` → `work_plans.json`: bare array of plan
      rows. Each row adds two non-column fields the board needs:
@@ -647,5 +647,5 @@ implemented in the mock layer and flagged with comments in `api.js`:
    - `GET /api/work/ledger` → `work_ledger.json` verbatim: the generated
      Status Ledger successor (`generated_at`, per-plan status + progress +
      open tasks, `punch_list` = tasks `shared_gap`-linked to N plans,
-     `todos`, `recently_closed`). The optional generated vault file
-     (doc 27 Part 5 Q5) consumes this same aggregation.
+     `todos`, `recently_closed`). The optional generated markdown file
+     consumes this same aggregation.

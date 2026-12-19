@@ -2359,7 +2359,7 @@ details.reasoning-doc > summary .hint { font-weight: 400; font-size: var(--fs-2)
 .code-copy-btn[data-state="failed"] { color: var(--status-critical); }
 .code-copy-scratch { position: fixed; top: 0; left: -9999px; width: 1px; height: 1px; opacity: 0; }
 
-/* Doc 34 — the knowledge map's symbol tier and its inline backlinks. */
+/* The knowledge map's symbol tier and its inline backlinks. */
 .wiki-symbol-list { list-style: none; margin: 0; padding: 0; }
 .wiki-symbol-row { border-bottom: 1px solid var(--hairline); }
 .wiki-symbol-row:last-child { border-bottom: none; }

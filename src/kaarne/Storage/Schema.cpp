@@ -1300,8 +1300,8 @@ namespace kaarne::Storage
             -- key to server-runner sessions -- for keys that must never
             -- reach a client runner's command channel.
             -- Resolving which credential a session actually uses (splitting
-            -- by storage_kind, honest provenance display) is task
-            -- 351641e8's job, not this table's -- this is the custody
+            -- by storage_kind, honest provenance display) is a later
+            -- change's job, not this table's -- this is the custody
             -- split becoming real data, not yet consumed.
             CREATE TABLE credential (
                 credential_id      TEXT PRIMARY KEY,

@@ -3,6 +3,7 @@
 
 #include "kaarne/Brand.hpp"
 #include "kaarne/Mcp/RoleBinding.hpp"
+#include "kaarne/Mcp/Tools/ToolsBuildTestScope.hpp"
 #include "kaarne/Orchestrator/PolicyGates.hpp"
 #include "kaarne/Orchestrator/Worktree.hpp"
 #include "kaarne/Storage/AgentSessionStore.hpp"
@@ -977,11 +978,16 @@ namespace kaarne::Mcp
             }
             return row.action == "webtest" && row.targets_json.find("\"scope=browser\"") == std::string::npos;
         };
-        // A light job (scope=quick/touched) never attests a lane tip
-        // full: an Implementer's self-check on a worktree still at the tip
-        // is no sweep.
+        // A light job never attests a lane tip full: an Implementer's
+        // self-check on a worktree still at the tip is no sweep. Light = the
+        // scope kind the runner and the attestation read from the row is not
+        // Full (ToolsBuild.cpp record_build_job_attestation: light_job = test
+        // && scope != Full), so quick, touched, cases, area
+        // and any later kind follow without a list here. PARSED, never a
+        // substring: malformed or crafted targets_json (a plain test's target
+        // `x","scope=...`) decodes to Full, so it stays a sweep.
         const auto is_light = [](const Storage::BuildJobRow& row) {
-            return row.targets_json.find("\"scope=quick\"") != std::string::npos || row.targets_json.find("\"scope=touched\"") != std::string::npos;
+            return Tools::TestScope::kind_from_targets_json(row.action, row.targets_json) != Tools::TestScope::Kind::Full;
         };
         const auto matches = [&](const Storage::BuildJobRow& row) {
             return row.attempt_of.empty() && is_sweep_action(row) && !is_light(row) && lower(row.head_sha) == wanted;

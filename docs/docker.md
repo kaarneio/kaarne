@@ -8,7 +8,8 @@ were not, and are given as the compose form of a checked command. `docker compos
 not been executed; the checked plain `docker run` commands use the same image and the same entrypoint
 (`/usr/local/bin/kaarned`) as the compose service.
 
-The image holds two binaries (`/usr/local/bin/kaarned`, `/usr/local/bin/kaarne-index`) and the dashboard
+The image holds three programs (`/usr/local/bin/kaarned`, `/usr/local/bin/kaarne-index`, `/usr/local/bin/kaarne-agent-host`,
+all built by the `kaarne-programs` target) and the dashboard
 (`/usr/local/share/kaarne/web`). The data lives in the volume mounted at `/var/lib/kaarne`, owned by the unprivileged
 user `kaarne`. The server listens on `0.0.0.0:8779` inside the container.
 

@@ -219,7 +219,7 @@ export async function render(container, ctx) {
   ]));
 
   // Tabs across every session sharing this work item — reopening the same
-  // origin's other sessions without leaving the page (task 2's own ask).
+  // origin's other sessions without leaving the page.
   const tabs = siblings.length > 1
     ? sessionTabStrip({
         sessions: siblings,

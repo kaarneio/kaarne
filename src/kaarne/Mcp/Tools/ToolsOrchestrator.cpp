@@ -5209,7 +5209,7 @@ namespace kaarne::Mcp::Tools
         // caller cannot forge it. Same thread: the handler runs synchronously inside rotate_session.
         thread_local const std::string* t_rotation_metered_grant = nullptr;
 
-        // TWIN SITES (plan 85 T2): six places build a session's instructions from the same five
+        // TWIN SITES: six places build a session's instructions from the same five
         // Kaarne-delivered parts (endpoint prompt, role text, launchContext, prompt, brief), and they used to drift.
         // All six now go through ONE shared call chain in Orchestrator/MacroContext.hpp -- lint_launch_text before
         // any worktree exists, build_macro_context + expand_launch_text per part, then resolve_launch_instructions:

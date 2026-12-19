@@ -1,6 +1,6 @@
 # The phone page (`web/m.html`)
 
-Plan 81, "The Mobile Channel", task M4. A second, small entry page on the same
+The mobile channel. A second, small entry page on the same
 dashboard origin: five tabs (Home, Inbox, Questions, Plans, Ask AI) laid out for a
 360 px touch screen, signed in with a **device token** obtained by typing a
 pairing code. Design: `Vault/kaarne/Plans/Active/81 - The Mobile Channel…md`
@@ -36,7 +36,7 @@ writes the names the page reads, ui/prefs.js):
 ```
 
 `web/mock/devices.json` holds both devices. The mock refuses what the real
-allowlist (doc 81 section 4.2) refuses: `403 device_scope` off the list, `403
+allowlist refuses: `403 device_scope` off the list, `403
 forbidden` for a non-admin member on rule / Ask AI, workspace-scoped lists
 narrowed to the member's memberships, five wrong codes → `429`, revoke → `401`.
 Expiry is shown but not enforced in the mock. The two active rows carry
@@ -51,14 +51,13 @@ Mock handlers added to `web/api.js` (mock layer only): `POST /api/devices/pair`,
 /api/me` for a device token. `GET /api/workspaces/all/notifications` already
 existed.
 
-### Narrow-viewport check (doc 81 section 6.3, manual)
+### Narrow-viewport check (manual)
 
 Serve `web/`, open `m.html` in headless Edge at **360 × 740** and **412 × 915**,
 and for every page take a screenshot and test
 `document.documentElement.scrollWidth <= window.innerWidth`. The run for this task drove
-Edge over CDP; its script, screenshots and `narrow-check.json` are in
-`C:/Projects/ws/build/evidence/e1c676fb5cf64e37f16643ef6e562d7e/`. Plan 80 T6 replaces
-this with a scenario file when it exists.
+Edge over CDP and kept its script, screenshots and `narrow-check.json` with the build
+evidence. A browser scenario file replaces this manual check when it exists.
 
 ## Files
 
@@ -106,7 +105,7 @@ A `poll()` or `onPoll` callback that throws is classified by `net.js`: 401 →
 pairing, no answer → offline banner and the 2 / 5 / 15 / 30 s retry, 429 →
 back-off, anything else → a toast.
 
-## Reuse (doc 81 section 5.9, Q3 ruling)
+## Reuse
 
 Used by import, none edited:
 
@@ -145,24 +144,24 @@ floor: nothing newer than `api.js` and `dom.js` already use.
 - **Dynamic `import()`:** used in exactly two places. `plans.js` and `ask.js` load `views/workShared.js`, `views/orchestratorTranscript.js` and `render/markdown.js` with `import()` the first time a page needs them, not at module load (`markdown.js` throws when evaluated under a minimal DOM stand-in, and `app.js` imports the page modules at start). `import()` is Gecko 67+, older than the `?.` / `??` that `api.js` already needs (Gecko 74), so it lowers no floor: a browser too old for `import()` cannot parse `api.js` either. It is syntax, so it cannot be feature-tested; everything else stays static (`boot.js` and `app.js` have static imports only).
 - **`AbortSignal.timeout`:** `api.js` calls it on every request and it is newer than `AbortController`; `compat.js` supplies a stand-in only where it is missing.
 - **CSS:** flexbox only (no grid, no flex `gap`), no nesting, no `:has()`, no container queries, no `min()` / `max()` / `clamp()`, no `inset`, no `aspect-ratio`. `100vh` first and `100dvh` as an override (`html.m-dvh`, set only after a feature test); `env(safe-area-inset-*)` always after a plain fallback line.
-- **Not possible over plain HTTP** (not a secure context, doc 81 section 5.7): service worker, Notification API, install to home screen, wake lock. Badges, the page title count and a short vibration are all there is in stage 1.
+- **Not possible over plain HTTP** (not a secure context): service worker, Notification API, install to home screen, wake lock. Badges, the page title count and a short vibration are all there is in stage 1.
 - **No `EventSource`** (it cannot send the auth header); no hover, drag or double-tap; no `innerHTML`; the device token is never in a URL, a hash or a query string.
 - **Icon for Ask AI:** `dom.js` has no chat glyph and may not be edited, so the tab uses the existing `hub` icon.
 
 ## Assumptions M2 / M5 / M6 / M7 should confirm
 
 The mock is the spec for these shapes until the C++ routes exist; none of them is
-fixed by doc 81:
+fixed yet:
 
-- **The event stream is mock-proven only.** `GET /api/events` (doc 81 F9.3) is built by F9-1; until it is merged the real daemon answers 404 or 403 `device_scope` and the page stays on the poll without a toast or a retry. The only stream this code has run against is a fake server and the mock handler in `web/api.js`. **The check against the real route is left to F9-1's follow-up.**
-- `GET /api/me` for a device adds `device {id, label, expiresAt}` (doc 81 section 4.2); this page polls it as the heartbeat (every 5 s while the Inbox or Questions tab is on screen and the link is fresh, 15 s otherwise), so a revoked device or a changed role shows within one tick.
+- **The event stream is mock-proven only.** `GET /api/events` is built separately; until it is merged the real daemon answers 404 or 403 `device_scope` and the page stays on the poll without a toast or a retry. The only stream this code has run against is a fake server and the mock handler in `web/api.js`. **The check against the real route is left to F9-1's follow-up.**
+- `GET /api/me` for a device adds `device {id, label, expiresAt}`; this page polls it as the heartbeat (every 5 s while the Inbox or Questions tab is on screen and the link is fresh, 15 s otherwise), so a revoked device or a changed role shows within one tick.
 - `POST /api/devices/pair` answers `{token, device {id,label,expiresAt}, principal {slug,label,isAdmin}}`; a wrong code is a 4xx, a lockout is `429`. The phone shows the phone wording for 429 and the server's text otherwise.
 - `GET /api/devices` → `{devices: […]}`; `POST /api/devices/pairings` → `{code, expiresAt, principal}`; `GET /api/work/plans/:id/doc` → `{text}`; `GET /api/version` is the identity object `buildLabel()` reads.
 - `ctx.workspace` is a client-side choice; Ask AI sends it as `workspace` and the server checks visibility.
 
 ## The live event stream
 
-Where the page can read a streamed `fetch` body (`features.liveStream`: ReadableStream, TextDecoder, AbortController, fetch) it opens `GET /api/events?since=<cursor>` (doc 81 F9.3) and stops polling while that stream is live. Everything else keeps the poll, unchanged.
+Where the page can read a streamed `fetch` body (`features.liveStream`: ReadableStream, TextDecoder, AbortController, fetch) it opens `GET /api/events?since=<cursor>` and stops polling while that stream is live. Everything else keeps the poll, unchanged.
 
 - **Modes.** `net.js` `createEventStream` has the states `connecting`, `live` (first byte seen), `retrying` (dropped: reopen after 2 / 5 / 15 / 30 s, the page polls meanwhile), `busy` (503, poll for the `Retry-After`, 30 s without one), `paused` (document hidden: closed; reopened with `since=` when visible) and `unsupported` (any other 4xx — the route is absent today, 404 or 403 `device_scope` — or a 200 that is not `text/event-stream`: asked once, never again, no toast, no retry timer). 401 sends the phone to pairing like the poll does.
 - **Poll parked.** `createPoller` gained `setParked()`, `request(scope)` and a `scope` argument to `tick`. While the stream is live and the open page is covered by its events (Home, Inbox, Feed, Questions) the poll timer is cancelled; a failed event tick still retries on the 2 / 5 / 15 / 30 s back-off. Pages no event covers (Plans, Ask AI, one session, the session list) keep their poll while the stream is live. Unparking (stream dropped, busy, hidden, route change to an uncovered page) polls at once.

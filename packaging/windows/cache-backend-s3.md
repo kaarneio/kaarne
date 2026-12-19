@@ -1,6 +1,6 @@
 # Shared S3-compatible cache backend — trust boundary, credentials, setup
 
-Doc 68 ("Shared Build Cache and Lean Worktrees") S3.1.
+Part of the shared build cache and lean worktrees.
 The ruling is: a per-machine **local** sccache
 disk cache stays the default for every runner; an **opt-in** S3-compatible
 shared backend (MinIO on the Kaarne server host is the reference setup) is
@@ -12,8 +12,8 @@ project's own repo.
 
 - Kaarne persists `cache_backend` (`local` | `s3`), `cache_s3_endpoint`,
   `cache_s3_bucket`, `cache_s3_region`, `cache_s3_key_prefix`, and
-  `cache_s3_use_ssl` in `config.json` (`kaarne --set-cache-backend`, doc 68
-  S0.3b/S2.6/S4.2's own instance-settings pattern —
+  `cache_s3_use_ssl` in `config.json` (`kaarne --set-cache-backend`, the
+  instance-settings pattern —
   `Orchestrator::RootsConfig`). Every value has an `KAARNE_CACHE_BACKEND`
   / `KAARNE_CACHE_S3_*` env-var override, same env > config.json > default
   precedence as every other root/setting in that file.
@@ -89,7 +89,7 @@ not just a correctness one.
   braces option an operator can set directly in an untrusted runner's own
   environment, independent of (and in addition to) scoping that runner's
   actual bucket credentials read-only. Kaarne does not set this for you
-  (it isn't one of this task's own settings, doc 68 §3 design item 1) —
+  (it isn't one of Kaarne's own settings) —
   it's a real, documented sccache flag worth knowing about for a
   lower-trust runner.
 - `SCCACHE_S3_NO_CREDENTIALS` (sccache's own flag for a fully public,
@@ -130,7 +130,7 @@ repeatedly).
 ## Runner delivery — status
 
 The env this doc describes reaches every CMake/Cargo launcher/preset
-through the existing writers Doc 68 S1.1/S2.1/S2.4 already built
+through the existing writers
 (`write_cmake_user_presets`, `generate_kaarne_build_bat`,
 `generate_kaarne_build_sh`, `BuildProfileDetector.cpp`'s Cargo branch) —
 no launcher-generator architecture changed for this task, only the

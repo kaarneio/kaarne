@@ -6,7 +6,7 @@
 `posix_argv`. `AgentProcess::spawn(const CommandSpec&, ...)` renders once with `native_command_line` and
 calls the existing string spawn, so a test spawn hook sees the same `SpawnRequest::command_line`.
 
-Line numbers below are at the W1-C1 commit (base 2a4d1c16 + W1-A 9f836821).
+Line numbers below are at the commit that introduced this file.
 
 ## 1. The five hand-written quoting helpers (base) -- four conventions
 

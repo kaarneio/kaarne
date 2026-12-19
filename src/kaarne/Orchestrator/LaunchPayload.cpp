@@ -36,7 +36,7 @@ namespace kaarne::Orchestrator
         if (key == "claude_code")
         {
             return {key, 10000,
-                    "ASSUMPTION, not measured directly. Lesson 84c750c9 (2026-08-28) measured ~22-33k tokens before the "
+                    "ASSUMPTION, not measured directly. A first-turn measurement (2026-08-28) found ~22-33k tokens before the "
                     "first user word; minus its Kaarne tool definitions (~9-10k), CLAUDE.md+AGENTS.md (~4.2k) and the "
                     "digest (~1k) leaves ~7-18k for Claude Code's own system prompt and ~15 built-in tools. 10000 is "
                     "taken; replace with a measured first-turn usage figure when one exists."};

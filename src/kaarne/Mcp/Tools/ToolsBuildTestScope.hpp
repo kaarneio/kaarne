@@ -38,11 +38,17 @@ namespace kaarne::Mcp::Tools::TestScope
         Quick,   // the reviewed quick set Q + the web phase when a web file changed
         Touched, // Quick + the concurrent cases of the test files the change impacts; a directly touched test file with exclusive cases runs alone under the lock
         Cases,   // Exactly the cases a doctest -tc pattern names (quick AND exclusive), `repeat` rounds, under the gate lock; never attests
+        Area,    // One area of the area list: its tests + always + the changed tests + the include map's reach (select_area below)
     };
 
-    // "quick" | "touched" | "cases" -> the kind; anything else -> nullopt ("full" is
-    // the plain job, which takes no `scope`).
+    // The `scope` argument a `build action=test` SUBMIT accepts (ToolsBuild.cpp):
+    // "quick" | "touched" | "cases" | "area" -> the kind; anything else -> nullopt
+    // ("full" is the plain job, which takes no `scope`). "area" is accepted: its
+    // runner is run_scoped_test_job in ToolsBuild.cpp.
     [[nodiscard]] std::optional<Kind> parse_kind(std::string_view text);
+    // Every recorded scope name -> the kind, "area" included ("full" -> nullopt):
+    // what a job ROW's "scope=<name>" target decodes to (kind_from_targets).
+    [[nodiscard]] std::optional<Kind> kind_from_name(std::string_view text);
     [[nodiscard]] std::string_view to_string(Kind kind);
 
     // No schema change: the scope is recorded on the row's targets_json as
@@ -90,6 +96,38 @@ namespace kaarne::Mcp::Tools::TestScope
     [[nodiscard]] std::string base_target_for(std::string_view base_sha);
     [[nodiscard]] std::string base_from_targets(std::string_view action, const std::vector<std::string>& targets);
     [[nodiscard]] std::string base_from_targets_json(std::string_view action, std::string_view targets_json);
+
+    // ------------------------------------------------------------------
+    // The area scope: the test files of one area of the area list.
+    // `build action=test` with the area scope, area=<id> [depth=quick|all] [base=<sha>].
+    // The row carries the scope target, then "area=<id>","depth=<d>"(,"base=<sha>")
+    // (no schema change; the `cases` precedent), so a restart survivor runs the
+    // same area at the same depth against the same base.
+    // ------------------------------------------------------------------
+    enum class AreaDepth
+    {
+        Quick, // the quick-tagged cases of the area's files (--kaarne-quick-of=)
+        All,   // every concurrent case of the area's files (--kaarne-files=)
+    };
+    // "quick" | "all" -> the depth; anything else -> nullopt (the submit default is Quick).
+    [[nodiscard]] std::optional<AreaDepth> parse_area_depth(std::string_view text);
+    [[nodiscard]] std::string_view to_string(AreaDepth depth);
+
+    inline constexpr std::string_view kAreaTargetPrefix = "area=";
+    inline constexpr std::string_view kDepthTargetPrefix = "depth=";
+    // The whole targets list of an Area row: scope, area, depth, then base when not "".
+    [[nodiscard]] std::vector<std::string> area_targets(std::string_view area_id, AreaDepth depth, std::string_view base_sha = {});
+    // The area id of an Area row; "" for any other row (a plain test's own "area=x" target included).
+    [[nodiscard]] std::string area_from_targets(std::string_view action, const std::vector<std::string>& targets);
+    [[nodiscard]] std::string area_from_targets_json(std::string_view action, std::string_view targets_json);
+    // The depth of an Area row; Quick when absent or malformed, and for any other row.
+    [[nodiscard]] AreaDepth area_depth_from_targets(std::string_view action, const std::vector<std::string>& targets);
+    [[nodiscard]] AreaDepth area_depth_from_targets_json(std::string_view action, std::string_view targets_json);
+
+    // "" when `id` has the area id grammar of the area list ([a-z0-9][a-z0-9-]*, at most 40 bytes), else
+    // the refusal reason (a submit refusal, InvalidParams).
+    inline constexpr std::size_t kMaxAreaIdBytes = 40;
+    [[nodiscard]] std::string validate_area_id(std::string_view id);
 
     // THE HUB LIST (reviewed, edit to change):
     // modules whose header most of the suite includes. A change to one of
@@ -184,6 +222,48 @@ namespace kaarne::Mcp::Tools::TestScope
     [[nodiscard]] nlohmann::json selection_json(const Selection& selection);
 
     // ------------------------------------------------------------------
+    // The area scope: what an area run selects, and when it refuses to run.
+    // ------------------------------------------------------------------
+
+    // The run-time refusals of an Area job (the row exists, `failed`, no verdict, no slot, no lock, no attestation).
+    inline constexpr std::string_view kAreaOutsideReason = "area-outside";       // a changed file is not inside the area (E1)
+    inline constexpr std::string_view kAreaEmptyDiffReason = "area-empty-diff";  // nothing changed: a lane record for no change is meaningless
+    inline constexpr std::string_view kAreaUnknownReason = "area-unknown";       // the list read at run time has no such area
+    // How many outside files the refusal text names (the rest are counted).
+    inline constexpr std::size_t kMaxOutsideFilesNamed = 20;
+
+    // Files that are outside EVERY area whatever its `sources` say (E1: a change to them refuses the run, so an agent
+    // cannot widen its own area, change the shared test support, or the profile, under an area run):
+    // tests/support/**, tests/fixtures/**, tests/main*.cpp, the area list (kAreaListPath), .kaarne/build.json.
+    [[nodiscard]] bool path_always_outside_areas(std::string_view path);
+    // Which paths are inside an area, and the area selection itself: ToolsBuildAreas.hpp (path_inside_area, select_area).
+
+    struct AreaSelection
+    {
+        std::string area_id;
+        AreaDepth depth = AreaDepth::Quick;
+        // "" (run) | kAreaEmptyDiffReason | kAreaUnknownReason | kAreaOutsideReason. When set, nothing below
+        // that describes what to RUN is filled (concurrent_files, exclusive_test_files, guards stay empty).
+        std::string refusal;
+        std::vector<std::string> changed_paths; // normalised, de-duplicated, in the diff's order
+        std::vector<std::string> outside;       // the changed paths that are not inside the area, in the diff's order
+        // What runs.
+        std::vector<std::string> concurrent_files;     // sorted, unique: area.tests U always.files U changed test files U include-map reach
+        std::vector<std::string> changed_test_files;   // tests/<x>.cpp changed directly that exist in the impact map
+        std::vector<std::string> list_incomplete;      // test files the include map reached that neither area.tests nor always.files names
+        std::vector<std::string> exclusive_test_files; // today's touched-exclusive: changed test files with exclusive cases (-sf=, alone under the lock)
+        std::vector<std::string> guards;               // always.cases, by name
+        // The Touched selection over the same diff: the web / desktop phases and the per-path include-map rules.
+        Selection touched;
+    };
+
+    [[nodiscard]] nlohmann::json area_selection_json(const AreaSelection& selection);
+
+    // The job log's refusal text for `selection.refusal` ("" when it is not refused). area-outside names up to
+    // kMaxOutsideFilesNamed files, counts the rest, and says "use scope=touched".
+    [[nodiscard]] std::string area_refusal_text(const AreaSelection& selection);
+
+    // ------------------------------------------------------------------
     // KAARNE_TEST_ARGS of the scoped steps (tests/main.cpp parses them).
     // ------------------------------------------------------------------
 
@@ -199,6 +279,16 @@ namespace kaarne::Mcp::Tools::TestScope
 
     // "<concurrentArgs> --kaarne-quick [--kaarne-files=a_test.cpp,b_test.cpp] -tse=known_flaky"
     [[nodiscard]] std::string quick_step_args(std::string_view concurrent_args, const std::vector<std::string>& impacted_test_files);
+    // The area step:
+    //   "<concurrentArgs> --kaarne-quick-of=<files>"   (depth quick)  |  "... --kaarne-files=<files>" (depth all)
+    //   then " --kaarne-guards=<pattern,...>"           (only when there is a guard)
+    //   then " -tse=known_flaky"                        (kFilteredRunMarker: ALWAYS the last token)
+    // A guard pattern rides the launcher's whitespace-split environment: a space, a control character or a double
+    // quote becomes `?` (doctest's one-character wildcard), a non-ASCII byte `*` (the cases_step_args rule). An empty
+    // file list still writes the flag (`--kaarne-quick-of=`): tests/main.cpp refuses it, where leaving the flag out
+    // would select the whole concurrent phase.
+    [[nodiscard]] std::string area_step_args(
+        std::string_view concurrent_args, AreaDepth depth, const std::vector<std::string>& files, const std::vector<std::string>& guards);
     // "<exclusiveArgs> -sf=*\a_test.cpp,*/a_test.cpp,... -tse=known_flaky"
     [[nodiscard]] std::string exclusive_step_args(std::string_view exclusive_args, const std::vector<std::string>& exclusive_test_files);
 

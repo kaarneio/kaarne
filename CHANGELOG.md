@@ -2,9 +2,9 @@
 
 All notable changes to kaarne are recorded here. Dates are ISO (YYYY-MM-DD).
 
-## 2026-12-19 - first public source release
+## 2026-12-18 - first public source release
 
-kaarne is a self-hosted daemon and dashboard for running and supervising coding agents: sessions, plans and tasks, memory, code search, build and test jobs. This first release is the source needed to build and run it. Not included yet: binaries and installers, the test suite (being rebuilt as Test Lab), and performance tooling. The Docker image is experimental and built locally. Contributions are not accepted yet; issues and feature requests are welcome, and we are gauging developers' interest.
+kaarne is a self-hosted daemon and dashboard for running and supervising coding agents: sessions, plans and tasks, memory, code search, build and test jobs. This first release is the source needed to build and run it. Not included yet: binaries and installers, and performance tooling. The test suite is not part of this release. The Docker image is experimental and built locally. Contributions are not accepted yet; issues and feature requests are welcome, and we are gauging developers' interest.
 
 ### Added
 

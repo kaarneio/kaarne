@@ -27,6 +27,7 @@
 #endif
 #include "kaarne/Mcp/Tools/ToolsBuildSchedulerKey.hpp" // The one (class, bucket) function ApiRoutes.cpp also uses
 #include "kaarne/Mcp/Tools/ToolsBuildTestScope.hpp" // build action=test scope=quick|touched
+#include "kaarne/Mcp/Tools/ToolsBuildAreas.hpp" // Area scope: the area list and its selection
 #include "kaarne/Mcp/Tools/WaitInbound.hpp" // shared wait-channel shape + unacked-message guard
 #include "kaarne/Orchestrator/AgentSessionRegistry.hpp"
 #include "kaarne/Orchestrator/BuildJobRegistry.hpp"
@@ -2002,6 +2003,10 @@ namespace kaarne::Mcp::Tools
             // 1 for every other job.
             std::string cases;
             int cases_repeat = 1;
+            // Area scope: the area id of the area list and
+            // the depth run_scoped_test_job runs; "" / Quick for every other job.
+            std::string area_id;
+            TestScope::AreaDepth area_depth = TestScope::AreaDepth::Quick;
             // The profile's desktopTest block on
             // a top-level `test`/`all` job: the conditional `desktop` phase
             // (cargo test of desktop/src-tauri), selected only by a changed
@@ -6754,6 +6759,9 @@ namespace kaarne::Mcp::Tools
             finish_build_job_bookkeeping(write_queue, ctx, status, exit_code, log_path, verdict, cancelled ? entry->cancel_reason : std::string());
         }
 
+        // Area scope: the area list is read by TestScope::read_area_list (ToolsBuildAreas.hpp), at submit (refusals are
+        // invalid params, no row) and again at run time (a restart survivor, or a working tree edited in between).
+
         // ==================================================================
         // The Implementer tier (docs/build-test-scopes.md) --
         // `build action=test scope="quick"|"touched"`, the Implementer's light
@@ -6849,18 +6857,86 @@ namespace kaarne::Mcp::Tools
                 web_paths.paths = ctx.web_test->paths;
                 web_paths.exclude = ctx.web_test->exclude;
             }
-            const TestScope::ImpactMap impact_map =
-                ctx.test_scope == TestScope::Kind::Touched ? TestScope::build_impact_map_from_tree(ctx.working_dir) : TestScope::ImpactMap{};
+            const bool area_scope = ctx.test_scope == TestScope::Kind::Area;
+            const TestScope::ImpactMap impact_map = ctx.test_scope == TestScope::Kind::Touched || area_scope
+                ? TestScope::build_impact_map_from_tree(ctx.working_dir)
+                : TestScope::ImpactMap{};
             const bool desktop_configured = ctx.desktop_test.has_value() && !ctx.desktop_test->paths.empty();
-            const TestScope::Selection selection = TestScope::select(ctx.test_scope, changed.paths, impact_map, web_paths,
-                desktop_configured ? ctx.desktop_test->paths : std::vector<std::string>{});
-            nlohmann::json selection_json = TestScope::selection_json(selection);
+            // Area scope: the list (at the base, else the
+            // working tree's), then select_area. A refusal -- no list, a list
+            // the reader refuses, an unknown id, an empty diff, a changed file
+            // outside the area -- ends the job HERE: before the web phase, any
+            // concurrent-phase slot, ticket or gate lock; the row fails with
+            // the reason, no verdict, no attestation (the no-phased-gate shape).
+            std::optional<TestScope::AreaSelection> area;
+            std::string area_list_source;
+            if (area_scope)
+            {
+                const TestScope::AreaListRead list = TestScope::read_area_list(ctx.working_dir, ctx.lane_base);
+                area_list_source = list.source;
+                std::string refusal_reason = list.reason;
+                std::string refusal_text = list.reason.empty() ? std::string()
+                                                               : "area run area=" + ctx.area_id + ": refused (" + list.reason + ") -- " + list.message;
+                nlohmann::json refusal_selection{{"scope", scope_name}, {"area", ctx.area_id}, {"depth", std::string(TestScope::to_string(ctx.area_depth))},
+                    {"list", list.source}, {"diff", TestScope::changed_paths_json(changed)}};
+                if (list.areas.has_value())
+                {
+                    area = TestScope::select_area(*list.areas, ctx.area_id, ctx.area_depth, changed.paths, impact_map, web_paths,
+                        desktop_configured ? ctx.desktop_test->paths : std::vector<std::string>{});
+                    refusal_reason = area->refusal;
+                    refusal_text = TestScope::area_refusal_text(*area);
+                    if (area->refusal == TestScope::kAreaUnknownReason)
+                    {
+                        refusal_text += " (" + TestScope::unknown_area_text(*list.areas, ctx.area_id) + ")";
+                    }
+                    nlohmann::json chosen = TestScope::area_selection_json(*area);
+                    for (const auto& [key, value] : refusal_selection.items())
+                    {
+                        chosen[key] = value;
+                    }
+                    refusal_selection = std::move(chosen);
+                }
+                if (!refusal_reason.empty())
+                {
+                    std::cerr << "Kaarne: build job " << ctx.job_id << " refused: " << refusal_text << std::endl;
+                    nlohmann::json tail = nlohmann::json::array();
+                    std::istringstream lines(refusal_text);
+                    for (std::string line; std::getline(lines, line);)
+                    {
+                        tail.push_back("Kaarne: SCOPE " + line);
+                    }
+                    const nlohmann::json summary{{"tail", tail}, {"scope", scope_name}, {"reason", refusal_reason}, {"selection", refusal_selection},
+                        {"phases", nlohmann::json::array()}, {"gateLockTaken", false},
+                        {"attestation", "skipped: refused (" + refusal_reason + ") before any step ran -- nothing recorded, no lane row"}};
+                    (void)write_queue
+                        ->submit([&](Storage::Database& db) { return Storage::finish_build_job(db, ctx.job_id, "failed", std::nullopt, row_summary_dump(summary)); })
+                        .get();
+                    release_job_slot(ctx.job_class, ctx.scheduler_key);
+                    notify_build_job_owner(ctx.notify, ctx.job_id,
+                        build_job_notification_prefix(ctx.job_id) + "finished exit=- log= | action=test scope=" + scope_name + " area=" + ctx.area_id +
+                            " status=failed verdict=pending (refused: " + refusal_reason + ")");
+                    return;
+                }
+            }
+            const TestScope::Selection selection = area ? area->touched
+                                                        : TestScope::select(ctx.test_scope, changed.paths, impact_map, web_paths,
+                                                              desktop_configured ? ctx.desktop_test->paths : std::vector<std::string>{});
+            nlohmann::json selection_json = area ? TestScope::area_selection_json(*area) : TestScope::selection_json(selection);
             selection_json["diff"] = TestScope::changed_paths_json(changed);
-            if (ctx.test_scope == TestScope::Kind::Touched)
+            if (area)
+            {
+                selection_json["list"] = area_list_source;
+            }
+            if (ctx.test_scope == TestScope::Kind::Touched || area)
             {
                 selection_json["impactMapTestFiles"] = impact_map.test_files.size();
             }
-            const bool wants_exclusive = ctx.test_scope == TestScope::Kind::Touched && !selection.exclusive_test_files.empty();
+            const bool wants_exclusive =
+                (ctx.test_scope == TestScope::Kind::Touched || area.has_value()) && !selection.exclusive_test_files.empty();
+            // The doctest step's phase RECORD name: "area" for the area scope, "quick" for quick/touched. Its gate
+            // TICKET keeps phase=quick for every scope: is_reader_gate_ticket is read by every kaarne.exe on the machine,
+            // including builds older than this code, and a ticket named otherwise would be read there as a writer.
+            const std::string step_name = area ? std::string("area") : std::string("quick");
             const nlohmann::json scope_summary{{"scope", scope_name}, {"attestation", attestation_note}, {"selection", selection_json}};
             std::string selection_lines = "Kaarne: SCOPE " + scope_name + " diff base " + (changed.base_ref.empty() ? std::string("(none)") : changed.base_ref) +
                 (changed.error.empty() ? std::string() : " [" + changed.error + "]") + ", " + std::to_string(changed.paths.size()) + " changed path(s)";
@@ -6877,8 +6953,27 @@ namespace kaarne::Mcp::Tools
                 }
                 selection_lines += "\nKaarne: SCOPE   " + change.path + " [" + change.kind + "] " + change.rule + (tests.empty() ? std::string() : " -> " + tests);
             }
-            selection_lines += "\nKaarne: SCOPE quick set = KAARNE_QUICK" +
-                (selection.impacted_test_files.empty() ? std::string() : " + concurrent cases of " + std::to_string(selection.impacted_test_files.size()) + " impacted test file(s)") +
+            if (area)
+            {
+                selection_lines += "\nKaarne: SCOPE area " + area->area_id + " (list: " + area_list_source + ", depth " +
+                    std::string(TestScope::to_string(area->depth)) + "): " + std::to_string(area->concurrent_files.size()) +
+                    " test file(s) = the area's tests + always.files + " + std::to_string(area->changed_test_files.size()) +
+                    " changed test file(s) + the include map's reach; " + std::to_string(area->guards.size()) + " guard pattern(s) (always.cases)";
+                if (!area->list_incomplete.empty())
+                {
+                    std::string files;
+                    for (const auto& file : area->list_incomplete)
+                    {
+                        files += (files.empty() ? "" : ", ") + file;
+                    }
+                    selection_lines += "\nKaarne: SCOPE list is incomplete: the include map reaches " + files + ", which areas." + area->area_id +
+                        ".tests and always.files do not name (it runs)";
+                }
+            }
+            selection_lines += "\nKaarne: SCOPE " +
+                (area ? std::string("step area = the files above") : std::string("quick set = KAARNE_QUICK")) +
+                (area || selection.impacted_test_files.empty() ? std::string()
+                                                               : " + concurrent cases of " + std::to_string(selection.impacted_test_files.size()) + " impacted test file(s)") +
                 "; exclusive step: " + (wants_exclusive ? std::to_string(selection.exclusive_test_files.size()) + " touched test file(s), alone under the gate lock" : std::string("none")) +
                 "; web phase: " + (selection.web_touched ? "yes" : "no (no web file changed)") +
                 (desktop_configured ? "; desktop phase: " + std::string(selection.desktop_touched ? "yes" : "no (no desktop file changed)") : std::string()) +
@@ -6895,13 +6990,13 @@ namespace kaarne::Mcp::Tools
                 if (!web->green)
                 {
                     const std::string why = web->cancelled ? std::string("cancelled") : "the web phase is not green (" + web->why + ")";
-                    records.push_back(skipped_gate_phase("quick", why));
+                    records.push_back(skipped_gate_phase(step_name, why));
                     if (wants_exclusive)
                     {
                         records.push_back(skipped_gate_phase("touched-exclusive", why));
                     }
                     finish_gate_job_without_suite(write_queue, ctx, *web, records, web->cancelled ? "cancelled" : "failed", web->reason,
-                        "Kaarne: SCOPE " + scope_name + " step \"quick\" SKIPPED -- " + why + " (no slot taken, the gate lock never taken, no attestation)",
+                        "Kaarne: SCOPE " + scope_name + " step \"" + step_name + "\" SKIPPED -- " + why + " (no slot taken, the gate lock never taken, no attestation)",
                         web->cancelled ? "inconclusive" : "red", web->run.cancel_reason, scope_summary);
                     return;
                 }
@@ -6937,13 +7032,13 @@ namespace kaarne::Mcp::Tools
                 if (!web->green)
                 {
                     const std::string why = web->cancelled ? std::string("cancelled") : "the desktop phase is not green (" + web->why + ")";
-                    records.push_back(skipped_gate_phase("quick", why));
+                    records.push_back(skipped_gate_phase(step_name, why));
                     if (wants_exclusive)
                     {
                         records.push_back(skipped_gate_phase("touched-exclusive", why));
                     }
                     finish_gate_job_without_suite(write_queue, ctx, *web, records, web->cancelled ? "cancelled" : "failed", web->reason,
-                        "Kaarne: SCOPE " + scope_name + " step \"quick\" SKIPPED -- " + why + " (no slot taken, the gate lock never taken, no attestation)",
+                        "Kaarne: SCOPE " + scope_name + " step \"" + step_name + "\" SKIPPED -- " + why + " (no slot taken, the gate lock never taken, no attestation)",
                         web->cancelled ? "inconclusive" : "red", web->run.cancel_reason, scope_summary);
                     return;
                 }
@@ -6988,9 +7083,9 @@ namespace kaarne::Mcp::Tools
             {
                 if (web)
                 {
-                    records.push_back(skipped_gate_phase("quick", "cancelled"));
+                    records.push_back(skipped_gate_phase(step_name, "cancelled"));
                     finish_gate_job_without_suite(write_queue, ctx, *web, records, "cancelled", entry->cancel_reason,
-                        "Kaarne: SCOPE " + scope_name + " step \"quick\" SKIPPED -- cancelled while waiting for a concurrent-phase slot", "", entry->cancel_reason,
+                        "Kaarne: SCOPE " + scope_name + " step \"" + step_name + "\" SKIPPED -- cancelled while waiting for a concurrent-phase slot", "", entry->cancel_reason,
                         scope_summary);
                     return;
                 }
@@ -7005,10 +7100,10 @@ namespace kaarne::Mcp::Tools
             std::string log_path = web ? web->log_path : std::string();
             std::vector<std::string> last_tail;
             bool row_running = web.has_value();
-            auto on_started = [&ctx, &scope_name](const std::string& started_log_path) {
+            auto on_started = [&ctx, &scope_name, &step_name](const std::string& started_log_path) {
                 notify_build_job_owner(ctx.notify, ctx.job_id,
                     build_job_notification_prefix(ctx.job_id) + "started exit=- log=" + started_log_path + " | action=test scope=" + scope_name +
-                        " phase=quick (no gate lock)");
+                        " phase=" + step_name + " (no gate lock)");
             };
             auto run_step = [&](GatePhaseRecord& record, const std::string& args, const GateLockHold* hold, const std::string& banner) {
                 JobStepOptions options;
@@ -7043,13 +7138,15 @@ namespace kaarne::Mcp::Tools
 
             const bool exclusive_despite_red = BuildStorage::records_provenance(ctx.storage);
             const int step_count = wants_exclusive ? 2 : 1;
-            const std::string quick_args = TestScope::quick_step_args(gate.concurrentArgs, selection.impacted_test_files);
-            GatePhaseRecord quick{.name = "quick"};
+            // Area scope: the area's files at its depth + the guards, the marker last (TestScope::area_step_args).
+            const std::string quick_args = area ? TestScope::area_step_args(gate.concurrentArgs, area->depth, area->concurrent_files, area->guards)
+                                                : TestScope::quick_step_args(gate.concurrentArgs, selection.impacted_test_files);
+            GatePhaseRecord quick{.name = step_name};
             publish_gate_phase(ctx.job_id, "concurrent", "scope=" + scope_name, records);
             // The first line is a phase banner on purpose: it is
             // the command echo find_gate_filter_option reads (the marker).
             const RunToCompletionResult r1 = run_step(quick, quick_args, nullptr,
-                "Kaarne: GATE-SLICES phase 1/" + std::to_string(step_count) + " \"quick\" (KAARNE_TEST_ARGS=" + quick_args + ") -- scope=" + scope_name +
+                "Kaarne: GATE-SLICES phase 1/" + std::to_string(step_count) + " \"" + step_name + "\" (KAARNE_TEST_ARGS=" + quick_args + ") -- scope=" + scope_name +
                     ": no gate lock, no exclusive phase, no attestation; holding concurrent-phase slot " + kaarne::utf8_string(slot.path().filename()) +
                     (web ? std::string() : "\n" + selection_lines));
             slot.release();
@@ -7066,7 +7163,7 @@ namespace kaarne::Mcp::Tools
                 std::string skip_reason;
                 if (!r1.reason.empty() && r1.status != "cancelled")
                 {
-                    skip_reason = "the quick step ended with reason=" + r1.reason;
+                    skip_reason = "the " + step_name + " step ended with reason=" + r1.reason;
                 }
                 else if (entry->cancel_requested.load() || r1.status == "cancelled")
                 {
@@ -7079,15 +7176,15 @@ namespace kaarne::Mcp::Tools
                 }
                 else if (!quick.watchdog.empty())
                 {
-                    skip_reason = "the quick step hit the watchdog (" + quick.watchdog + ")";
+                    skip_reason = "the " + step_name + " step hit the watchdog (" + quick.watchdog + ")";
                 }
                 else if (!quick.summary.matched)
                 {
-                    skip_reason = "the quick step printed no parseable summary";
+                    skip_reason = "the " + step_name + " step printed no parseable summary";
                 }
                 else if (quick.summary.failed > 0)
                 {
-                    skip_reason = "the quick step is red (" + std::to_string(quick.summary.failed) + " failed) -- fix it first; the exclusive step would only spend lock time";
+                    skip_reason = "the " + step_name + " step is red (" + std::to_string(quick.summary.failed) + " failed) -- fix it first; the exclusive step would only spend lock time";
                 }
                 if (skip_reason.empty())
                 {
@@ -7122,11 +7219,11 @@ namespace kaarne::Mcp::Tools
                     else
                     {
                         ctx.gate_hold = &gate_hold;
-                        publish_gate_phase(ctx.job_id, "exclusive", "scope=touched: the touched exclusive test file(s), alone", records);
+                        publish_gate_phase(ctx.job_id, "exclusive", "scope=" + scope_name + ": the touched exclusive test file(s), alone", records);
                         const std::string exclusive_args = TestScope::exclusive_step_args(gate.exclusiveArgs, selection.exclusive_test_files);
                         r2 = run_step(exclusive, exclusive_args, &gate_hold,
                             "Kaarne: GATE-SLICES phase 2/2 \"touched-exclusive\" (KAARNE_TEST_ARGS=" + exclusive_args +
-                                ") -- scope=touched: the exclusive cases of the directly touched test file(s), alone, under the machine-wide gate lock " +
+                                ") -- scope=" + scope_name + ": the exclusive cases of the directly touched test file(s), alone, under the machine-wide gate lock " +
                                 kaarne::utf8_string(ctx.gate_lock_dir) + "; no attestation");
                     }
                 }
@@ -10562,7 +10659,8 @@ namespace kaarne::Mcp::Tools
                 if (action_name != "webtest")
                 {
                     return std::unexpected(make_invalid_params(
-                        "build: `scope` applies only to action=\"webtest\" (\"web\" | \"browser\") or action=\"test\" (\"quick\" | \"touched\" | \"cases\")"));
+                        "build: `scope` applies only to action=\"webtest\" (\"web\" | \"browser\") or action=\"test\" (\"quick\" | \"touched\" | \"cases\" | "
+                        "\"area\")"));
                 }
                 if (!scope_arg.is_string() || (scope_arg.get<std::string>() != "web" && scope_arg.get<std::string>() != "browser"))
                 {
@@ -10599,7 +10697,7 @@ namespace kaarne::Mcp::Tools
                 if (action_name != "test" || test_scope == TestScope::Kind::Full || test_scope == TestScope::Kind::Cases)
                 {
                     return std::unexpected(make_invalid_params(
-                        "build: `base` applies only to action=\"test\" with scope=\"quick\"|\"touched\" (the lane tip the touched set and a "
+                        "build: `base` applies only to action=\"test\" with scope=\"quick\"|\"touched\"|\"area\" (the lane tip the touched set and a "
                         "scope=lane attestation are computed against)"));
                 }
                 if (!base_arg.is_string() || base_arg.get<std::string>().empty() || base_arg.get<std::string>().front() == '-' ||
@@ -10660,6 +10758,49 @@ namespace kaarne::Mcp::Tools
                 }
                 const auto raw_repeat = arguments.at("repeat").get<std::int64_t>();
                 requested_repeat = static_cast<int>(std::clamp<std::int64_t>(raw_repeat, 0, 1'000'000));
+            }
+            // Area scope: `area` (an area id of
+            // the area list) is required with action=test and the area scope, and
+            // refused anywhere else; `depth` ("quick" default | "all") likewise
+            // only with it. The list itself is read below, once the working dir
+            // (and a `base`) is known. Every refusal is before any row exists.
+            std::string requested_area;
+            TestScope::AreaDepth area_depth = TestScope::AreaDepth::Quick;
+            const bool area_scope = action_name == "test" && test_scope == TestScope::Kind::Area;
+            if (arguments.contains("area") && !arguments.at("area").is_null())
+            {
+                if (!area_scope)
+                {
+                    return std::unexpected(make_invalid_params("build: `area` applies only to action=\"test\" with the area scope"));
+                }
+                if (!arguments.at("area").is_string())
+                {
+                    return std::unexpected(make_invalid_params("build action=\"test\", area scope: `area` must be a string (an area id)"));
+                }
+                requested_area = arguments.at("area").get<std::string>();
+                if (const std::string why = TestScope::validate_area_id(requested_area); !why.empty())
+                {
+                    return std::unexpected(make_invalid_params("build action=\"test\", area scope: " + why));
+                }
+            }
+            else if (area_scope)
+            {
+                return std::unexpected(make_invalid_params(
+                    "build action=\"test\", area scope: `area` is required (an area id, e.g. \"mcp\")"));
+            }
+            if (arguments.contains("depth") && !arguments.at("depth").is_null())
+            {
+                if (!area_scope)
+                {
+                    return std::unexpected(make_invalid_params("build: `depth` applies only to action=\"test\" with the area scope"));
+                }
+                const auto depth = arguments.at("depth").is_string() ? TestScope::parse_area_depth(arguments.at("depth").get<std::string>()) : std::nullopt;
+                if (!depth)
+                {
+                    return std::unexpected(make_invalid_params("build action=\"test\", area scope: `depth` must be \"quick\" (default: the quick-tagged "
+                                                               "cases of the area's files) or \"all\" (every concurrent case of them)"));
+                }
+                area_depth = *depth;
             }
 
             if (arguments.contains("all") && !arguments.at("all").is_null())
@@ -10875,6 +11016,27 @@ namespace kaarne::Mcp::Tools
                             "\") can resolve -- pass the lane tip's sha (or a ref the worktree knows)"));
                     }
                     lane_base = lowercase_ascii(*resolved);
+                }
+                // Area scope: the list must exist where it will be read (at the
+                // base when one is given, else in the working tree), the reader
+                // must take it, and it must name the area. The run re-reads it
+                // (read_area_list) and re-checks; this is the early answer.
+                if (test_scope == TestScope::Kind::Area)
+                {
+                    TestScope::AreaListRead list;
+                    {
+                        UnlockForSlowIo unlocked(deps.dispatch_mutex_held_by_caller, deps.note_dispatch_unlocked_ms, deps.dispatch_holder_for_caller);
+                        list = TestScope::read_area_list(working_path, lane_base);
+                    }
+                    if (!list.areas.has_value())
+                    {
+                        return std::unexpected(make_invalid_params("build action=\"test\", area scope: " + list.message));
+                    }
+                    if (!TestScope::area_list_has(*list.areas, requested_area))
+                    {
+                        return std::unexpected(make_invalid_params("build action=\"test\", area scope: " + TestScope::unknown_area_text(*list.areas, requested_area) +
+                            " (read at " + list.source + ")"));
+                    }
                 }
             }
 
@@ -11129,7 +11291,12 @@ namespace kaarne::Mcp::Tools
             {
                 // The scope on the row, no schema change.
                 nlohmann::json scope_array = nlohmann::json::array({TestScope::target_for(test_scope)});
-                if (test_scope == TestScope::Kind::Cases)
+                if (test_scope == TestScope::Kind::Area)
+                {
+                    // The scope target, then "area=<id>","depth=<d>"(,"base=<sha>"): the whole encoding is TestScope::area_targets.
+                    scope_array = nlohmann::json(TestScope::area_targets(requested_area, area_depth, lane_base));
+                }
+                else if (test_scope == TestScope::Kind::Cases)
                 {
                     scope_array.push_back(TestScope::cases_target_for(requested_cases));
                     if (cases_repeat != 1)
@@ -11137,7 +11304,7 @@ namespace kaarne::Mcp::Tools
                         scope_array.push_back(TestScope::cases_repeat_target_for(cases_repeat));
                     }
                 }
-                if (!lane_base.empty())
+                if (!lane_base.empty() && test_scope != TestScope::Kind::Area) // area_targets already carries it
                 {
                     scope_array.push_back(TestScope::base_target_for(lane_base));
                 }
@@ -11324,6 +11491,8 @@ namespace kaarne::Mcp::Tools
             spawn_ctx.lane_base = lane_base;
             spawn_ctx.cases = requested_cases;
             spawn_ctx.cases_repeat = cases_repeat;
+            spawn_ctx.area_id = requested_area;
+            spawn_ctx.area_depth = area_depth;
             spawn_ctx.storage = storage_selection;
             spawn_ctx.build_config = requested_config;
 
@@ -13148,8 +13317,10 @@ namespace kaarne::Mcp::Tools
                     {"path", nlohmann::json{{"type", "string"}}},
                     {"targets", nlohmann::json{{"type", "array"}, {"items", nlohmann::json{{"type", "string"}}}}},
                     {"config", nlohmann::json{{"type", "string"}}},
-                    {"scope", nlohmann::json{{"type", "string"}, {"enum", nlohmann::json::array({"web", "browser", "quick", "touched", "cases"})}}},
+                    {"scope", nlohmann::json{{"type", "string"}, {"enum", nlohmann::json::array({"web", "browser", "quick", "touched", "cases", "area"})}}},
                     {"cases", nlohmann::json{{"type", "string"}}},
+                    {"area", nlohmann::json{{"type", "string"}}},
+                    {"depth", nlohmann::json{{"type", "string"}, {"enum", nlohmann::json::array({"quick", "all"})}}},
                     {"base", nlohmann::json{{"type", "string"}}},
                     {"repeat", nlohmann::json{{"type", "integer"}}},
                     {"all", nlohmann::json{{"type", "boolean"}}},
@@ -13701,6 +13872,9 @@ namespace kaarne::Mcp::Tools
             spawn_ctx.lane_base = TestScope::base_from_targets_json(row.action, row.targets_json);
             spawn_ctx.cases = TestScope::cases_from_targets_json(row.action, row.targets_json);
             spawn_ctx.cases_repeat = TestScope::cases_repeat_from_targets_json(row.action, row.targets_json);
+            // Area scope: the same area at the same depth (the list itself is re-read at run time).
+            spawn_ctx.area_id = TestScope::area_from_targets_json(row.action, row.targets_json);
+            spawn_ctx.area_depth = TestScope::area_depth_from_targets_json(row.action, row.targets_json);
             spawn_ctx.storage = storage_selection;
             spawn_ctx.build_config = build_config;
 
